@@ -1,0 +1,30 @@
+# Template from myOpenSDET: https://myopensdet.github.io/
+# Save as .gitlab-ci.yml in the root of the repository.
+stages:
+  - test
+
+pytest:
+  stage: test
+  image: python:3.13.18-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72
+  timeout: 15 minutes
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  cache:
+    key: pip
+    paths:
+      - .cache/pip
+  variables:
+    PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  script:
+    - pip install -r requirements.txt
+    - pytest --junitxml=reports/junit.xml --html=reports/report.html --self-contained-html
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - reports/
+    reports:
+      junit: reports/junit.xml

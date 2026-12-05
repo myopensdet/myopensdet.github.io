@@ -1,7 +1,7 @@
 ---
 title: "CI/CD and DevOps for QA: Linux, Git, Docker and Pipelines"
 description: "Learn the tools around your tests: CI/CD pipelines, Docker, Linux, networking, debugging, cloud and observability."
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "CI/CD and DevOps for QA"
 order: 80
 kind: "category"
@@ -37,7 +37,7 @@ Tests need somewhere to run. This category covers the commands, version control,
 
 4.  [**CI/CD for testers**](ci-cd/index.md)
 
-    Design a test pipeline: when it runs, secrets, reports, a ready workflow.
+    From your first red pipeline to tests that block bad merges.
 
     <span class="zts-chip">Intermediate</span>
 

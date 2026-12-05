@@ -1,0 +1,13 @@
+# Template from myOpenSDET: https://myopensdet.github.io/
+name: Broken on purpose
+
+on:
+  push:
+    branches: [practice-failures]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+      run: echo "hello"

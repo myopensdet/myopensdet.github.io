@@ -22,11 +22,21 @@ WORKFLOW = KIT / "github_workflows" / "tests.yml"
 REPORT = "reports/junit.xml"
 DOCKER = shutil.which("docker") or "docker"
 CREDIT = "Template from myOpenSDET: https://myopensdet.github.io/"
+PRACTICE = TOPIC / "templates" / "practice"
 SUFFIXES = {".py", ".md", ".txt", ".yml", ".ini"}
 FILES = sorted(
     p
     for p in TOPIC.rglob("*")
-    if p.is_file() and "__pycache__" not in p.parts and p.suffix in SUFFIXES
+    if p.is_file()
+    and "__pycache__" not in p.parts
+    and (p.suffix in SUFFIXES or p.name == "Jenkinsfile")
+)
+# Files that break on purpose, for the "when the pipeline fails" lesson.
+BROKEN_ON_PURPOSE = {"broken.yml", "failures.yml"}
+PRACTICE_WORKFLOWS = sorted(
+    p
+    for p in PRACTICE.glob("*.yml")
+    if p.name not in BROKEN_ON_PURPOSE and p.name != "gitlab-ci.yml"
 )
 
 
@@ -79,10 +89,43 @@ def test_workflow_asks_for_read_only_rights(workflow):
     assert workflow["permissions"] == {"contents": "read"}
 
 
-def test_every_action_is_pinned_to_a_full_sha():
-    for line in WORKFLOW.read_text(encoding="utf-8").splitlines():
+@pytest.mark.parametrize("path", [WORKFLOW, *PRACTICE_WORKFLOWS], ids=lambda p: p.name)
+def test_every_action_is_pinned_to_a_full_sha(path):
+    for line in path.read_text(encoding="utf-8").splitlines():
         if "uses:" in line:
             assert re.search(r"@[0-9a-f]{40} # v\d", line), line
+
+
+@pytest.mark.parametrize("path", PRACTICE_WORKFLOWS, ids=lambda p: p.name)
+def test_practice_workflows_ask_for_read_only_rights(path):
+    assert yaml.safe_load(path.read_text(encoding="utf-8"))["permissions"] == {"contents": "read"}
+
+
+def test_broken_workflow_really_is_broken():
+    with pytest.raises(yaml.YAMLError):
+        yaml.safe_load((PRACTICE / "broken.yml").read_text(encoding="utf-8"))
+
+
+def test_gitlab_file_keeps_reports_even_on_failure():
+    job = yaml.safe_load((PRACTICE / "gitlab-ci.yml").read_text(encoding="utf-8"))["pytest"]
+    assert job["artifacts"]["when"] == "always"
+    assert job["artifacts"]["reports"]["junit"] == "reports/junit.xml"
+    assert "@sha256:" in job["image"]
+
+
+def test_shop_page_tests_pass(tmp_path):
+    pytest.importorskip("pytest_playwright")
+    # The UI test opens web/index.html next to its folder, like in the practice repository.
+    (tmp_path / "tests_ui").mkdir()
+    (tmp_path / "web").mkdir()
+    shutil.copy(PRACTICE / "test_shop_page.py", tmp_path / "tests_ui")
+    shutil.copy(PRACTICE / "index.html", tmp_path / "web")
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", "tests_ui",
+         "--browser", "chromium"],
+        capture_output=True, text=True, timeout=120, cwd=tmp_path,
+    )  # fmt: skip
+    assert "2 passed" in result.stdout, result.stdout
 
 
 def test_job_has_a_time_limit_and_keeps_the_report(workflow):

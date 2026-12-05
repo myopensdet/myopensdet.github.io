@@ -189,7 +189,7 @@ Linux, Git, Docker and pipelines: run every test automatically before a release.
 - [Docker for testers](devops-for-qa/docker/index.md)
 - [CI/CD for testers](devops-for-qa/ci-cd/index.md)
 
-<p class="zts-cat__foot">10 lessons</p>
+<p class="zts-cat__foot">22 lessons</p>
 
 </article>
 
