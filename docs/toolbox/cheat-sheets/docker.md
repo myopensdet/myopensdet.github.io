@@ -8,10 +8,10 @@ tags:
 nav_title: "Docker"
 order: 80
 summary: "Start containers, read logs, Docker Compose, clean up safely."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Docker Cheat Sheet for Testers: Containers, Logs and Compose
+# Docker cheat sheet for testers
 
 --8<-- "modules/toolbox/cheat_sheets/templates/docker_cheat_sheet.md:3"
 

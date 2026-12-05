@@ -9,16 +9,15 @@ tags:
 nav_title: "A day in the life"
 order: 10
 summary: "Plan the day: nightly run, stand-up, one ticket end to end, reviews, handover."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "professional_sdet/a_day_in_the_life"
 ---
 
-# A Day in the Life of an SDET: Plan Your Working Day, Step by Step
+# A day in the life of an SDET
 
 Nobody hands you a timetable. The nightly run is red, two developers want a review, a product owner has a question, and you still have a ticket to test. Without a plan, the day becomes a list of interruptions and the real testing never happens. This guide gives the day a shape that works in most teams, and the tools to do each part quickly.
 
-!!! example "The problem"
-    **You, after two weeks in a new job:** "I'm busy all day, but at stand-up I have nothing finished to say. Where does the time go?"
+**You, after two weeks in a new job:** "I'm busy all day, but at stand-up I have nothing finished to say. Where does the time go?"
 
 ## Step 1: See the shape of a good day
 

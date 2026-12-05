@@ -8,17 +8,15 @@ tags:
 nav_title: "Conditions and loops"
 order: 30
 summary: "Judge a result with if, check every reading with for, and retry with a limit."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Conditions and Loops: Decide, Check Every Item, and Retry Safely
+# Conditions and loops
 
 A test makes decisions all the time: is this status a pass, a fail, or "try again"? And it repeats the same check many times: every row in a file, every device in a list. **Conditions** (`if`, `elif`, `else`) make the decisions. **Loops** (`for`) do the repeating. Together they turn one check into a check of a whole system.
 
 !!! note "Before you start"
     You need Python 3.13 and the lesson on [lists, tuples, sets and dictionaries](lists-tuples-sets-and-dictionaries.md). The example file is `examples/loops_demo.py`.
-
-## Why testers need this
 
 A team runs a fleet of temperature sensors. The rule says every reading must be between -20 and 60 degrees. Your test gets the latest reading from each device, and must:
 
@@ -29,7 +27,7 @@ A team runs a fleet of temperature sensors. The rule says every reading must be 
 
 Checking 4 devices by hand is fine. Checking 400 needs a loop.
 
-## How it works
+## One reading at a time
 
 The loop takes one reading at a time and runs the same checks on it. The conditions decide which path each reading takes.
 
@@ -49,7 +47,7 @@ flowchart TD
 
 *Every reading goes through the same two questions. The loop ends when no readings are left, then the report is printed once.*
 
-## The code
+## Check a list of readings
 
 ```python title="examples/loops_demo.py"
 --8<-- "modules/start_here/python_for_testers/examples/loops_demo.py"
@@ -72,8 +70,6 @@ try 2: booting
 try 3: online
 PASS: online after 3 tries
 ```
-
-## Line by line
 
 **Part 1: one decision.**
 
@@ -100,7 +96,7 @@ PASS: online after 3 tries
 - `break` stops the loop at once, as soon as the device is online. Tries 4 and 5 never happen.
 - The `else:` under a `for` runs only when the loop ended without `break`. Here that means "it never came online", so the test prints `FAIL`.
 
-## How it is used in a real QA project
+## Loops in real tests
 
 - **Checking many rows.** A loop goes through every row of a test-data file, every item in an API list, or every link on a page.
 - **Collecting all failures.** Good checks gather every problem first, then fail once with the full list. One run then tells you everything that broke.

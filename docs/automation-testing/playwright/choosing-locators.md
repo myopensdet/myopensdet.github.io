@@ -8,32 +8,21 @@ tags:
 nav_title: "Choosing locators"
 order: 20
 summary: "Find things like a user: role and label first, test id next, CSS last."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Choosing Locators in Playwright: Role, Label, Test Id, Then CSS
+# Choosing locators in Playwright
 
 A **locator** is how a test finds something on the page. A good one finds exactly the right element, still works after a redesign, and tells the reader what it is. Playwright's advice, and this site's, is to find things the way a user does: "the **Log in** button", "the **Email** field". Only when that's not possible, use a test id the developers add for you. CSS and XPath come last.
+
+Telling a friend where your keys are, you say "on the kitchen table, next to the fruit bowl". Not "1.2 metres from the north wall, 80 centimetres up". The first still works after you move the furniture. Good locators are the first kind.
+
+Most UI test maintenance is fixing locators after a page changed. `//div[3]/div[2]/button` breaks when a designer adds a wrapper `div`. "The **Remove** button in the **SQL in a Week** row" only breaks when the feature really changes. Good locators also check something real: a button a screen reader can't name is a bug.
 
 !!! note "Before you start"
     Read [how browsers and locators work](how-browsers-and-locators-work.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- Which locator to choose, in order
-- How to narrow a locator to one row or card
-- When a test id is the right answer, and what CSS and XPath cost you
-
-## Why this matters at work
-
-Most UI test maintenance is fixing locators after a page changed. `//div[3]/div[2]/button` breaks when a designer adds a wrapper `div`. "The **Remove** button in the **SQL in a Week** row" only breaks when the feature really changes. Good locators also check something real: a button a screen reader can't name is a bug.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Telling a friend where your keys are, you say "on the kitchen table, next to the fruit bowl". Not "1.2 metres from the north wall, 80 centimetres up". The first still works after you move the furniture. Good locators are the first kind.
-
-## Step by step
+## Pick a locator that lasts
 
 1. **Choose in this order.**
 
@@ -102,9 +91,6 @@ Most UI test maintenance is fixing locators after a page changed. `//div[3]/div[
 
 7. **Let Playwright suggest one.** `python -m playwright codegen http://127.0.0.1:8080` opens a browser and a recorder window (use your app's address). Click something, and it writes the locator it would use, usually by role. Use its suggestions as a start, then put them in page objects.
 
-    !!! success "Check: you should now be able to"
-        Pick a locator in the right order, narrow it to one row or card with `filter()`, and explain why `nth()` and long CSS paths are risky.
-
 ## When it goes wrong
 
 - **A label with a typo.** `get_by_label("E-mail")` when the label says **Email**:
@@ -119,17 +105,13 @@ Most UI test maintenance is fixing locators after a page changed. `//div[3]/div[
 - **`strict mode violation`.** More than one match. Narrow with a row, card or section, as in step 4. The error's `aka` lines suggest locators for each match.
 - **A button has no name.** An icon-only button with no text or `aria-label` can't be found by role and name, and a screen reader can't name it either. Report it as an accessibility bug, and use a test id until it's fixed.
 
-## Common mistakes
+- **Copying the long XPath from the browser's "Copy XPath".** `/html/body/main/ul/li[2]/button` breaks with any layout change.
+- **Locating by CSS classes.** `.btn-primary` is about looks. Designers change it.
+- **Using `nth()` to fix strict mode errors.** The test passes and checks the wrong row. Narrow by content instead.
+- **Text that changes.** `get_by_text("3 books")` breaks when there are 4. Locate the element, then check its text with `expect()`.
 
-!!! warning "Common mistakes"
-    - **Copying the long XPath from the browser's "Copy XPath".** `/html/body/main/ul/li[2]/button` breaks with any layout change.
-    - **Locating by CSS classes.** `.btn-primary` is about looks. Designers change it.
-    - **Using `nth()` to fix strict mode errors.** The test passes and checks the wrong row. Narrow by content instead.
-    - **Text that changes.** `get_by_text("3 books")` breaks when there are 4. Locate the element, then check its text with `expect()`.
-
-!!! failure "If you see this error"
-    **`Error: strict mode violation: get_by_text("Price") resolved to 4 elements:`** (then `<p>Price: 24.99</p>` and the other three)
-    `get_by_text` matches part of the text by default, so "Price" matches every price on the page. Narrow it to the card first, or use `exact=True` with the full text.
+**`Error: strict mode violation: get_by_text("Price") resolved to 4 elements:`** (then `<p>Price: 24.99</p>` and the other three)
+`get_by_text` matches part of the text by default, so "Price" matches every price on the page. Narrow it to the card first, or use `exact=True` with the full text.
 
 ## Try it yourself
 

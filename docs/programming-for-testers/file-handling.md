@@ -8,17 +8,15 @@ tags:
 nav_title: "File handling"
 order: 80
 summary: "Read test cases from a CSV file, write a results file, and keep Bengali text safe."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# File Handling: Read Test Data From CSV, and Write Results and Logs
+# File handling
 
 Tests read files and write files all the time. The test cases come from a CSV file that a business analyst keeps in Excel. The results go into a file the team can open. A log records what happened during the run. Python reads and writes files with a few lines of code, as long as you get three things right: where the file is, its **encoding**, and the fact that everything you read is text.
 
 !!! note "Before you start"
     You need Python 3.13 and the lessons on [conditions and loops](conditions-and-loops.md) and [modules and imports](modules-and-imports.md). The example files are `examples/devices.csv` and `examples/files_demo.py`.
-
-## Why testers need this
 
 A team keeps its device test cases in a spreadsheet: device ID, expected status, time limit, and location. Some locations are written in Bengali. Your job is to:
 
@@ -28,7 +26,7 @@ A team keeps its device test cases in a spreadsheet: device ID, expected status,
 - add a line to a log on every run, without losing the old lines,
 - keep `ঢাকা অফিস` readable from start to end.
 
-## How it works
+## From a file, to a check, to a file
 
 The data flows from a file, through your test, into new files.
 
@@ -42,7 +40,7 @@ flowchart TD
 
 *One file goes in, two come out. The mode decides what happens to an existing file: `"w"` replaces it, `"a"` adds to the end.*
 
-## The code
+## Read the CSV, write the results
 
 The test cases:
 
@@ -72,8 +70,6 @@ checked 3 devices at ঢাকা অফিস
 checked 3 devices at ঢাকা অফিস
 True results.csv True
 ```
-
-## Line by line
 
 **Finding the files.**
 
@@ -107,7 +103,7 @@ True results.csv True
 
 **Checking the result.** `report.exists()` is `True`, and `report.stat().st_size > 0` checks the file is not empty. Tests use checks like these to make sure a report was really written.
 
-## How it is used in a real QA project
+## Files in real test work
 
 - **Data-driven tests.** Test cases live in CSV, JSON or Excel files, and pytest runs one test per row. See [CSV, JSON and YAML test data](../automation-testing/data-driven/csv-json-yaml-data.md) and [Excel test data](../automation-testing/data-driven/excel-test-data.md).
 - **Reports.** pytest writes JUnit XML and HTML files that CI tools read. See [reporting and logging](../automation-testing/reports-and-logs/index.md).

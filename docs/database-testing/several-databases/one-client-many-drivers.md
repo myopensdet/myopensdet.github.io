@@ -9,33 +9,21 @@ tags:
 nav_title: "One client, many drivers"
 order: 40
 summary: "One base class for every database; each driver's quirks in its own class."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# One Base Client, Many Database Drivers in Python
+# One base client, many database drivers in Python
 
 psycopg, PyMySQL, sqlite3 and PyMongo all do the same job, and every one does it a little differently. Different placeholders, different types, different ways to connect. If tests call the drivers directly, every test has four versions. The fix is a **base client**: one class that says what every database can do, and one small class per database that fills in the details.
+
+A base client is a universal power adapter. Your laptop has one plug. The adapter has one side that fits your plug, and a different tip for each country. Tests are the laptop. Each database is a country.
+
+When a fifth database arrives, you add one small class, and every existing test runs on it. When a driver changes, you fix one file. That's the difference between a suite the team keeps using and one it gives up on.
 
 !!! note "Before you start"
     Read [Classes and objects](../../programming-for-testers/object-oriented-programming.md) and [Connecting from Python](../connecting-from-python.md).
 
-## What you will learn
-
-- What the base client promises, and why tests use only that
-- How three SQL databases share one class
-- Where each driver's quirks go
-- What MongoDB needs that SQL databases don't
-
-## Why this matters at work
-
-When a fifth database arrives, you add one small class, and every existing test runs on it. When a driver changes, you fix one file. That's the difference between a suite the team keeps using and one it gives up on.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A base client is a universal power adapter. Your laptop has one plug. The adapter has one side that fits your plug, and a different tip for each country. Tests are the laptop. Each database is a country.
-
-## Step by step
+## Hide each database behind one client
 
 1. **Write down what every database must do.** That's the base class. Tests use only these methods:
 
@@ -104,9 +92,6 @@ When a fifth database arrives, you add one small class, and every existing test 
 
     Raw, the four look different: one time has a zone, two don't, and SQLite gives a float and plain text. After `normalize()`, they're the same. The [comparison lesson](cross-database-comparison.md) depends on that.
 
-    !!! success "Check: you should now be able to"
-        Explain what the base client promises, how three SQL databases share one class, and where each driver's quirks belong.
-
 ## When it goes wrong
 
 - **`sqlite3.ProgrammingError: Error binding parameter 1: type 'decimal.Decimal' is not supported`.** sqlite3 can't store `Decimal`. Change it to text in the SQLite client's `to_db`, never in the tests.
@@ -114,16 +99,12 @@ When a fifth database arrives, you add one small class, and every existing test 
 - **Times shift by a few hours on one computer only.** Somewhere, `value.astimezone(UTC)` ran on a time with no zone, and Python assumed the computer's own time zone. The template's `as_utc()` treats a time with no zone as UTC instead. It was written after exactly this bug showed up while building the template.
 - **`MongoClient` seems to connect even with the wrong password.** It connects lazily. The first real query fails instead. Send a `ping` in `connect()`.
 
-## Common mistakes
+- **`if driver == "mysql":` inside tests.** Move the difference into that driver's class.
+- **One huge client class for every database.** Use a base class and small subclasses.
+- **Importing every driver at the top.** Then you can't test SQLite without installing the MongoDB driver. Import a driver only when its database is used, as `make_client` does.
 
-!!! warning "Common mistakes"
-    - **`if driver == "mysql":` inside tests.** Move the difference into that driver's class.
-    - **One huge client class for every database.** Use a base class and small subclasses.
-    - **Importing every driver at the top.** Then you can't test SQLite without installing the MongoDB driver. Import a driver only when its database is used, as `make_client` does.
-
-!!! failure "If you see this error"
-    **`TypeError: Can't instantiate abstract class MongoDbClient without an implementation for abstract method 'columns'`**
-    The class is missing one of the methods the base class requires. Python refuses to create it at all, which is the point: a missing method fails at once, not halfway through a run.
+**`TypeError: Can't instantiate abstract class MongoDbClient without an implementation for abstract method 'columns'`**
+The class is missing one of the methods the base class requires. Python refuses to create it at all, which is the point: a missing method fails at once, not halfway through a run.
 
 ## Try it yourself
 

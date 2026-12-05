@@ -1,7 +1,7 @@
 ---
 title: "Automation Testing with Python: pytest, Playwright, BDD and Reports"
 description: "Test automation with Python: pytest, Playwright UI tests, BDD, data-driven tests and reports, with templates that run."
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "Automation Testing"
 order: 60
 kind: "category"
@@ -9,7 +9,7 @@ icon: "lucide/monitor-check"
 card: "Playwright and pytest: locators, waits, Page Objects, BDD, test data and reports."
 ---
 
-# Automation Testing
+# Automation testing
 
 The everyday work of an SDET: automated tests built with pytest and Playwright. Start with pytest, then automate web pages, then add BDD, test data and reports.
 

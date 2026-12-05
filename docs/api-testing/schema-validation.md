@@ -9,10 +9,10 @@ tags:
 nav_title: "Schema validation"
 order: 70
 summary: "Check required fields, types and formats of every response with JSON Schema."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# Schema Validation: Check the Shape of Every Response
+# Schema validation
 
 Checking one or two values is not enough. A response can have the right `firstname` and still be broken: a price sent as text, a date in the wrong format, a missing field, or a new field that leaks data. A **JSON Schema** describes the shape a response must have. The `jsonschema` library checks it in one line, and can list every problem with its path.
 
@@ -23,8 +23,6 @@ Checking one or two values is not enough. A response can have the right `firstna
     export BOOKER_USERNAME=admin BOOKER_PASSWORD=password123
     ```
 
-## Why testers need this
-
 Web and mobile apps break when a field changes type or goes missing. This often happens in a release that nobody thought touched the API. A schema check in every API test catches it the first time it happens:
 
 - `totalprice` arrives as `"120"`, not `120`,
@@ -34,7 +32,7 @@ Web and mobile apps break when a field changes type or goes missing. This often 
 
 The last one is a security bug. `additionalProperties: false` catches it.
 
-## How it works
+## Shape first, then values
 
 ```mermaid
 flowchart TD
@@ -60,7 +58,7 @@ The template's `schemas/booking.json`:
 | `minLength`, `minimum` | Not empty; not below 0 |
 | `"format": "date"` | The text must be a real date, like `2026-12-01` |
 
-## The code
+## Check a response against a schema
 
 ```python title="examples/schema_demo.py"
 --8<-- "modules/core_automation/api_testing/examples/schema_demo.py"
@@ -80,8 +78,6 @@ Broken copy:
 - $.totalprice: '120' is not of type 'integer'
 - $: Additional properties are not allowed ('discount' was unexpected)
 ```
-
-## Line by line
 
 **Getting the helper.**
 
@@ -107,7 +103,7 @@ Broken copy:
 
 **Clean up.** The last lines log in and delete the booking, so the demo leaves nothing behind.
 
-## How it is used in a real QA project
+## A schema check in every test
 
 **One line in every API test, after the status check.**
 

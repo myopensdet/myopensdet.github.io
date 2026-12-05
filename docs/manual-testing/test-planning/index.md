@@ -9,21 +9,19 @@ tags:
 nav_title: "Test strategy and planning"
 order: 60
 summary: "Decide what to test first, what not to automate, and when testing is done."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "think_like_a_tester/test_strategy_and_planning"
 ---
 
-# Test Strategy and Planning: Decide What to Test, How Deeply, and When You're Done
+# Test strategy and planning
 
 There is never time to test everything. Planning is how you choose, out loud, what gets tested deeply, what gets a quick look, and what gets skipped, so the team agrees before the release and not after a bug. This topic covers the two documents most teams use, a **test strategy** for the whole team and a **test plan** for each feature, and three small tools that turn the hard parts into numbers you can discuss.
 
-!!! info "In plain words"
-    A test strategy is like a family's house rules: "shoes off at the door, homework before games". They hold every day.
-    A test plan is the plan for one trip: where you're going, what to pack, and when you'll be back. It follows the house rules, and adds what this trip needs.
+A test strategy is like a family's house rules: "shoes off at the door, homework before games". They hold every day.
+A test plan is the plan for one trip: where you're going, what to pack, and when you'll be back. It follows the house rules, and adds what this trip needs.
 
-!!! example "Your task"
-    The refund feature from [Test cases](../test-cases/index.md) is going into release 2.4 in two weeks. Your lead says: "Write the test plan for refunds. Tell me what you'll test first, what you won't automate, and how we'll know we're done."
-    This page walks through that plan, from risks to sign-off.
+The refund feature from [Test cases](../test-cases/index.md) is going into release 2.4 in two weeks. Your lead says: "Write the test plan for refunds. Tell me what you'll test first, what you won't automate, and how we'll know we're done."
+This page walks through that plan, from risks to sign-off.
 
 ## Jump to what you need
 
@@ -33,7 +31,7 @@ There is never time to test everything. Planning is how you choose, out loud, wh
 - [Entry and exit criteria](entry-and-exit-criteria.md): when testing can start, and when it's done
 - [What not to automate](what-not-to-automate.md): a checklist and a payback calculator
 
-## 1. Understand the ask
+## 1. What the plan must answer
 
 | You ask | Your lead answers |
 | --- | --- |
@@ -42,7 +40,7 @@ There is never time to test everything. Planning is how you choose, out loud, wh
 | Who reviews the plan? | Me, the refund developer and the product owner |
 | What does "done" mean here? | The strategy's default exit criteria, unless you suggest stricter ones |
 
-## 2. Picture the system
+## 2. What a plan connects
 
 A plan connects things you already have from earlier topics:
 
@@ -57,11 +55,11 @@ flowchart LR
 
 The story gives the rules, the risks give the order, the strategy gives the defaults, and the exit check tells you when to stop.
 
-## 3. Learn just enough
+## 3. Risks first
 
 Read the [risk-based testing](risk-based-testing.md) lesson first (15 minutes). It is the part that changes how you work. Then skim the [test plan](test-plan.md) example, and keep it open while you write yours.
 
-## 4. Get something running
+## 4. Score the refund risks
 
 Run the [risk scorer](#templates) on the refund risks:
 
@@ -86,19 +84,19 @@ python risk_score.py refund_risks.csv
 
 Now you have an order to test in, and a table to paste into the plan.
 
-## 5. Decide what to put in
+## 5. Level and automation per risk
 
 For each risk, decide the level and whether to automate it. Money rules go in fast unit and API tests. Email wording and the Bengali layout stay manual, because they need a human eye. The [automation checklist](what-not-to-automate.md) makes that choice quick and easy to explain.
 
-## 6. Write a one-page plan
+## 6. Fill the plan template
 
 Use the [test plan template](#templates). The [test plan](test-plan.md) lesson shows the finished refund plan: scope, the risk table, the approach, entry and exit criteria, who does what, and one open question for the product owner.
 
-## 7. Build in small steps
+## 7. Deep risks first
 
 Test the deep risks first, then normal, then light. If time runs out, it runs out on the light risks, and the plan already says so. Keep the exit numbers in a file, and check them with the [exit checker](#templates) as you go, not only on the last day.
 
-## 8. Report and get feedback
+## 8. Sign-off day
 
 On sign-off day, run the exit check and share the result:
 
@@ -118,28 +116,31 @@ met      deep_risks_not_tested: 0 (at most 0)
 
 One major bug is still open. You don't decide alone whether to release. You bring the facts, and the team decides: fix it first, or release with a written reason.
 
-## 9. Keep learning on your own
+## 9. After the plan
 
 When you start automating, the [pytest framework](../../automation-testing/pytest/index.md) topic shows how to organise the tests your plan asks for. For how teams track quality over many releases, see [quality metrics](../../working-as-a-qa/quality-metrics/index.md).
 
-!!! tip "How an experienced SDET thinks about this"
-    - A plan is for agreeing, not for filing. If nobody reviewed it, it isn't a plan yet.
-    - Start from what would hurt most. Test order follows risk, not the order of the story.
-    - Decide "done" before you start. Exit criteria set on the last day bend to fit the results.
-    - Say what you won't test, and why. Silence about scope is how surprises happen.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - A 30-page test plan nobody has read.
-    - Every risk is "high".
-    - No exit criteria, so testing ends when time runs out.
-    - "Automate everything" as the whole automation plan.
-    - The plan was written once and never updated when the story changed.
+- A plan is for agreeing, not for filing. If nobody reviewed it, it isn't a plan yet.
+- Start from what would hurt most. Test order follows risk, not the order of the story.
+- Decide "done" before you start. Exit criteria set on the last day bend to fit the results.
+- Say what you won't test, and why. Silence about scope is how surprises happen.
 
-!!! question "Stuck? Try this"
-    - **You don't know the risks.** Ask the developer "what are you most worried about?" and support "what do customers complain about most?". Those two answers are most of your risk list.
-    - **There's no team strategy.** Write the plan anyway, and put the defaults you used in it. A good plan is often how a strategy starts.
-    - **There isn't enough time for the plan.** Then the plan matters more. Test the deep risks, write down what you skipped, and share that list before the release.
-    - **People argue about the plan.** Good. That's the point of it. Write down what you agreed, and change the plan.
+Warning signs to look for:
+
+- A 30-page test plan nobody has read.
+- Every risk is "high".
+- No exit criteria, so testing ends when time runs out.
+- "Automate everything" as the whole automation plan.
+- The plan was written once and never updated when the story changed.
+
+## If you get stuck
+
+- **You don't know the risks.** Ask the developer "what are you most worried about?" and support "what do customers complain about most?". Those two answers are most of your risk list.
+- **There's no team strategy.** Write the plan anyway, and put the defaults you used in it. A good plan is often how a strategy starts.
+- **There isn't enough time for the plan.** Then the plan matters more. Test the deep risks, write down what you skipped, and share that list before the release.
+- **People argue about the plan.** Good. That's the point of it. Write down what you agreed, and change the plan.
 
 ## Templates
 

@@ -9,33 +9,21 @@ tags:
 nav_title: "Page Object Model"
 order: 40
 summary: "One class per page, so tests read like steps and change in one place."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Page Object Model With Playwright and pytest
+# Page object model with Playwright and pytest
 
 A **page object** is a class that knows one page: where its fields and buttons are, and how to do things on it. Tests use page objects instead of locators: `CartPage(page).open().remove("SQL in a Week")`. When the page changes, you fix one class, not fifty tests. And tests read like what a user does. This lesson walks through the template's framework and the rules that keep it clean.
+
+A page object is a TV remote. You press "volume up". You don't open the TV and turn a dial inside it. If the maker changes the inside, the button still says "volume up". Tests press buttons on remotes; page objects know what's inside.
+
+Without page objects, the locator for the **Remove** button is copied into every cart test. When a developer renames it, twenty tests fail and someone fixes twenty files. With page objects, the locator lives in one place. It's also the first thing interviewers ask about UI frameworks, and the first thing reviewers look for.
 
 !!! note "Before you start"
     Read [choosing locators](choosing-locators.md) and [waits](waits.md), and [fixtures and conftest](../pytest/fixtures-and-conftest.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- What goes in a page object, and what stays in the test
-- Components for parts that appear on many pages
-- Methods that return the next page
-- Fixtures that set up through the API, so tests start where they need to
-
-## Why this matters at work
-
-Without page objects, the locator for the **Remove** button is copied into every cart test. When a developer renames it, twenty tests fail and someone fixes twenty files. With page objects, the locator lives in one place. It's also the first thing interviewers ask about UI frameworks, and the first thing reviewers look for.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A page object is a TV remote. You press "volume up". You don't open the TV and turn a dial inside it. If the maker changes the inside, the button still says "volume up". Tests press buttons on remotes; page objects know what's inside.
-
-## Step by step
+## Move the page details out of the tests
 
 1. **Compare a test with and without page objects.** Both pass. Without:
 
@@ -127,9 +115,6 @@ Without page objects, the locator for the **Remove** button is copied into every
     ============================== 4 passed in 1.26s ===============================
     ```
 
-    !!! success "Check: you should now be able to"
-        Write a page object with locators and actions, return the next page from a method, share a header component, keep checks in tests, and set up through the API.
-
 ## When it goes wrong
 
 - **Two pages import each other.** The header can go to the cart page, and the cart page has a header. With both imports at the top of the files:
@@ -142,17 +127,13 @@ Without page objects, the locator for the **Remove** button is copied into every
 - **A test fails inside a page object method.** The traceback ends in `pages/...`. Read up to the test's line to see which step it was, then look at the screenshot. See [screenshots and traces](screenshots-and-traces.md).
 - **A page object with 60 methods.** The page is doing too much, or the class holds several pages' worth. Split it into components: a search box, a results list, a filter panel.
 
-## Common mistakes
+- **Asserts in page objects.** Tests stop showing what they check.
+- **Returning `None` from every method.** Tests can't chain, and lose track of which page they're on.
+- **One page object for the whole site.** Model pages and components the way the user sees them.
+- **Locators exposed as strings.** Keep them as `Locator` objects, so tests can use `expect()` on them.
 
-!!! warning "Common mistakes"
-    - **Asserts in page objects.** Tests stop showing what they check.
-    - **Returning `None` from every method.** Tests can't chain, and lose track of which page they're on.
-    - **One page object for the whole site.** Model pages and components the way the user sees them.
-    - **Locators exposed as strings.** Keep them as `Locator` objects, so tests can use `expect()` on them.
-
-!!! failure "If you see this error"
-    **`AttributeError: 'CartPage' object has no attribute 'checkout'`**
-    The test calls a method or locator the page object doesn't have, often an old name after a rename. Look at the class: here it's `checkout_link` or `go_to_checkout()`.
+**`AttributeError: 'CartPage' object has no attribute 'checkout'`**
+The test calls a method or locator the page object doesn't have, often an old name after a rename. Look at the class: here it's `checkout_link` or `go_to_checkout()`.
 
 ## Try it yourself
 

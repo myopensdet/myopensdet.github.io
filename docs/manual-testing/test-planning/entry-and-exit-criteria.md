@@ -8,35 +8,23 @@ tags:
 nav_title: "Entry and exit criteria"
 order: 40
 summary: "When testing can start, and when it's done, written so you can check them."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Entry and Exit Criteria: When Testing Can Start, and When It's Done
+# Entry and exit criteria
 
 **Entry criteria** say what must be true before testing starts: the story is reviewed, the build is deployed, the test data exists. **Exit criteria** say what must be true before testing is done: no failing tests, no open critical bugs, every requirement tested. Both are agreed before testing begins. That's the point: "done" is decided while nobody is under pressure.
+
+A pilot doesn't take off until the checklist is done: fuel, doors, flaps. That's the entry check. And a plane doesn't "arrive" until it's parked at the gate with the engines off. That's the exit check.
+Nobody decides those rules during the flight.
+
+Without entry criteria, you start testing a build that isn't ready, and spend two days reporting bugs that are really "not deployed yet". Without exit criteria, testing ends when the time ends, and "is it ready?" becomes a feeling. Clear criteria turn release day into a short, calm check.
 
 !!! note "Before you start"
     Read [Test plan](test-plan.md) and [Risk-based testing](risk-based-testing.md) first.
     The script needs Python 3.11 or newer. Run the commands from the `examples` folder.
 
-## What you will learn
-
-- What entry and exit criteria are, and why they're agreed early
-- How to write criteria you can check, not just feel
-- How to keep exit criteria in a file and check them with `exit_check.py`
-- What to do when a criterion isn't met on release day
-
-## Why this matters at work
-
-Without entry criteria, you start testing a build that isn't ready, and spend two days reporting bugs that are really "not deployed yet". Without exit criteria, testing ends when the time ends, and "is it ready?" becomes a feeling. Clear criteria turn release day into a short, calm check.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A pilot doesn't take off until the checklist is done: fuel, doors, flaps. That's the entry check. And a plane doesn't "arrive" until it's parked at the gate with the engines off. That's the exit check.
-    Nobody decides those rules during the flight.
-
-## Step by step
+## Agree when to start and stop
 
 1. **Write entry criteria as a short checklist.** Things you can see are true or not:
 
@@ -91,9 +79,6 @@ Without entry criteria, you start testing a build that isn't ready, and spend tw
 
     Lowering the limit to 1 so the check passes is not one of the options. That's choosing the criteria after seeing the results.
 
-    !!! success "Check: you should now be able to"
-        Write entry and exit criteria you can check, run `exit_check.py`, and name the three honest options when a criterion isn't met.
-
 ## When it goes wrong
 
 - **Entry criteria are never met, and testing starts anyway.** Then write down what was missing, and add it to the test summary. If it keeps happening, bring the list to the retrospective: "4 of the last 5 builds came without test data."
@@ -101,16 +86,12 @@ Without entry criteria, you start testing a build that isn't ready, and spend tw
 - **Someone asks you alone to "just sign it off".** Don't. Share the exit check output with the team and the product owner. The release decision is theirs, and the facts are yours.
 - **`tomllib` is not found.** You're on Python older than 3.11. Upgrade, or install the `tomli` package and change the import.
 
-## Common mistakes
+- **Criteria you can't count.** "Good enough" isn't a criterion.
+- **Setting them on the last day.** They will fit whatever happened.
+- **Treating exit criteria as the tester's decision.** You check them. The team decides what to do.
 
-!!! warning "Common mistakes"
-    - **Criteria you can't count.** "Good enough" isn't a criterion.
-    - **Setting them on the last day.** They will fit whatever happened.
-    - **Treating exit criteria as the tester's decision.** You check them. The team decides what to do.
-
-!!! failure "If you see this error"
-    **`tomllib.TOMLDecodeError: Expected '=' after a key`**
-    A line in the TOML file isn't `name = number`. Often it's a note written without `#` in front. Put `#` before every comment, and make sure each line has one name, one `=` and one number.
+**`tomllib.TOMLDecodeError: Expected '=' after a key`**
+A line in the TOML file isn't `name = number`. Often it's a note written without `#` in front. Put `#` before every comment, and make sure each line has one name, one `=` and one number.
 
 ## Try it yourself
 

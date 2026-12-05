@@ -8,29 +8,18 @@ tags:
 nav_title: "Why test several databases"
 order: 10
 summary: "Where several databases meet, and the bugs that live in between."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Why Test Several Databases? Multi-Database Testing Explained
+# Why test several databases?
 
 Few companies use one database. The shop's orders live in PostgreSQL. An old system still writes to MySQL. The mobile app keeps an offline copy in SQLite. Product reviews sit in MongoDB. Data moves between them through copy jobs, migrations and reports. Each database on its own can be fine, and the data can still go wrong **between** them.
 
-## What you will learn
-
-- Where several databases show up at work
-- The four kinds of bug that live between databases
-- What a multi-database test suite checks, in order
-
-## Why this matters at work
+Think of four shops in a chain, each keeping its own stock book. Each book can look tidy. The trouble is between them: a box sent from one shop that never arrives in the other's book, or arrives with the wrong count. Multi-database testing checks the books against each other.
 
 "The report says 4 orders in November, the shop says 5." When numbers disagree between systems, someone has to find out which one is right, and why. A test suite that runs the same checks on every database, and compares them, answers that in seconds instead of days.
 
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of four shops in a chain, each keeping its own stock book. Each book can look tidy. The trouble is between them: a box sent from one shop that never arrives in the other's book, or arrives with the wrong count. Multi-database testing checks the books against each other.
-
-## Step by step
+## Where it goes wrong between databases
 
 1. **Know where several databases appear.** The common cases:
 
@@ -59,21 +48,15 @@ Few companies use one database. The shop's orders live in PostgreSQL. An old sys
 
     The [template project](index.md#templates) does all five on PostgreSQL, MySQL, SQLite and MongoDB, with one set of tests.
 
-    !!! success "Check: you should now be able to"
-        Name where several databases show up at work, the four kinds of bug between them, and the five checks in order.
-
 ## When it goes wrong
 
 - **Every system says it's right.** Each team checks only its own database. Agree on one **source of truth** for each kind of data, and compare everything else against it.
 - **The numbers differ, but nobody knows since when.** Nothing compared them. Run the comparison every night, not only after a migration.
 - **The comparison reports thousands of differences.** Usually a type difference, not a data one: `49.5` against `49.50`, or the same time in two time zones. See [cross-database comparison](cross-database-comparison.md).
 
-## Common mistakes
-
-!!! warning "Common mistakes"
-    - **Testing only the source database.** The bug is in the copy.
-    - **Comparing only row counts.** A copy that cuts every name to 30 letters has the right count.
-    - **Writing four test suites, one per database.** They drift apart. One suite, run on every database.
+- **Testing only the source database.** The bug is in the copy.
+- **Comparing only row counts.** A copy that cuts every name to 30 letters has the right count.
+- **Writing four test suites, one per database.** They drift apart. One suite, run on every database.
 
 ## Try it yourself
 

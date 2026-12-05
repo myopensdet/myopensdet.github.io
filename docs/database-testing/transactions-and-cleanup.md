@@ -9,33 +9,21 @@ tags:
 nav_title: "Transactions and clean-up"
 order: 90
 summary: "Roll back every test, so the database is the same after the run as before."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Clean Up Database Tests With Transactions and Rollback
+# Clean up database tests with transactions and rollback
 
 A database test changes data. If it doesn't undo the change, the next run finds it there, and fails, or worse, passes for the wrong reason. Deleting rows by hand at the end of a test breaks the moment the test fails halfway. The reliable way is a **transaction** that is always rolled back: the test does whatever it likes, and at the end the database forgets all of it.
+
+A transaction is writing in pencil. Commit goes over it in pen. Rollback rubs out everything since you picked up the pencil. Each test writes in pencil, and the fixture always rubs it out at the end.
+
+Leftover test data is behind many "flaky" database tests: the test passes on a fresh database and fails on the second run, or passes alone and fails in the full suite. Rollback clean-up also makes tests fast: no deleting, no re-seeding between tests.
 
 !!! note "Before you start"
     Read [Fixtures and conftest.py](../automation-testing/pytest/fixtures-and-conftest.md) and [CRUD tests](crud-tests.md).
 
-## What you will learn
-
-- What a transaction, a commit and a rollback are
-- What goes wrong when tests leave data behind
-- How the template rolls back every test with two fixtures
-- What a savepoint is, and why tests that expect an error need one
-
-## Why this matters at work
-
-Leftover test data is behind many "flaky" database tests: the test passes on a fresh database and fails on the second run, or passes alone and fails in the full suite. Rollback clean-up also makes tests fast: no deleting, no re-seeding between tests.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A transaction is writing in pencil. Commit goes over it in pen. Rollback rubs out everything since you picked up the pencil. Each test writes in pencil, and the fixture always rubs it out at the end.
-
-## Step by step
+## Undo every test's changes
 
 1. **See a rollback by hand.** Delete every order item, look, then roll back:
 
@@ -114,9 +102,6 @@ Leftover test data is behind many "flaky" database tests: the test passes on a f
     - emails sent, files written, or messages put on a queue.
     - sequences: a rolled-back insert still uses up an id. Never expect "the next id is 6".
 
-    !!! success "Check: you should now be able to"
-        Explain commit and rollback, roll back every test with fixtures, and wrap an expected error in a savepoint.
-
 ## When it goes wrong
 
 - **Tests pass alone and fail together.** One test commits, or uses a connection that isn't inside the rolled-back transaction. Every query must go through the `db` fixture.
@@ -124,16 +109,12 @@ Leftover test data is behind many "flaky" database tests: the test passes on a f
 - **The test hangs.** Another connection is waiting for a row your test has locked, or the other way round. Often it's the app, waiting for the test's uncommitted row. When the app has to see test data, use committed data and clean it up with a fixture.
 - **A test checks an id and fails on the second run.** Rolled-back inserts still use up ids. Read ids back with `RETURNING`.
 
-## Common mistakes
+- **Deleting test data in the last line of the test.** A failure skips it. Use rollback, or delete after `yield` in a fixture.
+- **Calling `conn.commit()` inside a test.** It writes for real, and rollback can't undo it.
+- **Running tests against a shared database with real data.** Rollback protects you, but one test that commits doesn't. Use a database only for tests.
 
-!!! warning "Common mistakes"
-    - **Deleting test data in the last line of the test.** A failure skips it. Use rollback, or delete after `yield` in a fixture.
-    - **Calling `conn.commit()` inside a test.** It writes for real, and rollback can't undo it.
-    - **Running tests against a shared database with real data.** Rollback protects you, but one test that commits doesn't. Use a database only for tests.
-
-!!! failure "If you see this error"
-    **`psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "customers_email_key"`** on the second run only.
-    The first run left its row behind. Delete the row once by hand, then move the test onto the rolled-back `db` fixture so it can't happen again.
+**`psycopg.errors.UniqueViolation: duplicate key value violates unique constraint "customers_email_key"`** on the second run only.
+The first run left its row behind. Delete the row once by hand, then move the test onto the rolled-back `db` fixture so it can't happen again.
 
 ## Try it yourself
 

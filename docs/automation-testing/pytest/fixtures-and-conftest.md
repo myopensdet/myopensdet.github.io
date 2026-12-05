@@ -8,34 +8,22 @@ tags:
 nav_title: "Fixtures and conftest.py"
 order: 30
 summary: "Shared setup and cleanup, without copy and paste."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Fixtures and conftest.py: Shared Setup and Cleanup Without Copy and Paste
+# Fixtures and conftest.py
 
 A **fixture** is setup that a test asks for by name. Write `def test_total(cart_with_items):`, and pytest builds a cart with items, hands it to the test, and cleans up afterwards. Fixtures can use other fixtures, clean up after themselves with `yield`, and live in `conftest.py` so every test can use them. They're the most important pytest feature after `assert`.
+
+A fixture is like a hotel room service. The test says "I need a cart with items", and it arrives ready. When the test leaves, someone tidies the room.
+The test never has to know how the room was set up.
+
+Real tests need setup: a logged-in user, test data in a database, a browser. Without fixtures, that setup is copied into every test, and every copy drifts a little. With fixtures, it's written once, cleaned up every time, and tests stay short enough to read.
 
 !!! note "Before you start"
     Read [Tests and asserts](tests-and-asserts.md) first. Run the commands from `examples/shop_project`.
 
-## What you will learn
-
-- How to write a fixture, and how a test asks for one
-- How fixtures build on each other
-- How to clean up after a test with `yield`
-- What scope means, and the built-in fixtures you'll use most
-
-## Why this matters at work
-
-Real tests need setup: a logged-in user, test data in a database, a browser. Without fixtures, that setup is copied into every test, and every copy drifts a little. With fixtures, it's written once, cleaned up every time, and tests stay short enough to read.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A fixture is like a hotel room service. The test says "I need a cart with items", and it arrives ready. When the test leaves, someone tidies the room.
-    The test never has to know how the room was set up.
-
-## Step by step
+## Share setup between tests
 
 1. **Read the fixtures.** These are from `tests/conftest.py`:
 
@@ -98,9 +86,6 @@ Real tests need setup: a logged-in user, test data in a database, a browser. Wit
 
     `python -m pytest --fixtures` lists every fixture you can use, with its docstring.
 
-    !!! success "Check: you should now be able to"
-        Write a fixture, use it in a test, clean up with `yield`, and choose between function and session scope.
-
 ## When it goes wrong
 
 - **`fixture 'carts' not found`.** A typo, or the fixture is in a `conftest.py` that isn't in the test's folder or above. pytest lists the fixtures it does know:
@@ -114,16 +99,12 @@ Real tests need setup: a logged-in user, test data in a database, a browser. Wit
 - **Cleanup doesn't run.** Code after `return` never runs. Use `yield` for fixtures that need cleanup.
 - **The setup is slow.** Look at `--durations=5`. If the same slow setup runs for every test and nothing changes it, a wider scope may help.
 
-## Common mistakes
+- **Calling a fixture like a function**, `cart()`, inside a test. Ask for it as an argument.
+- **Session scope for things tests change.** One test's changes leak into the next.
+- **One huge fixture that sets up everything.** Build small ones that use each other.
 
-!!! warning "Common mistakes"
-    - **Calling a fixture like a function**, `cart()`, inside a test. Ask for it as an argument.
-    - **Session scope for things tests change.** One test's changes leak into the next.
-    - **One huge fixture that sets up everything.** Build small ones that use each other.
-
-!!! failure "If you see this error"
-    **`ScopeMismatch: You tried to access the function scoped fixture cart with a session scoped request object`**
-    A session fixture asked for a function fixture. A long-lived fixture can't use a short-lived one. Widen the inner fixture's scope, or narrow the outer one.
+**`ScopeMismatch: You tried to access the function scoped fixture cart with a session scoped request object`**
+A session fixture asked for a function fixture. A long-lived fixture can't use a short-lived one. Widen the inner fixture's scope, or narrow the outer one.
 
 ## Try it yourself
 

@@ -8,32 +8,21 @@ tags:
 nav_title: "Writing scenarios with the business"
 order: 70
 summary: "Find the rules and examples together, before anyone builds."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Writing BDD Scenarios With the Business: Three Amigos and Example Mapping
+# Writing BDD scenarios with the business
 
 The scenarios are only as good as the conversation behind them. In BDD, that conversation has a name: **Three Amigos**. A product owner, a developer and a tester spend 25 minutes on one story before it's built. **Example mapping** gives that meeting a shape: rules, examples, and questions nobody can answer yet. The scenarios come out of it almost written.
+
+Before cooking a big dinner, the host, the cook and someone with allergies sit down for a few minutes. "No nuts. Is coconut a nut? Ask the guest." The questions you can't answer go on a list, not into the soup.
+
+Most bugs that reach users aren't coding mistakes. They're rules nobody agreed on: "once per order" meant "once per customer" to someone. Twenty-five minutes before building finds those, when changing them costs nothing.
 
 !!! note "Before you start"
     Read [what is BDD](what-is-bdd.md) and [Gherkin and feature files](gherkin-and-feature-files.md).
 
-## What you will learn
-
-- Who comes to a Three Amigos session, and what each person brings
-- How to run example mapping in 25 minutes
-- How to turn the cards into scenarios, and get them reviewed
-
-## Why this matters at work
-
-Most bugs that reach users aren't coding mistakes. They're rules nobody agreed on: "once per order" meant "once per customer" to someone. Twenty-five minutes before building finds those, when changing them costs nothing.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before cooking a big dinner, the host, the cook and someone with allergies sit down for a few minutes. "No nuts. Is coconut a nut? Ask the guest." The questions you can't answer go on a list, not into the soup.
-
-## Step by step
+## Run the example session
 
 1. **Get the three views in one room.**
 
@@ -66,25 +55,18 @@ Most bugs that reach users aren't coding mistakes. They're rules nobody agreed o
 
 5. **Keep them alive.** When a rule changes, the scenario changes first, in the same review as the code. When a bug is found, add the scenario that would have caught it, like "A coupon works only once" above.
 
-    !!! success "Check: you should now be able to"
-        Run a short example mapping session, and turn its rules and examples into scenarios the product owner has agreed to.
-
 ## When it goes wrong
 
 - **The product owner says "just test everything".** Ask for one example instead: "If I buy two books with SAVE10, what do I pay?" Examples are easier to answer than rules.
 - **The session goes over time arguing about one rule.** Write a red card, and move on. Someone takes the question away and comes back with an answer.
 - **The developer has already built it.** Map the examples anyway. Any example the code gets wrong is a bug found before release.
 
-## Common mistakes
+- **The tester writes every scenario alone, after the sprint.** That's test writing, not BDD.
+- **Scenarios as UI scripts.** The product owner can't review clicks. Write the behaviour.
+- **Leaving red cards unanswered.** An open question becomes a guess in the code.
 
-!!! warning "Common mistakes"
-    - **The tester writes every scenario alone, after the sprint.** That's test writing, not BDD.
-    - **Scenarios as UI scripts.** The product owner can't review clicks. Write the behaviour.
-    - **Leaving red cards unanswered.** An open question becomes a guess in the code.
-
-!!! failure "If you hear this"
-    **"We don't have time for meetings about every story."**
-    Do it for the stories with money, rules or risk: payments, prices, permissions. Twenty-five minutes on those saves days of rework.
+**"We don't have time for meetings about every story."**
+Do it for the stories with money, rules or risk: payments, prices, permissions. Twenty-five minutes on those saves days of rework.
 
 ## Try it yourself
 

@@ -9,33 +9,15 @@ tags:
 nav_title: "Review types"
 order: 40
 summary: "Pick the right kind of review, run it well, and write comments people act on."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Review Types: From a Quick Look to a Formal Inspection
+# Review types
 
 "Can you have a look at this?" is a review. So is a two-hour meeting with a checklist, roles and a written report. Both are useful, for different things. Using a big formal review for a small change wastes a morning. Using a quick look for a payment design misses the bugs that matter. This lesson shows the four types, when to pick each, and how to write comments that people actually act on.
 
-!!! note "Before you start"
-    Read [What static testing is](what-is-static-testing.md) first.
-    You don't need to install anything for this lesson.
-
-## What you will learn
-
-- The four review types, from least to most formal
-- How to choose the right one for the work in front of you
-- How to run a short review that finds real problems
-- How to write review comments that get acted on
-
-## Why this matters at work
-
-You will review stories, test plans, test code and pull requests every week. You will also be reviewed. Teams with a clear review habit catch problems early without slowing down. Teams without one either skip reviews or turn every review into a long argument.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Asking a friend to read your email before you send it is a quick review. Asking a lawyer to check a contract, line by line, with notes, is a formal one.
-    Both are reviews. You choose based on how much it costs if something is wrong.
+Asking a friend to read your email before you send it is a quick review. Asking a lawyer to check a contract, line by line, with notes, is a formal one.
+Both are reviews. You choose based on how much it costs if something is wrong.
 
 | Type | How it works | Good for |
 | --- | --- | --- |
@@ -44,7 +26,13 @@ You will review stories, test plans, test code and pull requests every week. You
 | **Technical review** | Experts check it against a standard, and agree on decisions | API designs, a test automation framework, architecture |
 | **Inspection** | The most formal: trained roles, a checklist, prepared reviewers, logged findings | High-risk work: payments, safety, security, regulated industries |
 
-## Step by step
+You will review stories, test plans, test code and pull requests every week. You will also be reviewed. Teams with a clear review habit catch problems early without slowing down. Teams without one either skip reviews or turn every review into a long argument.
+
+!!! note "Before you start"
+    Read [What static testing is](what-is-static-testing.md) first.
+    You don't need to install anything for this lesson.
+
+## Pick a review and run it
 
 1. **Choose the type by the cost of a mistake.** Ask: "If something here is wrong, how bad is it, and how late would we find out?"
 
@@ -87,9 +75,6 @@ You will review stories, test plans, test code and pull requests every week. You
 
     Tools catch the rest: [static analysis tools](static-analysis-tools.md) find unused imports and broken asserts before the review even starts.
 
-    !!! success "Check: you should now be able to"
-        Name the four review types, pick one for a given piece of work, and write a labelled comment.
-
 ## When it goes wrong
 
 - **Reviews turn into arguments.** Usually someone took a comment personally. Comment on the work, not the person, and use labels: a "suggest:" is easier to hear than a demand. If a thread passes three replies, stop typing and talk for five minutes.
@@ -97,16 +82,12 @@ You will review stories, test plans, test code and pull requests every week. You
 - **Pull requests wait days for a review.** Agree a team rule, like "first review within one working day", and keep pull requests small. A 50-line change gets reviewed in minutes. A 2,000-line change gets reviewed "later".
 - **You are new and don't feel you can comment on a senior's work.** Ask questions instead: "question: what happens here if the list is empty?" Questions are always welcome, and they often find the real bug.
 
-## Common mistakes
+- **Using one review type for everything.** A formal meeting for a typo fix, or a quick look at a payment design.
+- **Solving problems in the review meeting.** Find them in the meeting, solve them after.
+- **Thirty small comments and no important one.** Five clear comments that matter beat a page of nits.
 
-!!! warning "Common mistakes"
-    - **Using one review type for everything.** A formal meeting for a typo fix, or a quick look at a payment design.
-    - **Solving problems in the review meeting.** Find them in the meeting, solve them after.
-    - **Thirty small comments and no important one.** Five clear comments that matter beat a page of nits.
-
-!!! failure "If you see this error"
-    **"LGTM" (looks good to me), and nothing else, on every review.**
-    That isn't a review. If you approve, say what you checked: "Checked the error cases and the test names. The test for expired cards is missing; fine to add in a follow-up." It shows you read it, and it helps the next reviewer.
+**"LGTM" (looks good to me), and nothing else, on every review.**
+That isn't a review. If you approve, say what you checked: "Checked the error cases and the test names. The test for expired cards is missing; fine to add in a follow-up." It shows you read it, and it helps the next reviewer.
 
 ## Try it yourself
 

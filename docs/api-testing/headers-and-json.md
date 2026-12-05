@@ -8,17 +8,15 @@ tags:
 nav_title: "Headers and JSON"
 order: 40
 summary: "Accept, Content-Type and custom headers, and json= versus data=."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# Headers and JSON: What Goes With Every Request, and the Two Ways to Send Data
+# Headers and JSON
 
 **Headers** are the notes on the envelope. They say what kind of answer you want (`Accept`), what kind of body you are sending (`Content-Type`), who you are (`Authorization`), and anything else the API asks for. The **body** is the data, usually JSON. In `requests`, `json=` sends JSON and sets the right header for you, and `data=` sends a form. Mixing them up is one of the most common reasons a request "works in Postman but not in Python".
 
 !!! note "Before you start"
     Read [How HTTP works](how-http-works.md), and [JSON](../programming-for-testers/json.md) if JSON is new to you. The example file is `examples/headers_and_json.py`. It needs the internet.
-
-## Why testers need this
 
 Wrong headers cause confusing failures:
 
@@ -29,7 +27,7 @@ Wrong headers cause confusing failures:
 
 Response headers are worth testing too: the content type, caching rules, and security headers. A wrong `Content-Type` in a response breaks every app that trusts it.
 
-## How it works
+## What travels with a request
 
 ```mermaid
 sequenceDiagram
@@ -52,7 +50,7 @@ sequenceDiagram
 | `X-...` | Either | A custom header, like `X-Test-Run` |
 | `Cache-Control` | The server | Whether the answer may be stored, and for how long |
 
-## The code
+## Send JSON and read headers
 
 ```python title="examples/headers_and_json.py"
 --8<-- "modules/core_automation/api_testing/examples/headers_and_json.py"
@@ -74,8 +72,6 @@ Title: Sample Slide Show
 
 httpbin's `/headers` and `/anything` answer with what they received, so you can see exactly what your code sent.
 
-## Line by line
-
 **Sending headers.**
 
 - `headers={"Accept": "application/json", "X-Test-Run": "nightly-42"}` is a plain dictionary. The server saw both, plus `User-Agent`, which `requests` adds by itself.
@@ -92,7 +88,7 @@ httpbin's `/headers` and `/anything` answer with what they received, so you can 
 - `response.headers["Content-Type"]` says what the body is. Check it before you call `.json()`. Header names don't care about capital letters, so `response.headers["content-type"]` works too.
 - `response.json()["slideshow"]["title"]` reaches into the JSON body, like a nested dictionary.
 
-## How it is used in a real QA project
+## Headers and bodies in your tests
 
 - **One place for the common headers.** A test client sets `Accept`, `Authorization` and any custom headers once, in a `requests.Session`, so no test forgets them. See [an API client class](api-client-class.md).
 - **Check the response type.** A test that expects JSON checks that `Content-Type` starts with `application/json`. A wrong type is a bug, even when the body looks fine.

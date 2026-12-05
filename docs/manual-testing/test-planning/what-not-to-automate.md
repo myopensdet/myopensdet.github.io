@@ -8,35 +8,23 @@ tags:
 nav_title: "What not to automate"
 order: 50
 summary: "Decide what to automate, what to keep manual, and how long automation takes to pay back."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# What Not to Automate: A Checklist and a Payback Calculator
+# What not to automate
 
 Automation is the core of an SDET's job, which is exactly why you need to know when *not* to automate. An automated test costs time to write and time to keep working. If it runs rarely, checks something a human eye does better, or tests a feature that changes every week, it costs more than it saves. This lesson gives you a checklist and a small calculator, so the decision is quick and easy to explain.
+
+A dishwasher is great for the plates you use every day. You don't buy one to wash a single vase once a year, and you don't put your grandmother's painted teacup in it.
+Automate the everyday plates. Wash the vase and the teacup by hand.
+
+Teams that "automate everything" end up with slow, flaky suites that nobody trusts, and spend their days fixing tests instead of finding bugs. Teams that automate the right things have a fast suite that catches real problems. The difference is decisions like the ones in this lesson.
 
 !!! note "Before you start"
     It helps to have read [Choosing the right level](../test-levels/choosing-the-right-level.md).
     The calculator needs only Python. Run the commands from the `templates` folder.
 
-## What you will learn
-
-- What makes a check a good or a bad candidate for automation
-- How to work out the payback time with `automation_roi.py`
-- When to move a check to a lower level instead
-- How to explain "we won't automate this" to your team
-
-## Why this matters at work
-
-Teams that "automate everything" end up with slow, flaky suites that nobody trusts, and spend their days fixing tests instead of finding bugs. Teams that automate the right things have a fast suite that catches real problems. The difference is decisions like the ones in this lesson.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A dishwasher is great for the plates you use every day. You don't buy one to wash a single vase once a year, and you don't put your grandmother's painted teacup in it.
-    Automate the everyday plates. Wash the vase and the teacup by hand.
-
-## Step by step
+## Decide what stays manual
 
 1. **Go through the checklist.** For each check you might automate, answer the questions in the [automation checklist](index.md#templates):
 
@@ -100,9 +88,6 @@ Teams that "automate everything" end up with slow, flaky suites that nobody trus
 
 6. **Write the decision in the plan.** One line, with the reason, in the approach table: "Bengali layout: manual, needs a human eye, doesn't pay back." Then nobody asks again next sprint.
 
-    !!! success "Check: you should now be able to"
-        Use the checklist and the calculator to decide whether to automate a check, and explain the decision in one line.
-
 ## When it goes wrong
 
 - **Your manager wants "100% automation".** Ask what they want it for: faster releases, fewer bugs, less manual work? Then show the payback for a few checks. Most people care about the goal, not the number.
@@ -110,16 +95,12 @@ Teams that "automate everything" end up with slow, flaky suites that nobody trus
 - **A test you automated keeps breaking.** Count the upkeep honestly for a month, and run the calculator again with the real number. If it doesn't pay back any more, move it to a lower level or delete it (with the team's agreement).
 - **Everything feels too hard to automate.** The problem may be the app, not the tests: no test data API, no stable IDs on buttons. Write those down as requests to the developers. They make every future test cheaper.
 
-## Common mistakes
+- **Automating a feature that changes every week.** Wait until it settles.
+- **Forgetting upkeep.** A test costs time every month, not just once.
+- **Automating at the UI level by default.** Check whether a lower level can do it first.
 
-!!! warning "Common mistakes"
-    - **Automating a feature that changes every week.** Wait until it settles.
-    - **Forgetting upkeep.** A test costs time every month, not just once.
-    - **Automating at the UI level by default.** Check whether a lower level can do it first.
-
-!!! failure "If you see this error"
-    **`error: the following arguments are required: --upkeep-hours`**
-    The calculator needs all four numbers. If you don't know the upkeep, start with a guess like `--upkeep-hours 1`, and write down that it's a guess.
+**`error: the following arguments are required: --upkeep-hours`**
+The calculator needs all four numbers. If you don't know the upkeep, start with a guess like `--upkeep-hours 1`, and write down that it's a guess.
 
 ## Try it yourself
 

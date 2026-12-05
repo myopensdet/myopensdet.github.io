@@ -9,16 +9,15 @@ tags:
 nav_title: "Your first weeks in a new job"
 order: 20
 summary: "Map a framework you didn't write, make a first useful change, earn trust."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "professional_sdet/your_first_weeks"
 ---
 
-# Your First Weeks in a New SDET Job: Learn the Framework and Earn Trust, Step by Step
+# Your first weeks in a new SDET job
 
 You join a team with a test suite someone else wrote: hundreds of tests, odd helper names, and a README that says "run the tests". Everyone is busy. In a month, people will expect you to fix and extend it. This guide turns that first month into a plan, with a script that maps an unknown test suite in seconds.
 
-!!! example "The problem"
-    **Your new lead, on day one:** "Here's the repo. Get comfortable with it, and let me know if you need anything."
+**Your new lead, on day one:** "Here's the repo. Get comfortable with it, and let me know if you need anything."
 
 ## Step 1: See the shape of the first month
 

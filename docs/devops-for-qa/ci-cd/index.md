@@ -8,16 +8,15 @@ tags:
 nav_title: "CI/CD for testers"
 order: 40
 summary: "Design a test pipeline: when it runs, secrets, reports, a ready workflow."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "infrastructure/ci_cd"
 ---
 
-# CI/CD for Testers: Run Your Tests on Every Change, Step by Step
+# CI/CD for testers
 
 Tests that only run on your laptop protect nobody. They protect the team when they run **by themselves**, on every change, before the change is merged. This guide designs that pipeline for a real team, then builds it with a ready GitHub Actions workflow you can drop into your own repository.
 
-!!! example "The problem"
-    **Your lead:** "Last week a broken login reached the test environment, and we found out two days later. Can our tests run on every pull request, and stop the merge when they fail?"
+**Your lead:** "Last week a broken login reached the test environment, and we found out two days later. Can our tests run on every pull request, and stop the merge when they fail?"
 
 ## Step 1: Understand the words
 

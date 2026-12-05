@@ -9,33 +9,21 @@ tags:
 nav_title: "Logging in tests"
 order: 10
 summary: "Logging levels, named loggers, and pytest's log settings."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Logging in Tests: Python Logging Levels and pytest Log Settings
+# Logging in tests
 
 When a test fails, the first question is "what happened before?". **Logging** answers it: each step writes a short line, with a time, a level and where it came from. Unlike `print()`, log lines can be turned up or down, sent to a file, shown only for failed tests, and put in the HTML report. Python has logging built in, and pytest knows how to collect it.
+
+A ship's log has short entries: the time, what happened, how serious it was. On a calm day, the captain reads only the important ones. After a storm, every entry. Logging levels are that choice: write everything, read what you need.
+
+A failed test that says only `assert 400 == 201` sends someone to rerun it with prints added. One that logged `POST /api/orders -> 400` and the answer `{"detail": "Please accept the terms of sale"}` explains itself. Good logs save the hours between "it failed" and "I know why".
 
 !!! note "Before you start"
     Read [fixtures and conftest](../pytest/fixtures-and-conftest.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- The five logging levels, and what each is for in a test suite
-- Named loggers, and how to log one API call in one line
-- pytest's log settings: captured, live, and to a file
-- How to quiet other libraries, and how to test your own logs
-
-## Why this matters at work
-
-A failed test that says only `assert 400 == 201` sends someone to rerun it with prints added. One that logged `POST /api/orders -> 400` and the answer `{"detail": "Please accept the terms of sale"}` explains itself. Good logs save the hours between "it failed" and "I know why".
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A ship's log has short entries: the time, what happened, how serious it was. On a calm day, the captain reads only the important ones. After a storm, every entry. Logging levels are that choice: write everything, read what you need.
-
-## Step by step
+## Log what helps you debug
 
 1. **Know the levels.**
 
@@ -162,9 +150,6 @@ A failed test that says only `assert 400 == 201` sends someone to rerun it with 
 
     The first test fails the day someone logs a password.
 
-    !!! success "Check: you should now be able to"
-        Pick the right level for a line, log from a named logger, set up pytest's captured, live and file logs, quiet a noisy library, and check logs with `caplog`.
-
 ## When it goes wrong
 
 - **The log file stays empty.** The first version of this template wrote nothing to `reports/tests.log` from the tests: 0 lines. The practice shop's web server, uvicorn, sets up logging when it starts, and that closes every log handler already there, including the one pytest writes the file with. The fix, in `shop_app/server.py`, tells uvicorn to leave logging alone:
@@ -179,17 +164,13 @@ A failed test that says only `assert 400 == 201` sends someone to rerun it with 
 - **No log lines for a failed test.** The logger's lines are below `log_level`. A DEBUG line isn't collected with `log_level = INFO`. Lower it, or log at INFO.
 - **Every line appears twice.** Your code added its own handler to the root logger, and pytest has one too. In tests, don't add handlers: let pytest's settings do it.
 
-## Common mistakes
+- **`print()` instead of logging.** Prints can't be filtered by level, and have no time or source.
+- **Everything at INFO.** Bodies and values at INFO make the important lines hard to find. Details go at DEBUG.
+- **f-strings in log calls.** `log.debug(f"{big_object}")` builds the text even when DEBUG is off.
+- **Logging secrets "just for now".** Logs are copied into reports, tickets and chats. Hide them in the client, once.
 
-!!! warning "Common mistakes"
-    - **`print()` instead of logging.** Prints can't be filtered by level, and have no time or source.
-    - **Everything at INFO.** Bodies and values at INFO make the important lines hard to find. Details go at DEBUG.
-    - **f-strings in log calls.** `log.debug(f"{big_object}")` builds the text even when DEBUG is off.
-    - **Logging secrets "just for now".** Logs are copied into reports, tickets and chats. Hide them in the client, once.
-
-!!! failure "If you see this error"
-    **`--- Logging error ---`** then **`TypeError: not all arguments converted during string formatting`**
-    A log call has an argument but no `%s` for it, like `log.info("Removed", book)`. Logging prints this to the screen and carries on, so the line is lost. Write `log.info("Removed %s", book)`.
+**`--- Logging error ---`** then **`TypeError: not all arguments converted during string formatting`**
+A log call has an argument but no `%s` for it, like `log.info("Removed", book)`. Logging prints this to the screen and carries on, so the line is lost. Write `log.info("Removed %s", book)`.
 
 ## Try it yourself
 

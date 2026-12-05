@@ -9,33 +9,21 @@ tags:
 nav_title: "Config per database"
 order: 30
 summary: "One YAML file for every database, passwords kept out of it."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Database Test Config: One YAML File, Passwords From .env
+# Database test config
 
 Four databases means four hosts, ports, names and passwords. Spread through the code, they're impossible to change. In one config file they're easy to read, easy to change for another environment, and easy to keep secrets out of. The rule: **the config file says where, the environment says the password.**
+
+The config file is the address book: street, house number, name on the door. The password is the key, and keys don't go in the address book. Each person carries their own (the environment).
+
+The same tests run on your computer, in the pipeline and against staging. Only the settings change. A config file plus environment variables lets one test suite run everywhere, without anyone pasting a password into code.
 
 !!! note "Before you start"
     Read [Docker Compose for test databases](docker-compose-for-databases.md). You need the `.env` file from there.
 
-## What you will learn
-
-- How `config/databases.yaml` describes each database
-- Why the password isn't in it, and where it comes from instead
-- How to choose which databases a run uses
-- Why `yaml.safe_load`, never `yaml.load`
-
-## Why this matters at work
-
-The same tests run on your computer, in the pipeline and against staging. Only the settings change. A config file plus environment variables lets one test suite run everywhere, without anyone pasting a password into code.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The config file is the address book: street, house number, name on the door. The password is the key, and keys don't go in the address book. Each person carries their own (the environment).
-
-## Step by step
+## One file for every database
 
 1. **Read the config file.**
 
@@ -81,25 +69,18 @@ The same tests run on your computer, in the pipeline and against staging. Only t
 
     The 8 that passed are the SQLite tests. A database that *has* a password but can't be reached fails instead. In the pipeline, a missing database must never pass quietly.
 
-    !!! success "Check: you should now be able to"
-        Describe a database in the config file, keep its password in the environment, and choose which databases a run uses.
-
 ## When it goes wrong
 
 - **`pytest.UsageError: TEST_DATABASES: unknown database ['oracle']`.** The name isn't in `config/databases.yaml`. Check the spelling, or add the database.
 - **Every test is skipped.** No `.env` in the project folder, or you ran pytest from another folder. The skip reason says which variable is missing.
 - **A port in `.env` is ignored.** The line is commented out with `#`, or the database's block in the config has no `port_env`.
 
-## Common mistakes
+- **A password in the YAML file.** It goes to git with the file. Use `password_env`.
+- **`yaml.load(f)` without a safe loader.** Use `yaml.safe_load`.
+- **Printing the settings dict in a log or a failure.** It holds the password after `make_client`. The clients print only their name.
 
-!!! warning "Common mistakes"
-    - **A password in the YAML file.** It goes to git with the file. Use `password_env`.
-    - **`yaml.load(f)` without a safe loader.** Use `yaml.safe_load`.
-    - **Printing the settings dict in a log or a failure.** It holds the password after `make_client`. The clients print only their name.
-
-!!! failure "If you see this error"
-    **`LookupError: Set MYSQL_PASSWORD in .env or the environment to test mysql`**
-    Outside pytest, `make_client` raises this instead of skipping. Copy `config/.env.example` to `.env`, or `export MYSQL_PASSWORD=...` in the terminal.
+**`LookupError: Set MYSQL_PASSWORD in .env or the environment to test mysql`**
+Outside pytest, `make_client` raises this instead of skipping. Copy `config/.env.example` to `.env`, or `export MYSQL_PASSWORD=...` in the terminal.
 
 ## Try it yourself
 

@@ -9,16 +9,15 @@ tags:
 nav_title: "Test login and permissions, step by step"
 order: 35
 summary: "How login works, who may do what, ready tests for tokens and access, run, read."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/test_login_and_permissions"
 ---
 
-# How to Test Login, Tokens and Permissions in an API, Step by Step
+# How to test login, tokens and permissions in an API, step by step
 
 Login bugs are the ones that end up in the news: a customer who can read another customer's orders, a normal user who can open admin pages, a "logged out" session that still works. This guide takes you from nothing to automated login and permission tests: what to find out, what to check, and ready templates to copy. Follow the steps in order.
 
-!!! example "The situation"
-    **Your lead:** "We're adding orders to the customer app. Before release, can you make sure people can only see their own orders, and that login and logout really work?"
+**Your lead:** "We're adding orders to the customer app. Before release, can you make sure people can only see their own orders, and that login and logout really work?"
 
 You'll practise on a **small practice API** that runs on your own computer. It has login, tokens, orders and an admin page, and three access bugs of the kind real apps ship. When you finish, you point the same tests at your own app.
 

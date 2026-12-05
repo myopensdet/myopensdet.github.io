@@ -9,22 +9,20 @@ tags:
 nav_title: "The SDET role"
 order: 10
 summary: "What an SDET does, how to start the job well, and the templates for your first 90 days."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "think_like_a_tester/the_sdet_role"
 ---
 
-# The SDET Role: What the Job Is, and How to Start It Well
+# The SDET role
 
 This topic explains what an SDET does, and walks you through the first 90 days in the role. It gives you the checklists, plan and first test that people really use when they start.
 
-!!! info "In plain words"
-    Think of a building inspector. A manual tester walks through the house and checks each room by hand.
-    An SDET does that too, but also builds machines that check every room, every night, without being asked.
-    **SDET** means Software Development Engineer in Test: a tester who writes code to test software.
+Think of a building inspector. A manual tester walks through the house and checks each room by hand.
+An SDET does that too, but also builds machines that check every room, every night, without being asked.
+**SDET** means Software Development Engineer in Test: a tester who writes code to test software.
 
-!!! example "Your task"
-    You have tested your company's online shop by hand for two years. Your lead says: "We want you as the team's first SDET. Can you plan your first 90 days?"
-    This page walks through that plan. The same steps work if you are starting a new SDET job, joining a new team, or asked to "start automating" for the first time.
+You have tested your company's online shop by hand for two years. Your lead says: "We want you as the team's first SDET. Can you plan your first 90 days?"
+This page walks through that plan. The same steps work if you are starting a new SDET job, joining a new team, or asked to "start automating" for the first time.
 
 ## Jump to what you need
 
@@ -34,7 +32,7 @@ This topic explains what an SDET does, and walks you through the first 90 days i
 - [The seven testing principles](seven-testing-principles.md): the ideas every tester works by
 - [The test process and testware](test-process-and-testware.md): the seven activities of testing, and what each one produces
 
-## 1. Understand the ask
+## 1. What "be our SDET" means here
 
 "Be our SDET" can mean many things. Use the [day-one questions](../../working-as-a-qa/learning-a-new-area/index.md#templates) from the last topic, and ask your lead:
 
@@ -48,7 +46,7 @@ This topic explains what an SDET does, and walks you through the first 90 days i
 
 The answers show the job is not "stop testing, start coding". It is testing, plus code that saves the team time.
 
-## 2. Picture the system
+## 2. Where an SDET fits in the team
 
 Draw where an SDET fits in the team: how a change travels from an idea to users.
 
@@ -64,14 +62,14 @@ flowchart LR
 
 The SDET does not wait at the end. They join at the start (reviewing the idea) and they own the machine in the middle (the automated tests).
 
-## 3. Learn just enough
+## 3. The first week
 
 Don't try to learn every tool at once. In the first week, work through the [new team onboarding checklist](#templates): access, people, the product, the existing tests. Then read two pages on this site:
 
 1. [What an SDET does](what-an-sdet-does.md) (15 minutes).
 2. [The seven testing principles](seven-testing-principles.md): the ideas your team will expect you to know (20 minutes).
 
-## 4. Get something running
+## 4. Write a smoke test
 
 The first test most SDETs write on a new team is a **smoke test**: the quickest check that the app is up after a deploy. Copy the [smoke test template](#templates), point it at the shop, and run it:
 
@@ -98,7 +96,7 @@ FAILED test_smoke.py::test_page_loads[/basket] - AssertionError: /basket answ...
 
 Four checks in a fifth of a second, after every deploy, forever. That is the kind of thing an SDET builds.
 
-## 5. Decide what to automate first
+## 5. Pick the first checks to automate
 
 List the checks your team repeats by hand before each release. Run each one through the [automation readiness checklist](#templates):
 
@@ -111,7 +109,7 @@ List the checks your team repeats by hand before each release. Run each one thro
 
 Not every check should be automated. The checklist makes the choice clear, and gives you an answer when someone asks "why not automate everything?"
 
-## 6. Write a one-page plan
+## 6. A 30-60-90 day plan
 
 Turn your choices into a [30-60-90 day plan](#templates), and agree it with your lead:
 
@@ -123,36 +121,39 @@ Turn your choices into a [30-60-90 day plan](#templates), and agree it with your
 
 Every goal has proof you can show. "Learn Python" can't be checked. "The checkout test runs in the pipeline" can.
 
-## 7. Build in small steps
+## 7. Automate one check a week
 
 Keep testing by hand while you build. Each week, automate one check, starting with the most boring and most repeated one. Run each new test as soon as you write it, and ask a developer to review the code. The [Python for testers](../../programming-for-testers/index.md) and [pytest](../../automation-testing/pytest/index.md) topics teach the code.
 
-## 8. Report and get feedback
+## 8. Show your lead every two weeks
 
 Every two weeks, show your lead three things: the tests you added, a problem they caught, and what is still checked by hand. At each check-in, update the plan's table. Plans change, and that is fine, as long as the change is written down.
 
-## 9. Keep learning on your own
+## 9. One skill a month
 
 Pick one new skill per month from the [Skills Matrix](../../getting-started/skills-matrix.md), and tie it to a real task on your team. Next, read [Test levels and the pyramid](../test-levels/index.md) to decide which kinds of tests to build first.
 
-!!! tip "How an experienced SDET thinks about this"
-    - Code is a tool for testing, not the goal. A test that nobody runs or trusts is worth nothing.
-    - Keep your tester's eye. The best SDETs still explore by hand, because automation only checks what someone thought of.
-    - Automate what is boring, repeated and stable first. A page that changes every week is a poor first target.
-    - Ask developers to review your test code. It is the fastest way to learn, and it makes them trust the tests.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - You stopped testing by hand completely as soon as you started coding.
-    - You count tests instead of problems caught. 500 tests that never fail may test nothing useful.
-    - Your plan says "learn Python" with no proof of being done.
-    - You try to automate everything at once, and finish nothing.
-    - Only you can run or fix the tests. If you are on holiday, nobody can use them.
+- Code is a tool for testing, not the goal. A test that nobody runs or trusts is worth nothing.
+- Keep your tester's eye. The best SDETs still explore by hand, because automation only checks what someone thought of.
+- Automate what is boring, repeated and stable first. A page that changes every week is a poor first target.
+- Ask developers to review your test code. It is the fastest way to learn, and it makes them trust the tests.
 
-!!! question "Stuck? Try this"
-    - **You don't know where to start.** Write a smoke test. It is small, useful on day one, and teaches you how the team deploys.
-    - **The existing tests are a mess.** Don't rewrite them. Run them, list what fails and why, and fix one thing per week.
-    - **Nobody has time for your questions.** Collect them in the onboarding checklist, and ask them all in one 30-minute meeting.
-    - **You can't get access to an environment.** Tell your lead on day one, in writing. Missing access is one of the most common reasons a new SDET is stuck for weeks.
+Warning signs to look for:
+
+- You stopped testing by hand completely as soon as you started coding.
+- You count tests instead of problems caught. 500 tests that never fail may test nothing useful.
+- Your plan says "learn Python" with no proof of being done.
+- You try to automate everything at once, and finish nothing.
+- Only you can run or fix the tests. If you are on holiday, nobody can use them.
+
+## If you get stuck
+
+- **You don't know where to start.** Write a smoke test. It is small, useful on day one, and teaches you how the team deploys.
+- **The existing tests are a mess.** Don't rewrite them. Run them, list what fails and why, and fix one thing per week.
+- **Nobody has time for your questions.** Collect them in the onboarding checklist, and ask them all in one 30-minute meeting.
+- **You can't get access to an environment.** Tell your lead on day one, in writing. Missing access is one of the most common reasons a new SDET is stuck for weeks.
 
 ## Templates
 

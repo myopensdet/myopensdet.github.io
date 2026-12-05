@@ -9,32 +9,21 @@ tags:
 nav_title: "Excel test data"
 order: 30
 summary: "Run the business team's spreadsheet as tests."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Read Test Data From Excel With openpyxl
+# Read test data from Excel with openpyxl
 
 Business teams live in Excel. The discount rules, the price list, the list of edge cases from the last incident: it's all in a sheet. Instead of copying it into code (and letting the copy go stale), **read the sheet itself** and run every row as a test. When they change the sheet, the tests change with it.
+
+The business team writes the exam questions and answers in their own notebook. You don't copy them out by hand: you read the notebook directly, every time.
+
+When the rules and the tests come from the same sheet, nobody argues about whether the test is "right". If a row fails, either the code or the sheet is wrong, and the business team can answer which in one look.
 
 !!! note "Before you start"
     Read [CSV, JSON and YAML data](csv-json-yaml-data.md). The template needs `openpyxl` (in its `requirements.txt`).
 
-## What you will learn
-
-- How to read one named sheet with `openpyxl`
-- What Excel does to numbers, true/false values and empty cells
-- Why a formula cell can come back as `None`, and what to do about it
-
-## Why this matters at work
-
-When the rules and the tests come from the same sheet, nobody argues about whether the test is "right". If a row fails, either the code or the sheet is wrong, and the business team can answer which in one look.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The business team writes the exam questions and answers in their own notebook. You don't copy them out by hand: you read the notebook directly, every time.
-
-## Step by step
+## Read the sheet into tests
 
 1. **Look at the sheet.** `test_data/discount_rules.xlsx`, sheet `Discounts`:
 
@@ -91,25 +80,18 @@ When the rules and the tests come from the same sheet, nobody argues about wheth
 
     Ask for expected values typed in by hand, not worked out by a formula. A formula that uses the same rule as the code proves nothing anyway.
 
-    !!! success "Check: you should now be able to"
-        Read a named Excel sheet as test cases, convert its numbers and true/false cells safely, and explain why a formula cell can be `None`.
-
 ## When it goes wrong
 
 - **`KeyError: 'Worksheet Discount does not exist.'`** The code asked for `Discount`, and the sheet is called `Discounts`. Names must match exactly, spaces too.
 - **`ValueError: Not a number: None`.** An empty cell, or a formula with no saved value. Find the row, and ask for a typed value.
 - **`ValueError: discount_rules.xlsx, case 7: no 'rule' value`.** A row has something in it but no name. Often a note typed below the table: move notes to another sheet.
 
-## Common mistakes
+- **Reading the sheet by position (`workbook.active`) when it has several sheets.** Someone reorders them, and you test the wrong one. Use the sheet's name.
+- **`Decimal(cell_value)` on a float.** Use `Decimal(str(cell_value))`.
+- **Keeping your own copy of the sheet in the repo and never updating it.** Agree with the team where the real file lives, and who changes it.
 
-!!! warning "Common mistakes"
-    - **Reading the sheet by position (`workbook.active`) when it has several sheets.** Someone reorders them, and you test the wrong one. Use the sheet's name.
-    - **`Decimal(cell_value)` on a float.** Use `Decimal(str(cell_value))`.
-    - **Keeping your own copy of the sheet in the repo and never updating it.** Agree with the team where the real file lives, and who changes it.
-
-!!! failure "If you see this error"
-    **`zipfile.BadZipFile: File is not a zip file`**
-    The file isn't really `.xlsx`. It may be an old `.xls`, or a CSV renamed to `.xlsx`. Ask for "Excel Workbook (.xlsx)", or save it again in that format.
+**`zipfile.BadZipFile: File is not a zip file`**
+The file isn't really `.xlsx`. It may be an old `.xls`, or a CSV renamed to `.xlsx`. Ask for "Excel Workbook (.xlsx)", or save it again in that format.
 
 ## Try it yourself
 

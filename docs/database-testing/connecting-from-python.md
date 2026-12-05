@@ -9,33 +9,21 @@ tags:
 nav_title: "Connecting from Python"
 order: 30
 summary: "Connect with psycopg, pass values as parameters, and read rows as dicts."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Connect to PostgreSQL From Python With psycopg
+# Connect to PostgreSQL from Python with psycopg
 
 Queries typed in `psql` are for looking around. Tests need the same queries from Python, so they run in the pipeline on every change. For PostgreSQL the usual library is **psycopg** (version 3). This lesson connects, runs a query with a value, reads the rows, and then puts that in a small client class the tests share.
+
+A connection is a phone call to the database. You dial once (the address and password), say what you want (the query), hear the answer (the rows), and hang up. A parameter is like spelling a name out letter by letter: the database writes down exactly what you said, and never mistakes it for an instruction.
+
+Every database test starts with a connection. Get two things right on day one: the password never goes in a file, and values never get pasted into the SQL text. The first leaks secrets through git. The second is **SQL injection**, one of the most common security holes there is, and a test suite that builds SQL with f-strings teaches the whole team the wrong habit.
 
 !!! note "Before you start"
     Read [SQL for testers](sql-for-testers.md), and have the bookshop database running. Install the library in your virtual environment: `python -m pip install "psycopg[binary]==3.3.9"`. The `[binary]` part brings a ready-built copy, so you don't need PostgreSQL's own files on your computer.
 
-## What you will learn
-
-- How to connect with an address kept in an environment variable
-- Why values go in as parameters, never pasted into the SQL
-- How to read rows as dicts
-- How a small `DbClient` class keeps tests short
-
-## Why this matters at work
-
-Every database test starts with a connection. Get two things right on day one: the password never goes in a file, and values never get pasted into the SQL text. The first leaks secrets through git. The second is **SQL injection**, one of the most common security holes there is, and a test suite that builds SQL with f-strings teaches the whole team the wrong habit.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A connection is a phone call to the database. You dial once (the address and password), say what you want (the query), hear the answer (the rows), and hang up. A parameter is like spelling a name out letter by letter: the database writes down exactly what you said, and never mistakes it for an instruction.
-
-## Step by step
+## Talk to the database from Python
 
 1. **Keep the address in an environment variable.** The address holds the user, password, host, port and database name. Set it in the terminal, never in code:
 
@@ -97,9 +85,6 @@ Every database test starts with a connection. Get two things right on day one: t
 
     The `db` fixture comes from the [transactions lesson](transactions-and-cleanup.md).
 
-    !!! success "Check: you should now be able to"
-        Connect with an address from the environment, pass values as parameters, read rows as dicts, and explain SQL injection with an example.
-
 ## When it goes wrong
 
 - **`KeyError: 'DATABASE_URL'`.** The variable isn't set in this terminal. Each new terminal starts without it. Run the `export` line again. The template's `database_url()` gives a clearer message: `Set the environment variable DATABASE_URL first`.
@@ -117,17 +102,13 @@ psycopg.OperationalError: connection failed: connection to server at "127.0.0.1"
 psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5433 failed: could not receive data from server: Connection refused
 ```
 
-## Common mistakes
+- **Building SQL with f-strings or `+`.** Use `%s` and a tuple of values. Only table and column names can't be parameters. Never take those from user input.
+- **The password in the code or in `pytest.ini`.** It ends up in git history forever. Use an environment variable.
+- **Printing the connection address in a log.** It holds the password.
+- **`(5)` instead of `(5,)`.** Without the comma it isn't a tuple.
 
-!!! warning "Common mistakes"
-    - **Building SQL with f-strings or `+`.** Use `%s` and a tuple of values. Only table and column names can't be parameters. Never take those from user input.
-    - **The password in the code or in `pytest.ini`.** It ends up in git history forever. Use an environment variable.
-    - **Printing the connection address in a log.** It holds the password.
-    - **`(5)` instead of `(5,)`.** Without the comma it isn't a tuple.
-
-!!! failure "If you see this error"
-    **`psycopg.ProgrammingError: the query has 0 placeholders but 1 parameters were passed`**
-    You wrote `?` as the placeholder, from SQLite or another library. psycopg uses `%s`. The same error appears if you forgot the placeholder altogether.
+**`psycopg.ProgrammingError: the query has 0 placeholders but 1 parameters were passed`**
+You wrote `?` as the placeholder, from SQLite or another library. psycopg uses `%s`. The same error appears if you forgot the placeholder altogether.
 
 ## Try it yourself
 

@@ -9,33 +9,15 @@ tags:
 nav_title: "Statement and branch coverage"
 order: 90
 summary: "Measure which lines and branches your tests run, and find the paths nobody tested."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Statement and Branch Coverage: See Which Code Your Tests Really Run
+# Statement and branch coverage
 
 Every technique so far started from the rules: the story, the spec, the settings. This one starts from the code. Coverage tools watch your tests run and tell you which lines, and which ways through each `if`, were never used. That is called white-box testing, because you look inside the box. It is the quickest way to find code that no test has ever touched.
 
-!!! note "Before you start"
-    You should be able to read a short Python function with `if` in it, and run tests with pytest.
-    To run the example: `pip install pytest coverage`, then run the commands from the `examples/coverage_demo` folder.
-
-## What you will learn
-
-- What statement coverage and branch coverage measure
-- How to run [coverage.py](https://coverage.readthedocs.io/) with pytest, and read the report
-- A real bug hiding behind "100% coverage"
-- What coverage can't tell you, and how teams use the number well
-
-## Why this matters at work
-
-Sooner or later someone will ask "what is our test coverage?" and put a number on a dashboard. Knowing what the number means, and what it doesn't, keeps you from both mistakes: ignoring untested code, and believing a high number means the code is well tested.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a building with many rooms and doors. A safety inspector who says "I walked through every room" sounds thorough. But did they try every door? Some rooms have two doors, and one of them might be locked or broken.
-    **Statement coverage** asks "did the tests walk through every room (every line)?" **Branch coverage** asks "did they also try every door (every way out of each `if`)?"
+Think of a building with many rooms and doors. A safety inspector who says "I walked through every room" sounds thorough. But did they try every door? Some rooms have two doors, and one of them might be locked or broken.
+**Statement coverage** asks "did the tests walk through every room (every line)?" **Branch coverage** asks "did they also try every door (every way out of each `if`)?"
 
 ```mermaid
 flowchart TB
@@ -49,7 +31,13 @@ flowchart TB
 
 An `if` with no `else` still has two ways out: into the block, and past it. Statement coverage only notices the first one. Branch coverage counts both.
 
-## Step by step
+Sooner or later someone will ask "what is our test coverage?" and put a number on a dashboard. Knowing what the number means, and what it doesn't, keeps you from both mistakes: ignoring untested code, and believing a high number means the code is well tested.
+
+!!! note "Before you start"
+    You should be able to read a short Python function with `if` in it, and run tests with pytest.
+    To run the example: `pip install pytest coverage`, then run the commands from the `examples/coverage_demo` folder.
+
+## Measure, then fill the gap
 
 1. **Look at the code and its test.** A loyalty points rule: one point per whole dollar, members get double, and a first order gets 50 extra points. This version has a bug, on purpose. Can you spot it before the tools do?
 
@@ -167,9 +155,6 @@ An `if` with no `else` still has two ways out: into the block, and past it. Stat
 
     The command ends with exit code 2, so a CI pipeline stops. Use this to stop coverage *going down*, not as a target to chase.
 
-    !!! success "Check: you should now be able to"
-        Run coverage with and without branches, read the Missing column, and explain how 100% line coverage hid the crash.
-
 ## When it goes wrong
 
 - **Someone wants "100% coverage" as a rule.** Explain the cost. The last few percent are often error handling and odd cases that take a long time to test, and people start writing tests that run code without checking anything, just to move the number. A better rule: "new and changed code is covered, and coverage doesn't go down".
@@ -177,16 +162,12 @@ An `if` with no `else` still has two ways out: into the block, and past it. Stat
 - **The report includes files you don't care about**, like the tests themselves or other people's packages. Use `--include` on the command line, or `source` and `omit` in `.coveragerc`, so the number is about your code.
 - **The number is different on your computer and in CI.** Usually one of them measures branches and the other doesn't, or they include different files. Put the settings in `.coveragerc` and commit it, so everyone measures the same way.
 
-## Common mistakes
+- **Only measuring lines.** Turn on branch coverage. It costs nothing and finds the skipped paths.
+- **Treating coverage as a quality score.** It is a map of what was never run, not proof that what ran is right.
+- **Writing tests from the coverage report alone.** Use the report to find untested paths, then write the expected result from the rules, not from what the code does.
 
-!!! warning "Common mistakes"
-    - **Only measuring lines.** Turn on branch coverage. It costs nothing and finds the skipped paths.
-    - **Treating coverage as a quality score.** It is a map of what was never run, not proof that what ran is right.
-    - **Writing tests from the coverage report alone.** Use the report to find untested paths, then write the expected result from the rules, not from what the code does.
-
-!!! failure "If you see this error"
-    **`No data to report.`**
-    The report found no measurements. Either you forgot to run `python -m coverage run -m pytest` first, or you ran it in a different folder. Run both commands from the same folder. Coverage saves its data in a file called `.coverage` in that folder (add it to `.gitignore`).
+**`No data to report.`**
+The report found no measurements. Either you forgot to run `python -m coverage run -m pytest` first, or you ran it in a different folder. Run both commands from the same folder. Coverage saves its data in a file called `.coverage` in that folder (add it to `.gitignore`).
 
 ## Try it yourself
 

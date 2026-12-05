@@ -9,16 +9,15 @@ tags:
 nav_title: "Test idea banks"
 order: 20
 summary: "Ready lists of test ideas for login, search, checkout and more."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "toolbox/test_idea_banks"
 ---
 
-# Test Idea Banks: What to Test for Login, Checkout, Payments and More
+# Test idea banks
 
 A blank page is the hardest start for a test plan. Most features are made of parts every app has: a login, a form, a payment, a list to search. The bugs in those parts are the same from app to app. These banks hold the ideas for nine common parts, so you start from 20 good ideas instead of zero, and spend your time on what makes **your** feature different.
 
-!!! example "The problem"
-    **Your lead:** "Gift cards go to QA tomorrow. Customers buy them at checkout and get the code by email. Can you send your test ideas by the end of the day?"
+**Your lead:** "Gift cards go to QA tomorrow. Customers buy them at checkout and get the code by email. Can you send your test ideas by the end of the day?"
 
 ## Step 1: See how the banks fit together
 

@@ -10,18 +10,16 @@ summary: "One plain sentence for the card on the section overview."
 ---
 
 <!-- Topic playbook: "First time? Start here" (Style guide 7.1).
+     Keep the step numbers and order, but rename every heading for this topic:
+     "4. Run the shop tests", not "4. Get something running".
      One realistic work request, walked through from start to finish.
      Keep the front matter that scripts/new_topic.py created for you. -->
 
 # TOPIC TITLE
 
-<!-- One sentence: what this topic helps you do at work. -->
-
-!!! info "In plain words"
-    <!-- Two or three sentences and an everyday comparison. No jargon yet. -->
-
-!!! example "Your task"
-    <!-- The realistic request. Example: "Your manager says: we're adding BDD, can you set it up?" -->
+<!-- Plain text, no boxes: one sentence on what this topic helps you do at work,
+     an everyday comparison, then the realistic request.
+     Example: "Your manager says: we're adding BDD, can you set it up?" -->
 
 ## Jump to what you need
 
@@ -73,14 +71,14 @@ flowchart LR
 
 <!-- What to read next, practice ideas, official docs to bookmark. -->
 
-!!! tip "How an experienced SDET thinks about this"
-    <!-- The judgement calls that come with experience. -->
+## Habits and warning signs
 
-!!! warning "Red flags"
-    <!-- Signs the plan is going wrong. -->
+<!-- The judgement calls that come with experience, then
+     "Warning signs to look for:" and the signs the plan is going wrong. -->
 
-!!! question "Stuck? Try this"
-    <!-- The common ways people get stuck in this area, and what to do about each. -->
+## If you get stuck
+
+<!-- The common ways people get stuck in this area, and what to do about each. -->
 
 ## Templates
 

@@ -8,33 +8,21 @@ tags:
 nav_title: "Waits"
 order: 30
 summary: "Auto-waiting, expect(), and why sleep makes tests flaky."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Waits in Playwright: Auto-Waiting, expect() and Never Sleeping
+# Waits in Playwright
 
 Web pages don't finish at once. The HTML arrives, then scripts run, then data loads from the server, then the page changes again. A test that checks too early fails, and one that waits a fixed time is slow, and still fails on a slow day. That's the main source of **flaky tests**: they pass and fail with no code change. Playwright solves most of it for you. This lesson shows what it waits for, what it doesn't, and a real race this template's own tests found.
+
+You're waiting for a bus. You don't stand for exactly 7 minutes and then leave. You watch the road and get on when the bus comes. If it hasn't come after 20 minutes, you give up and walk. `expect()` watches the road. `sleep(7)` is the stopwatch.
+
+Teams stop trusting a suite with flaky tests. People rerun until it's green, real failures get ignored, and the suite stops protecting anyone. Most flaky UI tests have one of two causes: a check that runs before the page is ready, or a fixed `sleep` that's sometimes too short. Both are fixed by waiting for what a user would wait for.
 
 !!! note "Before you start"
     Read [choosing locators](choosing-locators.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- What Playwright waits for before an action
-- How `expect()` checks again until the page matches
-- Which calls don't wait, and what to use instead
-- How to wait for "the page is ready" in a page object
-
-## Why this matters at work
-
-Teams stop trusting a suite with flaky tests. People rerun until it's green, real failures get ignored, and the suite stops protecting anyone. Most flaky UI tests have one of two causes: a check that runs before the page is ready, or a fixed `sleep` that's sometimes too short. Both are fixed by waiting for what a user would wait for.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    You're waiting for a bus. You don't stand for exactly 7 minutes and then leave. You watch the road and get on when the bus comes. If it hasn't come after 20 minutes, you give up and walk. `expect()` watches the road. `sleep(7)` is the stopwatch.
-
-## Step by step
+## Let Playwright do the waiting
 
 1. **Actions wait by themselves.** Before `click()`, `fill()` or `check()`, Playwright waits until the element is there, visible, stable (not moving), enabled, and not covered by something else. In the template, `add_to_cart` clicks a button that only exists after the book list loads, and there is no wait in the code. The template gives up after 10 seconds: `context.set_default_timeout(10_000)` in `tests/conftest.py`. Without that line, it's 30.
 
@@ -111,26 +99,19 @@ Teams stop trusting a suite with flaky tests. People rerun until it's green, rea
 
 6. **Never sleep.** `time.sleep(2)` and `page.wait_for_timeout(2000)` wait 2 seconds every time, even when the page was ready after 0.1, and still fail on the day it takes 2.1. The template's topic test fails if a test file contains either one.
 
-    !!! success "Check: you should now be able to"
-        Say which calls wait and which don't, write checks with `expect()`, and make a page object wait until its page is ready.
-
 ## When it goes wrong
 
 - **A check fails, but the screenshot shows the right value.** The check read the page too early, and the screenshot was taken later. Look for `count()`, `inner_text()` or `is_visible()` in an `assert`, and use `expect()` instead.
 - **`Timeout 10000ms exceeded`, waiting for a locator.** The element never matched: a wrong locator, a page that never got there, or a field inside an iframe. The call log says what it waited for.
 - **The test passes locally, fails in the pipeline.** Pipelines are slower. A fixed sleep, or a read without waiting, works on your laptop and not there. Replace both with `expect()`.
 
-## Common mistakes
+- **`assert locator.is_visible()`.** Reads once. Use `expect(locator).to_be_visible()`.
+- **Raising every timeout to 60 seconds.** Real failures then take a minute each. Fix what you wait for instead.
+- **`wait_for_load_state("networkidle")` everywhere.** It waits for the network to be quiet for a moment, which some pages never are. Wait for what the user sees.
+- **Retrying flaky tests until they pass.** The flakiness may be a real race, like the one above.
 
-!!! warning "Common mistakes"
-    - **`assert locator.is_visible()`.** Reads once. Use `expect(locator).to_be_visible()`.
-    - **Raising every timeout to 60 seconds.** Real failures then take a minute each. Fix what you wait for instead.
-    - **`wait_for_load_state("networkidle")` everywhere.** It waits for the network to be quiet for a moment, which some pages never are. Wait for what the user sees.
-    - **Retrying flaky tests until they pass.** The flakiness may be a real race, like the one above.
-
-!!! failure "If you see this error"
-    **`AssertionError: Locator expected to have count '0'` with `Actual value: 4`**
-    From the same race: a search for "cooking" matches nothing, but the four books from the first load arrived after the search started, and stayed. More results than expected usually means an older answer arrived late. Make the page object wait until the page is ready before acting, and report the race to the developers: users can hit it too.
+**`AssertionError: Locator expected to have count '0'` with `Actual value: 4`**
+From the same race: a search for "cooking" matches nothing, but the four books from the first load arrived after the search started, and stayed. More results than expected usually means an older answer arrived late. Make the page object wait until the page is ready before acting, and report the race to the developers: users can hit it too.
 
 ## Try it yourself
 

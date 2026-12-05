@@ -8,10 +8,10 @@ tags:
 nav_title: "GET, POST, PUT, PATCH, DELETE"
 order: 20
 summary: "The five methods on one booking, and the difference between PUT and PATCH."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# GET, POST, PUT, PATCH and DELETE: The Five Methods on One Booking
+# GET, POST, PUT, PATCH and DELETE
 
 Five HTTP methods do almost all the work in a REST API. **GET** reads, **POST** creates, **PUT** replaces, **PATCH** changes part of something, and **DELETE** removes it. Together they are often called CRUD: create, read, update, delete. This lesson runs all five on one real booking, and shows what to check after each one.
 
@@ -22,8 +22,6 @@ Five HTTP methods do almost all the work in a REST API. **GET** reads, **POST** 
     export BOOKER_USERNAME=admin BOOKER_PASSWORD=password123
     ```
 
-## Why testers need this
-
 Most API bugs hide in updates and deletes, not in reads:
 
 - a PATCH that wipes the fields you didn't send,
@@ -33,7 +31,7 @@ Most API bugs hide in updates and deletes, not in reads:
 
 If you know what each method *should* do, you know what to check. A test that only looks at the status code misses all four.
 
-## How it works
+## Five methods, one booking
 
 ```mermaid
 sequenceDiagram
@@ -63,7 +61,7 @@ sequenceDiagram
 | PATCH | Changes part of it | Yes, only the changed fields | No | Not always |
 | DELETE | Removes | Usually no | No | Yes: after the first, it is already gone |
 
-## The code
+## Create, read, change, delete
 
 ```python title="examples/methods_tour.py"
 --8<-- "modules/core_automation/api_testing/examples/methods_tour.py"
@@ -85,8 +83,6 @@ GET     404 Not Found
 ```
 
 Your booking id will be different.
-
-## Line by line
 
 **Logging in.**
 
@@ -117,7 +113,7 @@ Your booking id will be different.
 - The answer is `201 Created`, which is the wrong status code for a delete. A good API answers `200` or `204`. That is a real bug in this demo API, worth a note in a test report.
 - The last GET gives `404 Not Found`. That is the proof the data is gone. Never trust the DELETE answer alone.
 
-## How it is used in a real QA project
+## Testing each method
 
 - **One CRUD test per resource.** Teams write a test like this tour for each main thing in the API (users, orders, devices). It is the first API test a new project gets. See [the API project](index.md) for one in pytest.
 - **Check the other fields after PATCH.** Read the item before and after, and compare the two. Only the fields you sent should differ.

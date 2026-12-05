@@ -9,32 +9,21 @@ tags:
 nav_title: "BDD for API and UI"
 order: 60
 summary: "The same scenarios, through the API and through the web page."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# BDD for API and UI: One Feature File, Two Ways In
+# BDD for API and UI
 
 A scenario describes behaviour: "When I apply the coupon SAVE10, then the cart total is 44.98". It doesn't say whether that happens through the API or the web page, and it shouldn't. With a **driver** between the steps and the app, the same feature files and the same steps run through the API (fast, for every change) and through the web page with Playwright (slower, for what users really see).
+
+You can order at a café by phone or at the counter. The order is the same: one coffee, no sugar. The phone and the counter are two drivers. The scenario is the order.
+
+Teams often have two sets of BDD tests, one for the API and one for the UI, that slowly drift apart. One set of scenarios with two drivers means one place to change a rule, and the API run gives fast feedback while the UI run proves the page works too.
 
 !!! note "Before you start"
     Read [tags and hooks](tags-and-hooks.md). For the web page runs, once per computer: `python -m playwright install chromium`.
 
-## What you will learn
-
-- The driver pattern: one interface, an API driver and a UI driver
-- How to switch target in behave and in pytest-bdd
-- What the UI run adds, and what to look at when it fails
-
-## Why this matters at work
-
-Teams often have two sets of BDD tests, one for the API and one for the UI, that slowly drift apart. One set of scenarios with two drivers means one place to change a rule, and the API run gives fast feedback while the UI run proves the page works too.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    You can order at a café by phone or at the counter. The order is the same: one coffee, no sugar. The phone and the counter are two drivers. The scenario is the order.
-
-## Step by step
+## One feature file, two targets
 
 1. **Read the API driver.** `drivers/api_driver.py`:
 
@@ -105,9 +94,6 @@ Teams often have two sets of BDD tests, one for the API and one for the UI, that
 
 5. **Point it at a real shop.** The template starts its own practice shop on a free local port. Set `SHOP_URL=https://your-test-environment` and it tests that instead, with no code change.
 
-    !!! success "Check: you should now be able to"
-        Run the same scenarios through the API and the web page in both tools, and find the screenshot of a failed UI step.
-
 ## When it goes wrong
 
 - **A UI step waits, then fails.** A button was renamed. With a 3-second timeout:
@@ -123,17 +109,13 @@ Teams often have two sets of BDD tests, one for the API and one for the UI, that
 - **The API run passes, the UI run fails.** The rule works, the page doesn't: a real UI bug, or a changed page. The screenshot shows which.
 - **`BrowserType.launch: Executable doesn't exist at ...`** when the browser starts, with a box that says to run `playwright install`. The browser was never downloaded on this computer. Run `python -m playwright install chromium` once.
 
-## Common mistakes
+- **UI words in the steps.** "When I click Apply" can't run on the API. Keep the clicking in the UI driver.
+- **Every scenario on the UI.** Run all of them on the API, and the important ones on the UI too.
+- **Sharing one browser page between scenarios.** Each scenario gets a new browser context: its own cookies and cart.
 
-!!! warning "Common mistakes"
-    - **UI words in the steps.** "When I click Apply" can't run on the API. Keep the clicking in the UI driver.
-    - **Every scenario on the UI.** Run all of them on the API, and the important ones on the UI too.
-    - **Sharing one browser page between scenarios.** Each scenario gets a new browser context: its own cookies and cart.
-
-!!! failure "If you see this error"
-    **behave: `HOOK-ERROR in before_all: ValueError: -D target must be one of ('api', 'ui'), not 'web'`**
-    **pytest-bdd: `error: argument --target: invalid choice: 'web' (choose from 'api', 'ui')`**
-    The target name is wrong. Use `api` or `ui`, or add your own driver to `drivers/` and to `TARGETS`.
+**behave: `HOOK-ERROR in before_all: ValueError: -D target must be one of ('api', 'ui'), not 'web'`**
+**pytest-bdd: `error: argument --target: invalid choice: 'web' (choose from 'api', 'ui')`**
+The target name is wrong. Use `api` or `ui`, or add your own driver to `drivers/` and to `TARGETS`.
 
 ## Try it yourself
 

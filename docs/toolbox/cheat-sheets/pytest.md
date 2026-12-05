@@ -8,10 +8,10 @@ tags:
 nav_title: "pytest"
 order: 30
 summary: "Run one test, a marker, the last failures, and more."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# pytest Cheat Sheet: The Commands You Use Every Day
+# pytest cheat sheet
 
 --8<-- "modules/core_automation/pytest_framework/templates/pytest_cheatsheet.md:3"
 

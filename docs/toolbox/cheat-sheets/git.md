@@ -8,10 +8,10 @@ tags:
 nav_title: "Git"
 order: 60
 summary: "Branches, pull requests, staying up to date, undoing mistakes."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Git Cheat Sheet for Testers Working in a Team
+# Git cheat sheet for testers working in a team
 
 --8<-- "modules/professional_sdet/git_in_a_team/templates/git_kit/git_team_cheat_sheet.md:3"
 

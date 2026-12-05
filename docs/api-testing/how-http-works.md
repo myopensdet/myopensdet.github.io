@@ -8,17 +8,15 @@ tags:
 nav_title: "How HTTP works"
 order: 10
 summary: "A request, a response, and what's in each, seen from Python."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# How HTTP Works: A Request, a Response, and What's in Each
+# How HTTP works
 
 Every API call is a conversation in two parts. The **request** says what you want: a method like GET, a URL, some headers, and sometimes a body. The **response** answers: a status code, headers, and usually a body. Once you can name those parts, every API test reads the same way: send a request, then check the parts of the response.
 
 !!! note "Before you start"
     You need Python 3.13 and `requests` 2.34 in a [virtual environment](../programming-for-testers/virtual-environments-and-pip.md). The example file is `examples/http_basics.py` in this topic's folder. It needs the internet.
-
-## Why testers need this
 
 An API test fails in the pipeline, and the log says only `AssertionError`. Before you can fix anything, you must know which part was wrong:
 
@@ -29,7 +27,7 @@ An API test fails in the pipeline, and the log says only `AssertionError`. Befor
 
 Each of these has a different owner and a different fix. Testers who can name the parts read a failure in seconds, and write bug reports developers can act on at once.
 
-## How it works
+## A request and its response
 
 ```mermaid
 sequenceDiagram
@@ -49,7 +47,7 @@ sequenceDiagram
 | Headers | Notes about the request: `Accept`, `Authorization` | Notes about the answer: `Content-Type` |
 | Body | Data you send (POST, PUT, PATCH) | The data itself, often JSON |
 
-## The code
+## Look at a real exchange
 
 ```python title="examples/http_basics.py"
 --8<-- "modules/core_automation/api_testing/examples/http_basics.py"
@@ -72,8 +70,6 @@ args:     {'page': '2'}
 
 [httpbin.org](https://httpbin.org/) is a public service that answers with details of the request you sent. It is made for learning and testing HTTP.
 
-## Line by line
-
 - `requests.get(url, params={"page": 2}, timeout=15)` sends a GET request. `params=` builds the query `?page=2` for you, and encodes any special letters. `timeout=15` gives up after 15 seconds instead of waiting forever.
 - `response.request.method` and `response.request.url` show the request that was really sent. The **URL** has a scheme (`https`), a host (`httpbin.org`), a path (`/get`) and a query (`?page=2`).
 - `response.status_code` and `response.reason` are the first line of the answer: `200 OK`.
@@ -87,7 +83,7 @@ args:     {'page': '2'}
 - **HTTP is stateless.** Each request stands alone. The server does not remember your last one, unless you send something that reminds it, like a token or a cookie. That is why a login token goes in a header on every request, and why well-made tests can run in any order.
 - **HTTPS** is the same conversation, encrypted on the way. `requests` checks the server's certificate by default. Never turn that off with `verify=False` for tests against real environments. If a test environment has its own certificate, ask for the certificate file and pass it with `verify="path/to/cert.pem"`.
 
-## How it is used in a real QA project
+## Where each part shows up in testing
 
 - **Every API assertion checks a part.** Status first, then headers, then the body. See [status codes](status-codes.md) and [headers and JSON](headers-and-json.md).
 - **Bug reports quote the parts.** A good API bug report has the method, URL, request headers and body, and the response status, headers and body. Hide tokens first.

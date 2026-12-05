@@ -8,33 +8,21 @@ tags:
 nav_title: "One test, many rows"
 order: 10
 summary: "Write the check once, then feed it rows of data."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Data-Driven Testing: One Test, Many Rows of Data
+# Data-driven testing
 
 Many tests are the same check with different values: this email, this password, this age, and what should happen. Data-driven testing writes **the check once**, and keeps **the values in rows**. Adding a case means adding a row, not writing a test.
+
+A teacher marks 30 answer sheets with one answer key. The key is the check. Each sheet is a row. A new student means one more sheet, not a new key.
+
+The product owner writes the rules: "password 8 to 64 characters, age 18 or older". The edge cases sit in a spreadsheet, a ticket, or their head. When the cases live in a data file, they can read it, check it and add to it without reading Python. The test code stays small, and nobody copies a test ten times.
 
 !!! note "Before you start"
     Read [Parametrize](../pytest/parametrize.md). Open the [template project](index.md#templates): this lesson uses `app/shop_rules.py` and `test_data/signup_cases.csv`.
 
-## What you will learn
-
-- What data-driven testing is, and when it pays off
-- When to keep cases in the code, and when to move them to a file
-- How to give every row a name that tells you what failed
-- How to mark one row as a known bug
-
-## Why this matters at work
-
-The product owner writes the rules: "password 8 to 64 characters, age 18 or older". The edge cases sit in a spreadsheet, a ticket, or their head. When the cases live in a data file, they can read it, check it and add to it without reading Python. The test code stays small, and nobody copies a test ten times.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A teacher marks 30 answer sheets with one answer key. The key is the check. Each sheet is a row. A new student means one more sheet, not a new key.
-
-## Step by step
+## From rules to rows
 
 1. **Start from the rules.** The signup form has three rules. `app/shop_rules.py` returns the fields that break one:
 
@@ -93,25 +81,18 @@ The product owner writes the rules: "password 8 to 64 characters, age 18 or olde
     | In a data file | many cases, or someone who doesn't read Python owns them |
     | Made by code ([factories](test-data-factories.md), [Faker](fake-data-with-faker.md)) | the exact values don't matter, only that they're valid |
 
-    !!! success "Check: you should now be able to"
-        Turn a list of rules into rows, write one test that checks every row, and name each row so a failure says what broke.
-
 ## When it goes wrong
 
 - **The failure says `test_signup_rules[row3]`.** The rows have no names. Give every row a `case` value: "exactly 18" tells you what broke without opening the file.
 - **A new row isn't run.** Check the file you edited is the one the test reads, and that the row isn't a `#` comment line.
 - **Every row fails the same way.** The check is wrong, not the data. Fix the test function, not 11 rows.
 
-## Common mistakes
+- **An `if` in the test for some rows.** Two kinds of rows means two tests, each with its own data.
+- **Expected values worked out with the same code you're testing.** Write them by hand, from the rule.
+- **Only happy rows.** The value of a data file is the edges: just under, exactly on, just over.
 
-!!! warning "Common mistakes"
-    - **An `if` in the test for some rows.** Two kinds of rows means two tests, each with its own data.
-    - **Expected values worked out with the same code you're testing.** Write them by hand, from the rule.
-    - **Only happy rows.** The value of a data file is the edges: just under, exactly on, just over.
-
-!!! failure "If you see this error"
-    **`[XPASS(strict)] Known bug AGE-18`**
-    The bug is fixed. Remove `AGE-18` from the `known_bug` column, and the row becomes a normal test again.
+**`[XPASS(strict)] Known bug AGE-18`**
+The bug is fixed. Remove `AGE-18` from the `known_bug` column, and the row becomes a normal test again.
 
 ## Try it yourself
 

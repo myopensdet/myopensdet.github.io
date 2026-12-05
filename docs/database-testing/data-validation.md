@@ -9,33 +9,21 @@ tags:
 nav_title: "Data validation"
 order: 70
 summary: "Write each business rule as a query that must return zero rows."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Data Validation Tests: Business Rules as SQL Queries
+# Data validation tests
 
 Constraints can't hold every rule. "An order's total equals the sum of its items" spans two tables. "No two customers share an email, ignoring capitals" needs `LOWER()`. Rules like these are checked with **data validation** queries: each one finds the rows that break a rule. A healthy database returns zero rows for every rule.
+
+Each rule is a question with only one healthy answer: "show me every order whose total doesn't add up". An empty list means all is well. Any row in the list is a problem, with its id, ready for the bug report.
+
+Data goes bad slowly: a bug in one release, a manual fix, a half-finished import. Nobody notices until a report is wrong. A list of rule queries, run in the pipeline and against staging after each deploy, finds it in days instead of months. And each production data bug becomes one more rule, so it can't come back unnoticed.
 
 !!! note "Before you start"
     Read [JOIN, GROUP BY and subqueries](joins-and-group-by.md). The rules use all three.
 
-## What you will learn
-
-- How to turn a business rule into a "find the rows that break it" query
-- How to run a list of rules as one parametrized test
-- How to prove a rule works by breaking it on purpose
-- Where else these rules are useful: after imports, migrations and in production checks
-
-## Why this matters at work
-
-Data goes bad slowly: a bug in one release, a manual fix, a half-finished import. Nobody notices until a report is wrong. A list of rule queries, run in the pipeline and against staging after each deploy, finds it in days instead of months. And each production data bug becomes one more rule, so it can't come back unnoticed.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Each rule is a question with only one healthy answer: "show me every order whose total doesn't add up". An empty list means all is well. Any row in the list is a problem, with its id, ready for the bug report.
-
-## Step by step
+## Turn data rules into queries
 
 1. **Write the rule in plain words first.** Ask the business, not the database: "the total is the sum of the items", "every order has at least one item", "an email belongs to one customer".
 
@@ -79,9 +67,6 @@ Data goes bad slowly: a bug in one release, a manual fix, a half-finished import
 
 7. **Use the same rules outside the tests.** The queries are plain SQL. Run them after a data import, after a migration, or every night against staging (read-only). Ask before running anything against production, even a `SELECT`: a slow query can slow the live site.
 
-    !!! success "Check: you should now be able to"
-        Turn a business rule into a query that finds the rows breaking it, run a list of rules in pytest, and prove a rule works.
-
 ## When it goes wrong
 
 - **A rule passes on data you know is bad.** The query is wrong. Break the data on purpose, as in step 6, and fix the query until it finds the row.
@@ -89,16 +74,12 @@ Data goes bad slowly: a bug in one release, a manual fix, a half-finished import
 - **The failure message is huge.** The template shows the first five rows only (`broken[:5]`) and the count. Keep it that way.
 - **A rule is slow on a big table.** Rule queries scan whole tables. Run them on a copy or at quiet times, and ask whether an index would help.
 
-## Common mistakes
+- **Rules that only return a count.** Return the ids and values, so a failure tells you which rows.
+- **Never proving a rule can fail.** A broken query passes forever.
+- **Inventing rules.** Ask the business what the rule is. "Total includes tax?" is their call, not yours.
 
-!!! warning "Common mistakes"
-    - **Rules that only return a count.** Return the ids and values, so a failure tells you which rows.
-    - **Never proving a rule can fail.** A broken query passes forever.
-    - **Inventing rules.** Ask the business what the rule is. "Total includes tax?" is their call, not yours.
-
-!!! failure "If you see this error"
-    **`ERROR:  aggregate functions are not allowed in WHERE`**
-    A rule like `WHERE SUM(...) <> o.total` puts a total in `WHERE`. Rules about totals go in `HAVING`, after `GROUP BY`. See the first rule in the template.
+**`ERROR:  aggregate functions are not allowed in WHERE`**
+A rule like `WHERE SUM(...) <> o.total` puts a total in `WHERE`. Rules about totals go in `HAVING`, after `GROUP BY`. See the first rule in the template.
 
 ## Try it yourself
 

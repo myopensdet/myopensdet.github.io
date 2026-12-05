@@ -9,35 +9,23 @@ tags:
 nav_title: "Traceability"
 order: 30
 summary: "Link every test to a requirement, and find the rules nobody tested."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Traceability: Link Every Test to a Requirement, and Find the Gaps
+# Traceability
 
 Sooner or later, someone asks: "Is every requirement tested?" Without traceability, the honest answer is "I think so". With it, you show a table: every requirement, the test cases for it, and a clear "NONE" where something is missing. This lesson builds that table from a CSV of test cases and from automated tests, and shows what to do when it finds a gap.
+
+Think of a teacher with a list of pupils and a stack of homework. Matching each homework to a name shows who hasn't handed it in, and also any homework with a name that isn't on the list.
+A traceability matrix matches requirements (the names) with test cases (the homework). The gaps show up on their own.
+
+Traceability answers three questions that come up in every project: "Is everything tested?", "This rule changed: which tests do I update?" and "This test failed: which rule is broken?" In some industries, like banking or health, it is also required by auditors. Everywhere else, it is simply the fastest way to find what nobody tested.
 
 !!! note "Before you start"
     Read [Anatomy of a test case](anatomy-of-a-test-case.md) first, especially the "Covers" field.
     To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
 
-## What you will learn
-
-- What traceability and a traceability matrix are
-- How to build the matrix from a CSV with `traceability.py`
-- How to link automated tests to requirements with a pytest marker
-- What to do with gaps and with IDs that don't exist
-
-## Why this matters at work
-
-Traceability answers three questions that come up in every project: "Is everything tested?", "This rule changed: which tests do I update?" and "This test failed: which rule is broken?" In some industries, like banking or health, it is also required by auditors. Everywhere else, it is simply the fastest way to find what nobody tested.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a teacher with a list of pupils and a stack of homework. Matching each homework to a name shows who hasn't handed it in, and also any homework with a name that isn't on the list.
-    A traceability matrix matches requirements (the names) with test cases (the homework). The gaps show up on their own.
-
-## Step by step
+## Link tests to requirements
 
 1. **Give every requirement an ID.** You can't trace what you can't name. Here are the refund criteria as a simple text file, one per line:
 
@@ -118,9 +106,6 @@ Traceability answers three questions that come up in every project: "Is everythi
     - When a requirement changes, search for its ID in the CSV and the tests. That's your list of cases to update.
     - Run both reports in the pipeline, so a missing link fails the build instead of waiting for an audit.
 
-    !!! success "Check: you should now be able to"
-        Build a traceability matrix, explain both findings from step 4, and link pytest tests to requirements with the `covers` marker.
-
 ## When it goes wrong
 
 - **Requirements have no IDs.** Add them yourself, in the story or in a separate file, and share the list: "I numbered the criteria REF-1 to REF-7 for testing." Most teams happily adopt the numbers.
@@ -128,16 +113,12 @@ Traceability answers three questions that come up in every project: "Is everythi
 - **The matrix says everything is covered, but bugs still slip through.** Traceability shows that a test *exists*, not that it's good. A requirement can be "covered" by one weak positive case. Use [positive and negative cases](positive-and-negative-cases.md) and [boundary values](../test-design/boundary-values.md) to make sure each link is worth something.
 - **Your team uses a test management tool.** The same idea applies: most tools have a "requirements" or "links" field. The scripts here are for teams that keep test cases next to the code, which is common and free.
 
-## Common mistakes
+- **Keeping manual and automated tests in two lists that never meet.** Compare them, like step 5.
+- **Treating "covered" as "well tested".** One test per requirement is a minimum, not a goal.
+- **Ignoring IDs that don't exist.** They point to typos, or to requirements nobody wrote down.
 
-!!! warning "Common mistakes"
-    - **Keeping manual and automated tests in two lists that never meet.** Compare them, like step 5.
-    - **Treating "covered" as "well tested".** One test per requirement is a minimum, not a goal.
-    - **Ignoring IDs that don't exist.** They point to typos, or to requirements nobody wrote down.
-
-!!! failure "If you see this error"
-    **`KeyError: 'Covers'`**
-    The CSV has no column called exactly `Covers`. Check the first line of the file (after the comment line): the column names must match the template, including the capital letter. Spreadsheet programs sometimes add spaces or rename columns when saving.
+**`KeyError: 'Covers'`**
+The CSV has no column called exactly `Covers`. Check the first line of the file (after the comment line): the column names must match the template, including the capital letter. Spreadsheet programs sometimes add spaces or rename columns when saving.
 
 ## Try it yourself
 

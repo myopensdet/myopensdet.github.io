@@ -9,16 +9,15 @@ tags:
 nav_title: "Working with developers"
 order: 60
 summary: "Answer 'works on my machine' with evidence, talk without blame, pair."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "professional_sdet/working_with_developers"
 ---
 
-# Working with Developers: Bugs Without Blame, Evidence and Pairing, Step by Step
+# Working with developers
 
 Testers and developers want the same thing: software that works. It doesn't always feel that way. A bug report can sound like "your work is bad", and "can't reproduce" can sound like "you're wrong". The way out is the same every time: **facts, said kindly, early**. This guide gives you a script for the facts, and words for the rest.
 
-!!! example "The problem"
-    **A developer, on your bug ticket:** "Works on my machine. Closing as can't reproduce."
+**A developer, on your bug ticket:** "Works on my machine. Closing as can't reproduce."
 
 ## Step 1: See the path of a bug, from finding to fixed
 

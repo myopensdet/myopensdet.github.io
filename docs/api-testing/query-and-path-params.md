@@ -8,17 +8,15 @@ tags:
 nav_title: "Query and path parameters"
 order: 50
 summary: "?page=2 and /booking/42: send them safely, and what to test for each."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# Query and Path Parameters: ?page=2 and /booking/42
+# Query and path parameters
 
 There are two ways to put values in a URL. A **path parameter** is part of the path, and usually names one thing: `/booking/42` is booking 42. A **query parameter** comes after `?`, and usually filters, sorts or pages: `/booking?firstname=Test&page=2`. Both are inputs. Like every input, they deserve boundary and negative tests.
 
 !!! note "Before you start"
     Read [How HTTP works](how-http-works.md) first. The example file is `examples/params.py`. It needs the internet.
-
-## Why testers need this
 
 Parameters are where APIs meet user input, and they break in the same places again and again:
 
@@ -29,7 +27,7 @@ Parameters are where APIs meet user input, and they break in the same places aga
 
 And an id in the path is where access bugs live. Can you read booking 43 if it isn't yours? That is the number one API security risk.
 
-## How it works
+## Which thing, and which of them
 
 ```mermaid
 flowchart TD
@@ -47,7 +45,7 @@ flowchart TD
 | If missing | A different endpoint, or 404 | Usually a default: all items, page 1 |
 | In `requests` | Put it in the f-string | Pass `params={...}` |
 
-## The code
+## Send both kinds
 
 ```python title="examples/params.py"
 --8<-- "modules/core_automation/api_testing/examples/params.py"
@@ -66,8 +64,6 @@ Server read: {'page': '2', 'q': 'বই', 'sort': 'price'}
 /booking/<id>: 999999999 -> 404
 ```
 
-## Line by line
-
 **Query parameters.**
 
 - `params={"q": "বই", "sort": "price", "page": 2}` is a dictionary. `requests` builds `?q=...&sort=price&page=2` from it.
@@ -81,7 +77,7 @@ Server read: {'page': '2', 'q': 'বই', 'sort': 'price'}
 - `f"{BASE}/booking/{booking_id}"` puts the id in the path.
 - The real id gives `200`. A made-up id gives `404`, which is the right answer.
 
-## How it is used in a real QA project
+## Tables and checklists for parameters
 
 **Test path parameters with a table.** For an id:
 

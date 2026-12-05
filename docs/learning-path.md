@@ -4,21 +4,20 @@ description: "The full SDET learning path on one map: what to learn first, what 
 tags:
   - Getting started
   - Career
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "Learning Paths"
 order: 40
 nav_section: "getting-started"
 summary: "The whole journey on one map, plus step-by-step paths for what you want to do."
 ---
 
-# SDET Learning Path
+# SDET learning path
 
 This page shows the whole journey on one map, then gives you a step-by-step path for what you want to do next.
 
-!!! info "In plain words"
-    Learning to be an SDET is like learning to drive. First you learn the car and the rules.
-    Then you drive on quiet roads. Later you handle motorways, bad weather and long trips.
-    Each stage builds on the one before, but you can always go back and practise.
+Learning to be an SDET is like learning to drive. First you learn the car and the rules.
+Then you drive on quiet roads. Later you handle motorways, bad weather and long trips.
+Each stage builds on the one before, but you can always go back and practise.
 
 ## The whole journey
 

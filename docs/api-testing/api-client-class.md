@@ -9,17 +9,15 @@ tags:
 nav_title: "An API client class"
 order: 100
 summary: "One class for the base URL, headers, timeout and logging, and clear failures."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# An API Client Class: One Place for the URL, Headers, Timeout and Logging
+# An API client class
 
 After a few test files, the same lines repeat everywhere: the base URL, `Accept: application/json`, `timeout=15`, the login header. An **API client class** puts them in one place. Tests then read like `client.get("/booking/1")`. When the base URL or a header changes, you change one file.
 
 !!! note "Before you start"
     Read [Object-oriented programming](../programming-for-testers/object-oriented-programming.md) and [Chaining requests](chaining-requests.md) first. The code is `templates/booker_api_tests/api/client.py`, and the example is `examples/client_demo.py`. It needs the internet.
-
-## Why testers need this
 
 An API test fails in the pipeline at night. The failure message is all you have.
 
@@ -28,7 +26,7 @@ An API test fails in the pipeline at night. The failure message is all you have.
 
 A good client gives every test that second message for free. It also logs every call, with its time, so you can see the whole conversation before a failure.
 
-## How it works
+## What the client does for each call
 
 ```mermaid
 flowchart TD
@@ -47,7 +45,7 @@ flowchart TD
 | Login, logging, hiding secrets | Asserts about bookings |
 | A clear failure helper | Which status a test expects |
 
-## The code
+## Build the client
 
 ```python title="templates/booker_api_tests/api/client.py"
 --8<-- "modules/core_automation/api_testing/templates/booker_api_tests/api/client.py"
@@ -76,8 +74,6 @@ response body: 'Forbidden'
 
 Your times will be different. Restful-booker's `/ping` answers `201`, another of its wrong codes: most health checks answer `200`.
 
-## Line by line
-
 **Setting things once.**
 
 - `base_url.rstrip("/")` and `path.lstrip('/')` remove extra slashes, and the f-string joins them with exactly one. `"/ping"`, `"ping"` and `"//ping"` all work.
@@ -98,7 +94,7 @@ Your times will be different. Restful-booker's `/ping` answers `201`, another of
 - When it is wrong, it raises an `AssertionError` with the method and URL, the status, the request headers, and the first 300 characters of the body.
 - `safe_headers()` replaces the values of `Authorization`, `Cookie` and `X-API-Key` with `***`. Look at the output: `'Cookie': '***'`. The fake token never appears.
 
-## How it is used in a real QA project
+## Using it in a test suite
 
 - **One session-scoped client fixture.** Every test gets the same client from `conftest.py`, as in [chaining requests](chaining-requests.md).
 - **The base URL comes from a setting.** `BOOKER_URL` picks the environment: local, test or staging. The same tests run against each one.

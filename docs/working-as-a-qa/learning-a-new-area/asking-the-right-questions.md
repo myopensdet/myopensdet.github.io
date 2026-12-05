@@ -9,33 +9,15 @@ tags:
 nav_title: "Asking the right questions"
 order: 30
 summary: "Day-one questions that save days of work, with a checklist you can copy."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Asking the Right Questions on Day One of a Testing Task
+# Asking the right questions on day one of a testing task
 
 A question that takes ten minutes on day one can save you a week later. This lesson gives you the questions to ask before you test anything, shows how to ask them without annoying a busy lead, and gives you a checklist you can copy straight into your work.
 
-!!! note "Before you start"
-    Read [The 9-step playbook](the-9-step-playbook.md) first. This lesson is step 1, "Understand the ask", up close.
-    **Scope** means what is part of the task, and what is not.
-
-## What you will learn
-
-- The four groups of day-one questions: the ask, the system, access, and risk
-- How to find most answers yourself before you ask anyone
-- How to ask in one message instead of ten
-- How the answers turn into your test plan
-
-## Why this matters at work
-
-When testers skip these questions, three things tend to happen. They test the wrong thing. They test in the wrong place. Or they never know when they are finished, so they keep going until someone stops them. Good questions also show your lead something important: that you think about risk, not just about clicking buttons.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before a taxi driver starts driving, they ask where you want to go. They don't drive around the city hoping to guess.
-    Day-one questions are your "where to?" They make sure you drive to the right place.
+Before a taxi driver starts driving, they ask where you want to go. They don't drive around the city hoping to guess.
+Day-one questions are your "where to?" They make sure you drive to the right place.
 
 ```mermaid
 flowchart TD
@@ -46,7 +28,13 @@ flowchart TD
     A & S & E & R --> P["A plan you can trust"]
 ```
 
-## Step by step
+When testers skip these questions, three things tend to happen. They test the wrong thing. They test in the wrong place. Or they never know when they are finished, so they keep going until someone stops them. Good questions also show your lead something important: that you think about risk, not just about clicking buttons.
+
+!!! note "Before you start"
+    Read [The 9-step playbook](the-9-step-playbook.md) first. This lesson is step 1, "Understand the ask", up close.
+    **Scope** means what is part of the task, and what is not.
+
+## Ask once, and write it down
 
 1. **Copy the checklist** from the [template below](#the-template) into a new file or a ticket comment.
 
@@ -81,14 +69,19 @@ flowchart TD
 
 5. **Let the answers shape your plan.** The lead's worry, "old codes still working", becomes the first high risk in the plan. "Web page: happy path only" means the rest of the web page goes into "out of scope". Your plan now reflects what the team actually cares about.
 
-    !!! success "Check: you should now have"
-        A checklist with most answers filled in, one grouped message sent, and answers written down with names and dates.
-
 ## When it goes wrong
 
 - **Your lead answers: "Just test everything."** That isn't something you can plan with. Ask a narrower question: "If I only had time for three tests, which three matter most?" People find it much easier to choose than to list.
 - **Nobody knows the answer.** That is useful too. Write "unknown" and add it to "Open questions" in your plan. An unknown that is written down can't surprise anyone later.
 - **Two people give you different answers.** Don't pick one quietly. Put both answers in one message to both people and ask them to agree. It takes two minutes and saves a fight at release time.
+
+- **Asking what the docs already say.** Read first, then ask what is left.
+- **Asking one question at a time, all day.** Group them into one message.
+- **Keeping answers in your head.** Write them in the ticket, where the team can see them.
+- **Never asking about risk.** "What worries you most?" is often the most useful question of all.
+
+**"We'll know it when we see it."**
+This means nobody has decided what "done" looks like. Offer a draft: "Here is what I think done means: these five risks tested, and bugs reported. Is that right?" It is far easier to correct a draft than to answer an empty question.
 
 ## The template
 
@@ -103,18 +96,6 @@ flowchart TD
     1. Copy the file into your notes or the ticket.
     2. Tick each question when it has an answer.
     3. Put each answer in the table at the end, with who said it and the date.
-
-## Common mistakes
-
-!!! warning "Common mistakes"
-    - **Asking what the docs already say.** Read first, then ask what is left.
-    - **Asking one question at a time, all day.** Group them into one message.
-    - **Keeping answers in your head.** Write them in the ticket, where the team can see them.
-    - **Never asking about risk.** "What worries you most?" is often the most useful question of all.
-
-!!! failure "If you see this error"
-    **"We'll know it when we see it."**
-    This means nobody has decided what "done" looks like. Offer a draft: "Here is what I think done means: these five risks tested, and bugs reported. Is that right?" It is far easier to correct a draft than to answer an empty question.
 
 ## Try it yourself
 

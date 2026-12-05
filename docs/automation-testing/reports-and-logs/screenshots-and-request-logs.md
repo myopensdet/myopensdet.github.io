@@ -9,33 +9,21 @@ tags:
 nav_title: "Screenshots and request logs"
 order: 40
 summary: "Request logs and screenshots on every failure, with secrets hidden."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Attach Screenshots and Request Logs to pytest Reports
+# Attach screenshots and request logs to pytest reports
 
 An assertion error says what was wrong: `assert 400 == 201`. It doesn't say why. The why is in what the app answered, and for page tests, in what the page looked like. This lesson puts both into the report for every failure: **a log line for every API call**, the **answer of any refused call**, and a **screenshot of the page** when a browser test fails. And it keeps passwords, tokens and card numbers out, because reports get shared.
+
+A delivery driver photographs every parcel at the door. If a customer says it never came, the photo answers. But the photo shows the parcel, not the customer's door code. Logs and screenshots are your photos: enough to prove what happened, never the secrets.
+
+A developer gets a failed-test link. With only `assert 400 == 201`, they rerun it, add prints, and ask you. With the request log they see `POST /api/orders -> 400` and `{"detail": "Please accept the terms of sale"}`, and know. Teams also get burnt the other way: a token in a log, copied into a ticket, read by people who shouldn't have it.
 
 !!! note "Before you start"
     Read [logging in tests](logging-in-tests.md) and [HTML reports with pytest-html](html-reports-with-pytest-html.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- What to log for each API call, and at which level
-- How to hide secrets before they're written anywhere
-- How to put a screenshot into the pytest-html report on failure
-- How to test that a secret never reaches the log
-
-## Why this matters at work
-
-A developer gets a failed-test link. With only `assert 400 == 201`, they rerun it, add prints, and ask you. With the request log they see `POST /api/orders -> 400` and `{"detail": "Please accept the terms of sale"}`, and know. Teams also get burnt the other way: a token in a log, copied into a ticket, read by people who shouldn't have it.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A delivery driver photographs every parcel at the door. If a customer says it never came, the photo answers. But the photo shows the parcel, not the customer's door code. Logs and screenshots are your photos: enough to prove what happened, never the secrets.
-
-## Step by step
+## Put the evidence in the report
 
 1. **Read the API client.** `helpers/api_client.py`:
 
@@ -88,7 +76,7 @@ A developer gets a failed-test link. With only `assert 400 == 201`, they rerun i
     - The page is still open here: fixtures close after the test's report is made. So the screenshot shows the page at the moment of failure.
     - `pytest_html.extras.png()` adds it to the report. With `--self-contained-html`, it's inside the HTML file.
 
-    The [HTML reports lesson](html-reports-with-pytest-html.md#step-by-step) shows the result: the screenshot next to the error of the failed cart test.
+    The [HTML reports lesson](html-reports-with-pytest-html.md#make-a-report-you-can-share) shows the result: the screenshot next to the error of the failed cart test.
 
 5. **Other extras.** `pytest_html.extras` also has `text()`, `json()`, `url()`, `html()`, `jpg()`, `svg()` and `video()`. A failed API test could attach the last answer as `extras.json(...)`. Keep it to what helps someone understand the failure.
 
@@ -111,9 +99,6 @@ A developer gets a failed-test link. With only `assert 400 == 201`, they rerun i
     E           ssword": "local_only_password"}
     ```
 
-    !!! success "Check: you should now be able to"
-        Log each API call at the right level, show a refused call's answer with the failure, hide secrets in the client, attach a screenshot to the report on failure, and test that a secret never reaches the log.
-
 ## When it goes wrong
 
 - **A secret in the log.** A new field (`otp`, `pin`, `secret`) isn't in `SECRETS`. Add it, and add a check like `test_passwords_never_reach_the_log` for it. Check headers too, if you ever log them: `Authorization` and `Cookie` are in the list for that.
@@ -121,17 +106,13 @@ A developer gets a failed-test link. With only `assert 400 == 201`, they rerun i
 - **The failure shows the status but not the reason.** The answer was logged below the captured level. Log a refused call's answer at WARNING, as the template does.
 - **The log is flooded with huge bodies.** Shorten them, as `short()` does, and keep bodies at DEBUG for successful calls.
 
-## Common mistakes
+- **Hiding secrets in the report instead of the client.** The console, the log file and the XML already have them.
+- **A screenshot for every step of every test.** Reports get huge and nobody looks. Failures only.
+- **Logging full response headers.** They carry cookies and tokens. Log the status and the body you need.
+- **Writing request logs by hand in each test.** Put logging in the one client every test uses.
 
-!!! warning "Common mistakes"
-    - **Hiding secrets in the report instead of the client.** The console, the log file and the XML already have them.
-    - **A screenshot for every step of every test.** Reports get huge and nobody looks. Failures only.
-    - **Logging full response headers.** They carry cookies and tokens. Log the status and the body you need.
-    - **Writing request logs by hand in each test.** Put logging in the one client every test uses.
-
-!!! failure "If you see this error"
-    **`playwright._impl._errors.TargetClosedError: Page.screenshot: Target page, context or browser has been closed`** in the report hook
-    The page was closed before the hook ran: a fixture closed it during the test, or the screenshot is taken in the `teardown` phase. Take it when `report.when == "call"`, while the page is still open.
+**`playwright._impl._errors.TargetClosedError: Page.screenshot: Target page, context or browser has been closed`** in the report hook
+The page was closed before the hook ran: a fixture closed it during the test, or the screenshot is taken in the `teardown` phase. Take it when `report.when == "call"`, while the page is still open.
 
 ## Try it yourself
 

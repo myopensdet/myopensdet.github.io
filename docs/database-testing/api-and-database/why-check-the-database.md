@@ -8,32 +8,21 @@ tags:
 nav_title: "Why check the database"
 order: 10
 summary: "The answer is what the app says. The database is what it did."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Why Check the Database After an API Call
+# Why check the database after an API call
 
 An API test sends a request and checks the answer. That answer is the app describing what it did, and the app can be wrong about it. The database is where the work really lands. An API + database test checks both: **the answer, and the rows behind it.**
 
-!!! note "Before you start"
-    Read [API testing](../../api-testing/index.md) and [Database testing](../index.md). To follow along, start the practice bookshop API: the steps are in [Get something running](index.md#4-get-something-running).
-
-## What you will learn
-
-- What an API answer can't tell you
-- Five kinds of bugs that only show up in the database
-- Why "the answer and the row agree" isn't enough on its own
-
-## Why this matters at work
+You ask a shop assistant to put a book aside for you. They say "Done!" That's the API answer. Whether the book is really on the shelf with your name on it is the database. A good tester walks over and looks at the shelf.
 
 Most API bugs that reach customers are not wrong status codes. They are wrong data: a price nobody checked, stock that didn't go down, a second account for the same person. These bugs pass every API test, and finance or support finds them weeks later.
 
-## The idea in plain words
+!!! note "Before you start"
+    Read [API testing](../../api-testing/index.md) and [Database testing](../index.md). To follow along, start the practice bookshop API: the steps are in [Get something running](index.md#4-start-the-bookshop-api).
 
-!!! info "In plain words"
-    You ask a shop assistant to put a book aside for you. They say "Done!" That's the API answer. Whether the book is really on the shelf with your name on it is the database. A good tester walks over and looks at the shelf.
-
-## Step by step
+## Find a bug the API hides
 
 1. **Place an order and read the answer.** On the practice API, with one book priced 24.99:
 
@@ -82,25 +71,18 @@ Most API bugs that reach customers are not wrong status codes. They are wrong da
     | Duplicate | 201 | two customers for one email |
     | Late write that never comes | 201 | no event row, a second after the answer |
 
-    !!! success "Check: you should now be able to"
-        Explain why a correct API answer doesn't prove the data is right, and name the five kinds of bugs a database check finds.
-
 ## When it goes wrong
 
 - **The API answer and the row disagree.** Report it straight away: either the answer or the save is wrong, and either way someone downstream reads the wrong one.
 - **You can't get access to the database.** Ask for read access to a test database, never production. Until then, a `GET` after the `POST` checks a little more than the `POST` alone.
 - **The row isn't there right after the call.** The app may write it later. See [waiting for late writes](waiting-for-async-writes.md).
 
-## Common mistakes
+- **Checking that the row exists, and nothing else.** Check the values that matter: price, total, status, owner.
+- **Comparing the row with the answer only.** They come from the same code, so they can be wrong together. Compare with a value you know: the book's price, the stock before the call.
+- **Only testing what a real client sends.** Add fields, change types, leave fields out. The database shows what each one did.
 
-!!! warning "Common mistakes"
-    - **Checking that the row exists, and nothing else.** Check the values that matter: price, total, status, owner.
-    - **Comparing the row with the answer only.** They come from the same code, so they can be wrong together. Compare with a value you know: the book's price, the stock before the call.
-    - **Only testing what a real client sends.** Add fields, change types, leave fields out. The database shows what each one did.
-
-!!! failure "If you see this error"
-    **`psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Connection refused`**
-    The test database isn't running, or not on that port. Run `docker compose ps` in the app's folder. If it shows nothing, `docker compose up -d --wait`.
+**`psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: could not receive data from server: Connection refused`**
+The test database isn't running, or not on that port. Run `docker compose ps` in the app's folder. If it shows nothing, `docker compose up -d --wait`.
 
 ## Try it yourself
 

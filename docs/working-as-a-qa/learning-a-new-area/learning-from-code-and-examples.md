@@ -8,33 +8,15 @@ tags:
 nav_title: "Learning from code and examples"
 order: 50
 summary: "Read the tests that already exist, and spot what is not tested yet."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Learning from Code and Examples: Read the Tests That Already Exist
+# Learning from code and examples
 
 Here is something many new testers don't realise: the best documentation on your team is often the test folder. This lesson shows you how to read existing tests, even if you have never read code before, and how to use them to find what nobody is checking yet.
 
-!!! note "Before you start"
-    Read [Reading official docs fast](reading-official-docs-fast.md) first. You don't need to write Python for this lesson. You only read it.
-    A **test file** is a file of small programs. Each one checks one thing the app should do.
-
-## What you will learn
-
-- Where to find the tests that already exist
-- How to read one test like a short story: setup, action, check
-- How to make a list of what is already tested
-- How to spot what is **not** tested yet
-
-## Why this matters at work
-
-Docs say what *should* happen. Tests prove what *does* happen, every time they run. That makes them the most honest description of the app your team has. Reading them also shows you how your team likes to write tests, so your own work fits in. And the gaps between the tests? That is often exactly where bugs live.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    When you join a new football team, you watch a few practice games before you play. You learn the moves they already use.
-    Reading the existing tests is watching practice. You learn the team's moves, and you notice the moves nobody practises.
+When you join a new football team, you watch a few practice games before you play. You learn the moves they already use.
+Reading the existing tests is watching practice. You learn the team's moves, and you notice the moves nobody practises.
 
 Most tests follow the same three parts. Once you see them, any test gets easier to read:
 
@@ -43,7 +25,13 @@ flowchart LR
     A["1. Setup<br/>get things ready"] --> B["2. Action<br/>do one thing"] --> C["3. Check<br/>is the result right?"]
 ```
 
-## Step by step
+Docs say what *should* happen. Tests prove what *does* happen, every time they run. That makes them the most honest description of the app your team has. Reading them also shows you how your team likes to write tests, so your own work fits in. And the gaps between the tests? That is often exactly where bugs live.
+
+!!! note "Before you start"
+    Read [Reading official docs fast](reading-official-docs-fast.md) first. You don't need to write Python for this lesson. You only read it.
+    A **test file** is a file of small programs. Each one checks one thing the app should do.
+
+## Learn from the tests that exist
 
 1. **Find the tests.** They usually sit in a folder called `tests`, in files whose names start with `test_`. If you can't find them, ask: "Where do the tests for login live?" It is a perfectly normal question on a new team. In our example, the login tests are in a file called `test_auth.py`.
 
@@ -89,25 +77,18 @@ flowchart LR
 
 6. **Search the whole folder before you call it a gap.** Tests aren't always where you expect them. Search every test file for a word from your risk, like `expire` or `invoice`. In VS Code, that is **Search in files** (Ctrl+Shift+F, or Cmd+Shift+F on a Mac).
 
-    !!! success "Check: you should now have"
-        A list of what is tested, in plain words, and at least one risk that no test covers yet.
-
 ## When it goes wrong
 
 - **The test names mean nothing**, like `test_1`, `test_case_7`. Then read the check lines (`assert ...`) only. They tell you what is being proved, even when the name doesn't.
 - **The code is too hard to follow.** Ask a developer for 15 minutes to walk you through one test. Bring the test name and your story version of it. They will usually be happy to help someone who has clearly tried first.
 - **There are no tests at all.** Then you have found the biggest gap there is. Note it in your plan, and start with a smoke test.
 
-## Common mistakes
+- **Trying to understand every line.** Read the names first, then one test as setup, action, check. That is enough to start.
+- **Thinking "there are tests, so it works".** Tests only prove what they check. A gap is a place nobody is looking.
+- **Copying a test without knowing what it checks.** Say what it checks in one sentence before you reuse it.
 
-!!! warning "Common mistakes"
-    - **Trying to understand every line.** Read the names first, then one test as setup, action, check. That is enough to start.
-    - **Thinking "there are tests, so it works".** Tests only prove what they check. A gap is a place nobody is looking.
-    - **Copying a test without knowing what it checks.** Say what it checks in one sentence before you reuse it.
-
-!!! failure "If you see this error"
-    **`zsh: command not found: pytest`** (or `'pytest' is not recognized` on Windows)
-    pytest is installed inside the project's virtual environment, not for the whole computer. Turn the environment on first (`source .venv/bin/activate`, or `.venv\Scripts\activate` on Windows), or run `python -m pytest` from the project folder.
+**`zsh: command not found: pytest`** (or `'pytest' is not recognized` on Windows)
+pytest is installed inside the project's virtual environment, not for the whole computer. Turn the environment on first (`source .venv/bin/activate`, or `.venv\Scripts\activate` on Windows), or run `python -m pytest` from the project folder.
 
 ## Try it yourself
 

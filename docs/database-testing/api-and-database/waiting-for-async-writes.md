@@ -9,33 +9,21 @@ tags:
 nav_title: "Waiting for late writes"
 order: 50
 summary: "Ask again until the row is there, or fail after a timeout."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Wait for Late Database Writes Without sleep()
+# Wait for late database writes without sleep()
 
 Many apps answer the request first and finish the work afterwards: send the email, write the history, update the search index. A test that looks in the database straight after the answer finds nothing. A test that sleeps for two seconds is slow, and still fails on a busy day. The fix is **polling**: ask again and again until the row is there, or give up after a clear time limit.
+
+You're waiting for a parcel. You don't sit at the door for exactly two hours. You look out every few minutes, and if it hasn't come by evening, you call the shop. `wait_for` looks every 0.2 seconds, and calls the shop after 5.
+
+Late writes are behind most flaky API + database tests. They pass on your laptop and fail in the pipeline, or the other way round. Polling with a timeout makes them fast when the app is fast, and gives a clear message when the write never comes.
 
 !!! note "Before you start"
     Read [cleanup after API tests](cleanup-after-api-tests.md).
 
-## What you will learn
-
-- Why a read straight after the answer can miss the row
-- A `wait_for` helper that polls with a timeout
-- Why `time.sleep(2)` is the wrong fix
-- What a good timeout failure says
-
-## Why this matters at work
-
-Late writes are behind most flaky API + database tests. They pass on your laptop and fail in the pipeline, or the other way round. Polling with a timeout makes them fast when the app is fast, and gives a clear message when the write never comes.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    You're waiting for a parcel. You don't sit at the door for exactly two hours. You look out every few minutes, and if it hasn't come by evening, you call the shop. `wait_for` looks every 0.2 seconds, and calls the shop after 5.
-
-## Step by step
+## Wait for a write that comes late
 
 1. **See the miss.** The practice API writes an `order_created` event half a second after it answers. Read at once:
 
@@ -85,25 +73,18 @@ Late writes are behind most flaky API + database tests. They pass on your laptop
     E           AssertionError: assert None == {'event': 'order_created'}
     ```
 
-    !!! success "Check: you should now be able to"
-        Check a write the app makes after it answers, with a poll and a timeout instead of a sleep.
-
 ## When it goes wrong
 
 - **It times out in the pipeline, and passes on your laptop.** The pipeline is slower. Ask the developers how long the job can take, and set the timeout above that. Don't just double it.
 - **It times out every time.** The background job isn't running, or failed. Look in the app's log first.
 - **It passes, but the value is wrong.** `wait_for` returns as soon as *something* is there. Check the value after it returns, as the template does.
 
-## Common mistakes
+- **`time.sleep(2)` then read once.** Slow every run, and still flaky on a slow day.
+- **No timeout.** A missing write hangs the run until the pipeline kills it, with no message.
+- **Polling every 0.001 seconds.** Hundreds of queries a second against a shared database. 0.1 to 0.5 seconds is plenty.
 
-!!! warning "Common mistakes"
-    - **`time.sleep(2)` then read once.** Slow every run, and still flaky on a slow day.
-    - **No timeout.** A missing write hangs the run until the pipeline kills it, with no message.
-    - **Polling every 0.001 seconds.** Hundreds of queries a second against a shared database. 0.1 to 0.5 seconds is plenty.
-
-!!! failure "If you see this error"
-    **`AssertionError: Waited 5 s for the order_created event for order 412, it never happened`**
-    Look for order 412 in the app's log. The background job either failed, or never started.
+**`AssertionError: Waited 5 s for the order_created event for order 412, it never happened`**
+Look for order 412 in the app's log. The background job either failed, or never started.
 
 ## Try it yourself
 

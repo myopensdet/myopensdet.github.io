@@ -9,16 +9,15 @@ tags:
 nav_title: "How the web works"
 order: 5
 summary: "Client and server, HTML, AJAX, JSON and REST, and frontend vs backend bugs."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# How the Web Works for Testers: Client, Server, HTML, AJAX, JSON and REST
+# How the web works for testers
 
 Every web app is two programs talking: one on the user's device, one on a server. Most testers know this as a sentence. Knowing it as a **picture** changes how you test. You know where a bug can live, which layer to test, and who should get the ticket. This page builds that picture with a small practice shop you run on your own computer.
 
-!!! example "The problem"
-    **A customer:** "Your website says the mug costs £10, but my receipt says £9.99."<br>
-    **Your lead:** "Is that a frontend bug or a backend bug? I need to know who gets the ticket."
+**A customer:** "Your website says the mug costs £10, but my receipt says £9.99."<br>
+**Your lead:** "Is that a frontend bug or a backend bug? I need to know who gets the ticket."
 
 ## Step 1: See the whole picture
 

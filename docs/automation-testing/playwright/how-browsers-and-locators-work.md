@@ -8,32 +8,21 @@ tags:
 nav_title: "How browsers and locators work"
 order: 10
 summary: "Browser, context, page and locator: what Playwright really does."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# How Browsers and Locators Work in Playwright
+# How browsers and locators work in Playwright
 
 Before you write UI tests, it helps to know what Playwright actually does. It starts a real browser, opens a clean profile in it, opens a tab, and then finds things on the page the way you describe them. That description is a **locator**. Locators behave differently from what most people expect: they search nothing until you use them, they refuse to guess when two things match, and they wait for the page. Those three rules explain most UI test errors you'll ever see.
+
+The browser is a building. A context is a hotel room in it: your own key, your own things, nothing left from the last guest. A page is a window in that room. A locator is a note that says "the red button by the door". You can write the note before you walk in. You only look for the button when you need to press it, and if there are two red buttons by the door, you stop and ask.
+
+When a UI test fails, the first question is always "did it find the right thing, at the right time?" If you know how locators find and wait, you can read the error and know the answer. Without it, people add `sleep` and longer XPath until the test passes, and it fails again next week.
 
 !!! note "Before you start"
     Read [fixtures and conftest](../pytest/fixtures-and-conftest.md). Have the [template project](index.md#templates) installed, with `python -m playwright install chromium` done once.
 
-## What you will learn
-
-- Browser, context and page, and why each test gets a new context
-- What the page is made of: elements, and the accessibility tree
-- What a locator is, and its three rules: lazy, strict, waiting
-
-## Why this matters at work
-
-When a UI test fails, the first question is always "did it find the right thing, at the right time?" If you know how locators find and wait, you can read the error and know the answer. Without it, people add `sleep` and longer XPath until the test passes, and it fails again next week.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The browser is a building. A context is a hotel room in it: your own key, your own things, nothing left from the last guest. A page is a window in that room. A locator is a note that says "the red button by the door". You can write the note before you walk in. You only look for the button when you need to press it, and if there are two red buttons by the door, you stop and ask.
-
-## Step by step
+## From a first script to the rules
 
 1. **Run a first script, without pytest.** `first_look.py` in the template starts the practice shop, logs in and reads the book list:
 
@@ -105,25 +94,18 @@ When a UI test fails, the first question is always "did it find the right thing,
 
 6. **Rule 3: a locator waits.** Before a click, Playwright waits until the element is there, visible, stable, enabled and not covered by something else. Then it clicks. Your test doesn't need to wait first. [Waits](waits.md) covers the details, and the one case where you still must wait.
 
-    !!! success "Check: you should now be able to"
-        Explain browser, context and page; say why each test gets a new context; and explain what "lazy", "strict" and "waits" mean for a locator.
-
 ## When it goes wrong
 
 - **`strict mode violation: ... resolved to 4 elements`.** Your locator is too general. The error lists each match, with a locator that would find just that one: a good hint for a better locator.
 - **`BrowserType.launch: Executable doesn't exist at ...`.** The browser was never downloaded on this computer. Run `python -m playwright install chromium` in the virtual environment.
 - **A test passes alone and fails in the full run.** Something is shared between tests: a context or page with a longer scope than one test, or data on the server. Each test needs its own context, as in the template.
 
-## Common mistakes
+- **One page for the whole run.** Cookies, cart and log-in leak between tests. New context per test.
+- **Reading values into variables early.** `text = locator.inner_text()` is read once, at that moment. Use `expect(locator).to_have_text(...)`, which reads again until it matches.
+- **Running with a window all the time.** Headless is faster, and is what the pipeline does. Use `--headed` only to watch.
 
-!!! warning "Common mistakes"
-    - **One page for the whole run.** Cookies, cart and log-in leak between tests. New context per test.
-    - **Reading values into variables early.** `text = locator.inner_text()` is read once, at that moment. Use `expect(locator).to_have_text(...)`, which reads again until it matches.
-    - **Running with a window all the time.** Headless is faster, and is what the pipeline does. Use `--headed` only to watch.
-
-!!! failure "If you see this error"
-    **`It looks like you are using Playwright Sync API inside the asyncio loop. Please use the Async API instead.`**
-    Something in the same process already runs an asyncio loop, such as a Jupyter notebook. Run your tests from the terminal with `python -m pytest`, or use Playwright's async API in that place.
+**`It looks like you are using Playwright Sync API inside the asyncio loop. Please use the Async API instead.`**
+Something in the same process already runs an asyncio loop, such as a Jupyter notebook. Run your tests from the terminal with `python -m pytest`, or use Playwright's async API in that place.
 
 ## Try it yourself
 

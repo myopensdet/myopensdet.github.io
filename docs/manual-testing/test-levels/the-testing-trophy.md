@@ -8,33 +8,15 @@ tags:
 nav_title: "The testing trophy"
 order: 30
 summary: "A different shape for a test suite, static checks at the base, and when to use it."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# The Testing Trophy: Another Shape for Your Tests, and When It Fits
+# The testing trophy
 
 The test pyramid isn't the only shape people talk about. If you work on web front ends, you will soon hear about the "testing trophy". This lesson explains it, shows the cheapest kind of check of all, and helps you decide which shape fits your project.
 
-!!! note "Before you start"
-    Read [The test pyramid](the-test-pyramid.md) first.
-    **Static analysis** means checking code without running it, the way a spell checker reads a letter without sending it.
-
-## What you will learn
-
-- What the testing trophy looks like, and who suggested it
-- What static analysis is, with a real example
-- How the trophy differs from the pyramid
-- How to choose a shape for your own project
-
-## Why this matters at work
-
-Teams sometimes argue "pyramid or trophy?" as if one must be wrong. Knowing both lets you skip the argument and ask the useful question instead: for our app, which tests give us the most confidence for the time they cost?
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a trophy cup. It has a small base, a wide middle where the cup is, and a narrow top.
-    In the testing trophy, the wide middle is integration tests: checks of several parts working together. The base is static checks that run before any test. The top is a few end-to-end tests.
+Think of a trophy cup. It has a small base, a wide middle where the cup is, and a narrow top.
+In the testing trophy, the wide middle is integration tests: checks of several parts working together. The base is static checks that run before any test. The top is a few end-to-end tests.
 
 ```mermaid
 flowchart TB
@@ -47,7 +29,13 @@ flowchart TB
 
 Kent C. Dodds suggested this shape for testing web front ends. His reasoning: in a front end, most bugs happen where parts meet, like a form and the code that sends it. So tests of parts working together give the most confidence for their cost.
 
-## Step by step
+Teams sometimes argue "pyramid or trophy?" as if one must be wrong. Knowing both lets you skip the argument and ask the useful question instead: for our app, which tests give us the most confidence for the time they cost?
+
+!!! note "Before you start"
+    Read [The test pyramid](the-test-pyramid.md) first.
+    **Static analysis** means checking code without running it, the way a spell checker reads a letter without sending it.
+
+## Compare it with the pyramid
 
 1. **Meet the base: static analysis.** Before you run a single test, a tool can read your code and find mistakes. Here is a tiny typo in a money rule:
 
@@ -100,25 +88,18 @@ Kent C. Dodds suggested this shape for testing web front ends. His reasoning: in
     - Mostly parts that don't fit together, like a form that sends the wrong field? Lean towards the **trophy**, with more integration tests.
     - Either way, add **static checks**. They cost almost nothing to run.
 
-    !!! success "Check: you should now be able to"
-        Draw the trophy, say what static analysis is, and explain how you would choose between the two shapes for your team.
-
 ## When it goes wrong
 
 - **The team argues about pyramid versus trophy.** Bring data instead of opinions: list the last 20 bugs and the level that could have caught each one. The list usually ends the argument.
 - **Static checks report hundreds of problems on old code.** Don't fix them all at once. Turn on the checker for new and changed files first, and fix the old ones a little at a time.
 - **Integration tests are slow.** Look at what makes them slow, usually a real database or network. Many can use a small local database, or a fake service. The [mocking](../../api-testing/mocking-and-stubbing/index.md) topic shows how.
 
-## Common mistakes
+- **Treating either shape as a law.** They are pictures to help you think, not rules to obey.
+- **Forgetting static checks.** They are the cheapest tests you will ever run, and they catch real bugs.
+- **Copying a front-end team's shape for a back-end service**, or the other way round. Look at your own bugs first.
 
-!!! warning "Common mistakes"
-    - **Treating either shape as a law.** They are pictures to help you think, not rules to obey.
-    - **Forgetting static checks.** They are the cheapest tests you will ever run, and they catch real bugs.
-    - **Copying a front-end team's shape for a back-end service**, or the other way round. Look at your own bugs first.
-
-!!! failure "If you see this error"
-    **`zsh: command not found: ruff`**
-    Ruff is not installed, or not in this virtual environment. Install it with `python -m pip install ruff`, then run `python -m ruff check money.py`.
+**`zsh: command not found: ruff`**
+Ruff is not installed, or not in this virtual environment. Install it with `python -m pip install ruff`, then run `python -m ruff check money.py`.
 
 ## Try it yourself
 

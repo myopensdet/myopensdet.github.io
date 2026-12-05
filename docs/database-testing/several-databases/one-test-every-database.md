@@ -8,33 +8,21 @@ tags:
 nav_title: "One test on every database"
 order: 50
 summary: "Write a test once, and pytest runs it on all four databases."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Run One pytest Test on Every Database With Parametrized Fixtures
+# Run one pytest test on every database with parametrized fixtures
 
 You've seen [`pytest.mark.parametrize`](../../automation-testing/pytest/parametrize.md) run one test with many inputs. A **parametrized fixture** does the same with a resource: every test that asks for `db` runs once per database. Write the test once. Four databases means four results, each with the database's name in it.
+
+One recipe, cooked in four kitchens. You write the recipe once. The fixture walks it into each kitchen in turn, and tells you which kitchen burned it.
+
+When a product supports several databases, a bug often shows up on one only: the query works on PostgreSQL and breaks on MySQL. A test suite that runs everything everywhere finds it before a customer on that database does.
 
 !!! note "Before you start"
     Read [Parametrize](../../automation-testing/pytest/parametrize.md), [Fixtures and conftest.py](../../automation-testing/pytest/fixtures-and-conftest.md) and [One client, many drivers](one-client-many-drivers.md).
 
-## What you will learn
-
-- How a fixture with `params` runs each test on every database
-- How to open each database only once per run
-- How to write checks that work on SQL and MongoDB alike
-- How to ask the same question in four query languages
-
-## Why this matters at work
-
-When a product supports several databases, a bug often shows up on one only: the query works on PostgreSQL and breaks on MySQL. A test suite that runs everything everywhere finds it before a customer on that database does.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    One recipe, cooked in four kitchens. You write the recipe once. The fixture walks it into each kitchen in turn, and tells you which kitchen burned it.
-
-## Step by step
+## Run one test everywhere
 
 1. **Read the fixtures.** `tests/conftest.py`:
 
@@ -102,9 +90,6 @@ When a product supports several databases, a bug often shows up on one only: the
     44 passed in 0.20s
     ```
 
-    !!! success "Check: you should now be able to"
-        Run one test on every database with a parametrized fixture, open each database once per run, and keep one question in several query languages.
-
 ## When it goes wrong
 
 - **A test fails on one database only.** Read the id: `[mysql]`. Run just that one with `TEST_DATABASES=mysql`. The difference is almost always types or the query dialect.
@@ -112,16 +97,12 @@ When a product supports several databases, a bug often shows up on one only: the
 - **`You have an error in your SQL syntax ... near 'DATETIME has no time zone.`** while creating tables. The client splits `schema.sql` on `;`, and a comment had a `;` in it. Keep `;` out of comments in SQL files that get split.
 - **The test is slow on four databases.** Each database should be opened once per run (`scope="session"`), not once per test.
 
-## Common mistakes
+- **Copying a test four times, one per database.** Use the `db` fixture.
+- **One SQL string for all databases.** Date functions, string functions and `LIMIT` differ. Keep one file per database in `queries/`.
+- **Checking MongoDB with SQL in your head.** It has no joins and no schema. Check in Python, or with a pipeline.
 
-!!! warning "Common mistakes"
-    - **Copying a test four times, one per database.** Use the `db` fixture.
-    - **One SQL string for all databases.** Date functions, string functions and `LIMIT` differ. Keep one file per database in `queries/`.
-    - **Checking MongoDB with SQL in your head.** It has no joins and no schema. Check in Python, or with a pipeline.
-
-!!! failure "If you see this error"
-    **`fixture 'db' not found`**
-    The test file isn't under the folder that holds `conftest.py`, or you ran pytest from another folder. Run `python -m pytest` from the project folder.
+**`fixture 'db' not found`**
+The test file isn't under the folder that holds `conftest.py`, or you ran pytest from another folder. Run `python -m pytest` from the project folder.
 
 ## Try it yourself
 

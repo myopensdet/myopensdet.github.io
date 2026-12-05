@@ -9,16 +9,15 @@ tags:
 nav_title: "Communicating your work"
 order: 70
 summary: "Clear GREEN/AMBER/RED status, risk in plain words, honest estimates."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "professional_sdet/communicating_your_work"
 ---
 
-# Communicating Your Work as an SDET: Status, Risk and Estimates, Step by Step
+# Communicating your work as an SDET
 
 Good testing that nobody understands doesn't change any decision. A manager who reads "4/5 passed, P95 regressed, coverage partial" learns nothing. One who reads "AMBER: ready if you accept one risk, here it is" can decide in a minute. This guide turns your results into messages people can act on, with scripts that do the writing for you.
 
-!!! example "The problem"
-    **Your manager, the day before the release:** "So, can we release on Thursday or not? I need a yes or no for the leadership meeting."
+**Your manager, the day before the release:** "So, can we release on Thursday or not? I need a yes or no for the leadership meeting."
 
 ## Step 1: Design the message for the reader
 

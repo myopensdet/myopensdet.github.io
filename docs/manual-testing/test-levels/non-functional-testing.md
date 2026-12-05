@@ -9,33 +9,15 @@ tags:
 nav_title: "Non-functional testing"
 order: 40
 summary: "Testing how well the app works: speed, ease of use, compatibility and staying up."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Non-Functional Testing: Speed, Ease of Use, Compatibility and Reliability
+# Non-functional testing
 
 Every test so far asked "does it give the right answer?" But an app can give the right answer and still fail its users. The page takes eight seconds to load. The button is hidden on a phone. The site falls over every Friday evening. Checking these things is called non-functional testing, and it is where many real complaints come from.
 
-!!! note "Before you start"
-    Read [The test levels](the-test-levels.md) first.
-    **Functional** means "what the app does". **Non-functional** means "how well it does it": how fast, how easy, on which devices, and how often it stays up.
-
-## What you will learn
-
-- The four kinds of non-functional testing you will meet first
-- How to run a simple speed check, and read the numbers
-- Why the 95th percentile tells you more than the average
-- Quick, cheap ways to check usability, compatibility and reliability
-
-## Why this matters at work
-
-Users rarely write "the discount was off by one cent". They write "the app is so slow" and "I can't find the pay button on my phone". If you only test functions, you miss the problems users feel most. And these problems are often found late, when they are expensive to fix, because nobody planned to look for them.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think about a new kettle. The functional test: does it boil water? Yes. Good.
-    The non-functional tests: how long does it take? Can you lift it with one hand? Does it fit under your tap? Does it still work after a year of use? A kettle that boils water in twenty minutes is a bad kettle, even though it "works".
+Think about a new kettle. The functional test: does it boil water? Yes. Good.
+The non-functional tests: how long does it take? Can you lift it with one hand? Does it fit under your tap? Does it still work after a year of use? A kettle that boils water in twenty minutes is a bad kettle, even though it "works".
 
 ```mermaid
 flowchart LR
@@ -47,7 +29,13 @@ flowchart LR
 
 There are more kinds, like security and accessibility, and this site gives each of them its own topic. These four are where most people start.
 
-## Step by step
+Users rarely write "the discount was off by one cent". They write "the app is so slow" and "I can't find the pay button on my phone". If you only test functions, you miss the problems users feel most. And these problems are often found late, when they are expensive to fix, because nobody planned to look for them.
+
+!!! note "Before you start"
+    Read [The test levels](the-test-levels.md) first.
+    **Functional** means "what the app does". **Non-functional** means "how well it does it": how fast, how easy, on which devices, and how often it stays up.
+
+## Speed, ease of use and devices
 
 1. **Performance: run a first speed check.** You don't need a big tool to start. This small script calls the shop's totals endpoint 200 times and times each call:
 
@@ -97,25 +85,18 @@ There are more kinds, like security and accessibility, and this site gives each 
 
     In live systems, reliability is watched with monitoring: graphs and alerts that show errors and speed all day. The [Google SRE book's chapter on monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) explains the four numbers most teams watch: speed, traffic, errors and how full the system is.
 
-    !!! success "Check: you should now be able to"
-        Name the four kinds, run the speed check and explain its numbers, and say why a team should agree a limit on the 95th percentile.
-
 ## When it goes wrong
 
 - **Nobody can tell you how fast is fast enough.** Measure today's speed, show it to the product owner, and ask "is this OK?" A number on the table gets a much faster answer than an empty question.
 - **Your speed check gives different numbers every run.** That is normal. Run it a few times, and compare medians and 95th percentiles, not single calls. If the numbers jump a lot, something else on the machine might be busy. Close other programs and try again.
 - **The team says "we will do performance testing later".** Later usually means "after users complain". Suggest one small speed check on the most important endpoint now. It takes an hour, and it gives you a starting number to compare against.
 
-## Common mistakes
+- **Reporting only the average.** It hides your slowest users. Report the median and the 95th percentile.
+- **Testing speed on your own fast laptop only.** Real users have slower phones and slower networks. Try the phone view with network throttling in the browser's developer tools.
+- **Leaving non-functional checks to the end.** By then, a slow design is expensive to change. Ask the speed and device questions when the story is planned.
 
-!!! warning "Common mistakes"
-    - **Reporting only the average.** It hides your slowest users. Report the median and the 95th percentile.
-    - **Testing speed on your own fast laptop only.** Real users have slower phones and slower networks. Try the phone view with network throttling in the browser's developer tools.
-    - **Leaving non-functional checks to the end.** By then, a slow design is expensive to change. Ask the speed and device questions when the story is planned.
-
-!!! failure "If you see this error"
-    **`TOO SLOW: the 95th percentile is over 50 ms`**
-    The script works. The endpoint was slower than your limit. First, run it again: a busy machine can cause one slow run. If it stays slow, that is a real finding. Report the numbers, the limit, and what you were testing, the same way you would report any bug.
+**`TOO SLOW: the 95th percentile is over 50 ms`**
+The script works. The endpoint was slower than your limit. First, run it again: a busy machine can cause one slow run. If it stays slow, that is a real finding. Report the numbers, the limit, and what you were testing, the same way you would report any bug.
 
 ## Try it yourself
 

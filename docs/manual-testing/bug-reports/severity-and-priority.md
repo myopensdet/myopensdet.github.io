@@ -8,35 +8,23 @@ tags:
 nav_title: "Severity and priority"
 order: 20
 summary: "How bad it is and how soon to fix it are two different questions."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Severity and Priority: How Bad a Bug Is, and How Soon to Fix It
+# Severity and priority
 
 Every bug report gets two labels. **Severity** says how badly the bug hurts the people who use the app. **Priority** says how soon the team will fix it. They sound alike, and they are often the same, but they answer different questions and are set by different people. Mixing them up is how every bug ends up "critical", and then none of them are.
+
+Think of a hospital. How ill a patient is, is a fact the nurse writes down. Which patient the doctor sees first is a decision, which also depends on who else is waiting and which doctor is free.
+Severity is the nurse's note. Priority is the doctor's order.
+
+In triage, the team has an hour and fifty new bugs. Severity and priority are how they decide what to look at first. If your severities are honest, people trust them, and your critical bugs get fixed the same day. If everything you file is "critical", people stop reading the label.
 
 !!! note "Before you start"
     Read [What makes a great bug report](what-makes-a-great-bug-report.md) first.
     You don't need to install anything for this lesson.
 
-## What you will learn
-
-- What severity and priority mean, and who sets each one
-- How to choose a severity from facts, not feelings
-- Why high severity and low priority can both be right at once
-- What to do when the team disagrees with you
-
-## Why this matters at work
-
-In triage, the team has an hour and fifty new bugs. Severity and priority are how they decide what to look at first. If your severities are honest, people trust them, and your critical bugs get fixed the same day. If everything you file is "critical", people stop reading the label.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a hospital. How ill a patient is, is a fact the nurse writes down. Which patient the doctor sees first is a decision, which also depends on who else is waiting and which doctor is free.
-    Severity is the nurse's note. Priority is the doctor's order.
-
-## Step by step
+## Label a bug and say why
 
 1. **Know the scale your team uses.** Here is the [severity, priority and states guide](index.md#templates) from this topic's templates. Most teams use something close to it:
 
@@ -76,9 +64,6 @@ In triage, the team has an hour and fifty new bugs. Severity and priority are ho
 
 6. **Let severity stay a fact.** If the team gives a critical bug low priority, that's their call. Don't lower the severity to match. The severity is what tells someone next year that this bug was dangerous and only waited because of the browser numbers.
 
-    !!! success "Check: you should now be able to"
-        Explain the difference between severity and priority, choose a severity with a reason, and give one example where they differ.
-
 ## When it goes wrong
 
 - **Everything you report comes back as "low".** Look at your reasons. "Bengali names fail" is weaker than "every customer with a Bengali name is blocked". Add who is affected and how much, with a number if you can get one.
@@ -86,16 +71,12 @@ In triage, the team has an hour and fifty new bugs. Severity and priority are ho
 - **Your team has no scale at all.** Copy the guide above, agree it in one short meeting, and link it from the bug form. Ten minutes once saves arguments every week.
 - **A bug is a security hole.** Don't describe how to use it in a public issue. Mark it critical and tell your lead directly, so the team can handle it privately.
 
-## Common mistakes
+- **Setting severity by how annoyed you are.** Use what happens to users.
+- **Setting the priority yourself and not saying it's a suggestion.** Priority belongs to the team.
+- **Lowering severity to match a low priority.** Keep the fact, even when the team waits.
 
-!!! warning "Common mistakes"
-    - **Setting severity by how annoyed you are.** Use what happens to users.
-    - **Setting the priority yourself and not saying it's a suggestion.** Priority belongs to the team.
-    - **Lowering severity to match a low priority.** Keep the fact, even when the team waits.
-
-!!! failure "If you see this error"
-    **The triage meeting spends ten minutes arguing about one label.**
-    The bug is missing a fact. Stop arguing, write down the question ("how many users are on that browser?"), and give someone the task of finding out. Decide next time, with the number.
+**The triage meeting spends ten minutes arguing about one label.**
+The bug is missing a fact. Stop arguing, write down the question ("how many users are on that browser?"), and give someone the task of finding out. Decide next time, with the number.
 
 ## Try it yourself
 

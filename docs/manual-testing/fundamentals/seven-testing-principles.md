@@ -8,33 +8,15 @@ tags:
 nav_title: "The seven testing principles"
 order: 40
 summary: "Seven ideas every tester works by, each with a real example."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# The Seven Testing Principles, with Real Examples
+# The seven testing principles, with real examples
 
 This lesson explains the seven testing principles. Testers everywhere use them, and job interviews often ask about them. You will see two of them happen in real test runs.
 
-!!! note "Before you start"
-    Read [What an SDET does](what-an-sdet-does.md) first.
-    The principles come from the ISTQB Foundation Level syllabus, version 4.0. **ISTQB** is a group that writes testing exams used in many countries.
-
-## What you will learn
-
-- The seven principles, in plain words
-- Why passing tests did not mean "no bugs"
-- How the principles change what you test first
-- How to answer "name the testing principles" in an interview
-
-## Why this matters at work
-
-Sooner or later, someone asks: "The tests pass, so it has no bugs, right?" Or: "Why didn't you test everything?" The principles give you clear, honest answers. They also help you spend your time on the tests that matter most.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A doctor's check-up can find that you are ill. It can never prove you will never get ill.
-    Testing is the same. It finds problems, but it can't prove there are none. The seven principles are seven ideas like this one.
+A doctor's check-up can find that you are ill. It can never prove you will never get ill.
+Testing is the same. It finds problems, but it can't prove there are none. The seven principles are seven ideas like this one.
 
 ```mermaid
 flowchart LR
@@ -48,7 +30,13 @@ flowchart LR
     R --> P7["7. Bug-free can<br/>still be useless"]
 ```
 
-## Step by step
+Sooner or later, someone asks: "The tests pass, so it has no bugs, right?" Or: "Why didn't you test everything?" The principles give you clear, honest answers. They also help you spend your time on the tests that matter most.
+
+!!! note "Before you start"
+    Read [What an SDET does](what-an-sdet-does.md) first.
+    The principles come from the ISTQB Foundation Level syllabus, version 4.0. **ISTQB** is a group that writes testing exams used in many countries.
+
+## The seven, with examples
 
 1. **Testing shows that bugs are there, not that they are gone.** Take the shipping rule from [What an SDET does](what-an-sdet-does.md): orders of $50.00 or more ship free. Say the code has the `>` bug, so exactly $50.00 still pays $4.99. Now say the team's test checks only these amounts:
 
@@ -102,25 +90,18 @@ flowchart LR
 
 7. **Bug-free can still be useless.** A shop with no bugs but no search box fails its users. Testing also asks: "Is this what people need?" This is the **absence-of-errors fallacy** (a fallacy is a wrong belief).
 
-    !!! success "Check: you should now be able to"
-        Name the seven principles, and explain why "4 passed" did not prove the shipping code was bug-free.
-
 ## When it goes wrong
 
 - **Someone asks "Is it bug-free?" before a release.** Don't say yes. Say what you tested, what you didn't, and what you think the biggest remaining risk is. That answer is honest, and it lets them make the decision.
 - **There is not enough time to test.** That is principle 2 in real life. List your tests by risk, run the top ones first, and tell your lead in writing what will not be tested.
 - **Bugs keep appearing in the same area.** That is principle 4. Ask for more test time there, and ask a developer what makes that code hard to change. The answer often points to the next bug.
 
-## Common mistakes
+- **Saying "tested, so no bugs".** Say what you tested and what you didn't. That is honest and useful.
+- **Using "you can't test everything" as an excuse.** It means "choose wisely", not "test less". Test the riskiest parts first.
+- **Never changing old tests.** Add new cases when you find bugs, or the suite stops finding anything new.
 
-!!! warning "Common mistakes"
-    - **Saying "tested, so no bugs".** Say what you tested and what you didn't. That is honest and useful.
-    - **Using "you can't test everything" as an excuse.** It means "choose wisely", not "test less". Test the riskiest parts first.
-    - **Never changing old tests.** Add new cases when you find bugs, or the suite stops finding anything new.
-
-!!! failure "If you see this error"
-    **`E       assert 499 == 0`**
-    pytest shows the actual value on the left and the expected value on the right. Here the code gave 499 ($4.99 shipping), but the test expected 0 (free). Look at the test's name to see which amount it was: a failure like this is a test doing its job.
+**`E       assert 499 == 0`**
+pytest shows the actual value on the left and the expected value on the right. Here the code gave 499 ($4.99 shipping), but the test expected 0 (free). Look at the test's name to see which amount it was: a failure like this is a test doing its job.
 
 ## Try it yourself
 

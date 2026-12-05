@@ -9,16 +9,15 @@ tags:
 nav_title: "Automate API tests, step by step"
 order: 5
 summary: "Install, read the spec, plan, copy the GET/POST/PUT/DELETE templates, run."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/automate_api_tests"
 ---
 
-# How to Automate API Tests With Python and pytest, Step by Step
+# How to automate API tests with Python and pytest, step by step
 
 Your team has an API, and you've been asked to automate its tests. This guide takes you from an empty folder to tests running against that API. Follow the steps in order. Each step says what to do, and what you should see when it worked.
 
-!!! example "The situation"
-    **Your lead:** "The booking API is on the test server. Here's the Swagger link. Can you write automated tests for it?"
+**Your lead:** "The booking API is on the test server. Here's the Swagger link. Can you write automated tests for it?"
 
 You'll practise on **Restful-booker**, a free public API made for practice. It works like a real one: you log in, and you create, read, change and delete bookings. When you finish, you change three settings and run the same tests against your own API.
 

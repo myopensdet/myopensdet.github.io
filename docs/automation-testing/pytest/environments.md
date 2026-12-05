@@ -9,34 +9,22 @@ tags:
 nav_title: "Environments"
 order: 70
 summary: "Run the same tests on local or staging, with secrets kept out of files."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Environments in pytest: Local or Staging With One Option, Secrets Kept Out
+# Environments in pytest
 
 The same tests often need to run in several places: on your laptop against a local server, in the pipeline against staging. The tests shouldn't change. Only the settings should: the URL, the timeout, the token. This lesson builds that with a settings file, a `--env` option, and environment variables for secrets, so nothing secret is ever written in the project.
+
+The tests are the same play, and the environment is the theatre. The actors don't change their lines in a new theatre. They only need to know the address.
+The keys to the theatre never go in the script. Someone hands them over at the door.
+
+Tests with `https://staging...` written inside them break when the URL changes, and can't run anywhere else. Tests with a token written inside them leak it the moment the repository is shared. Both are among the most common problems in real test suites, and both are easy to avoid from day one.
 
 !!! note "Before you start"
     Read [Fixtures and conftest.py](fixtures-and-conftest.md) first. Run the commands from `examples/shop_project`.
 
-## What you will learn
-
-- How to keep settings per environment in a file
-- How to add a `--env` option with a `conftest.py` hook
-- How to take secrets from environment variables, never from files
-- How to skip cleanly when a server or a token isn't there
-
-## Why this matters at work
-
-Tests with `https://staging...` written inside them break when the URL changes, and can't run anywhere else. Tests with a token written inside them leak it the moment the repository is shared. Both are among the most common problems in real test suites, and both are easy to avoid from day one.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The tests are the same play, and the environment is the theatre. The actors don't change their lines in a new theatre. They only need to know the address.
-    The keys to the theatre never go in the script. Someone hands them over at the door.
-
-## Step by step
+## Switch between local and staging
 
 1. **Put the settings in a file.** One section per environment:
 
@@ -112,9 +100,6 @@ Tests with `https://staging...` written inside them break when the URL changes, 
 
 7. **Decide when a skip should be a failure.** On your laptop, "no server" is a reason to skip. In the pipeline's staging job, it's a real problem: staging should be up. A common rule: skip locally, and fail in the pipeline. You can do that with a variable, for example `if os.environ.get("CI"): pytest.fail(...)` instead of `pytest.skip(...)`.
 
-    !!! success "Check: you should now be able to"
-        Run the same tests against two environments with `--env`, take a token from an environment variable, and explain when a missing server should skip and when it should fail.
-
 ## When it goes wrong
 
 - **Tests ran against the wrong environment.** Look at the `environment:` line in the log. If `TEST_ENV` was set in your terminal from earlier, it changed the default. `echo $TEST_ENV` shows it.
@@ -122,16 +107,12 @@ Tests with `https://staging...` written inside them break when the URL changes, 
 - **A token appeared in a log.** Someone printed it, or an assert showed it in a failure. Change the token straight away, and remove the print. Don't put secrets into assert messages.
 - **Every api test is skipped, always.** Nobody notices skips. Run with `-ra`, read the reasons, and make sure at least one job runs them for real.
 
-## Common mistakes
+- **A URL inside a test.** Use the `base_url` fixture.
+- **A password or token in a file in the project**, even "just for testing". Use environment variables.
+- **Production in the environment list** without a very good reason, and a team decision.
 
-!!! warning "Common mistakes"
-    - **A URL inside a test.** Use the `base_url` fixture.
-    - **A password or token in a file in the project**, even "just for testing". Use environment variables.
-    - **Production in the environment list** without a very good reason, and a team decision.
-
-!!! failure "If you see this error"
-    **`KeyError: 'token_variable'`**
-    The environment's section in `environments.toml` is missing a setting the fixtures need. Every section must have the same keys: `base_url`, `timeout` and `token_variable`.
+**`KeyError: 'token_variable'`**
+The environment's section in `environments.toml` is missing a setting the fixtures need. Every section must have the same keys: `base_url`, `timeout` and `token_variable`.
 
 ## Try it yourself
 

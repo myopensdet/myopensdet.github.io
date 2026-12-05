@@ -8,10 +8,10 @@ tags:
 nav_title: "HTTP and curl"
 order: 20
 summary: "Methods, status codes, headers and curl commands."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# HTTP Cheat Sheet for Testers: Methods, Status Codes, Headers and curl
+# HTTP cheat sheet for testers
 
 --8<-- "modules/toolbox/cheat_sheets/templates/http_cheat_sheet.md:3"
 

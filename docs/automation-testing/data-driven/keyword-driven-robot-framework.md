@@ -9,33 +9,21 @@ tags:
 nav_title: "Keyword-driven: Robot Framework"
 order: 60
 summary: "Tests as readable steps, with the code behind them in Python."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Keyword-Driven Testing With Robot Framework
+# Keyword-driven testing with Robot Framework
 
 In keyword-driven testing, a test is a list of steps written in plain words: "Start an order of 30.00", "Apply coupon SAVE10", "Total should be 25.65". Each step is a **keyword**. Engineers write the keywords once in code; anyone on the team can read, review and write tests from them. **Robot Framework** is the best-known tool for this, and it runs the same data-driven rows you've seen with pytest.
+
+A recipe card says "whisk two eggs" and "fold in the flour". It doesn't explain how to whisk. Somebody taught that once. Keywords are the "whisk" and "fold"; the Python code is the lesson behind them.
+
+Many companies use Robot Framework, especially where testers, business analysts and developers share one test suite. It also pays off when the people who know the rules best don't write Python: they can read every test, and often write new ones from existing keywords.
 
 !!! note "Before you start"
     Read [one test, many rows](one-test-many-rows.md). The template needs `robotframework` (in its `requirements.txt`).
 
-## What you will learn
-
-- How Python methods become Robot Framework keywords
-- A data-driven suite with `Test Template`
-- A keyword-driven suite, and a keyword built from other keywords
-- How to run it, read the results, and mark a known bug
-
-## Why this matters at work
-
-Many companies use Robot Framework, especially where testers, business analysts and developers share one test suite. It also pays off when the people who know the rules best don't write Python: they can read every test, and often write new ones from existing keywords.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A recipe card says "whisk two eggs" and "fold in the flour". It doesn't explain how to whisk. Somebody taught that once. Keywords are the "whisk" and "fold"; the Python code is the lesson behind them.
-
-## Step by step
+## Build keywords and use them
 
 1. **Write keywords in Python.** `robot/ShopKeywords.py`:
 
@@ -114,25 +102,18 @@ Many companies use Robot Framework, especially where testers, business analysts 
     - `--outputdir results` puts `output.xml`, `log.html` and `report.html` in `results/`. Open `log.html` in a browser to see every keyword each test ran. `results/` is in `.gitignore`.
     - `--skiponfailure known-bug` turns a failure in a test tagged `known-bug` into a skip, and keeps the original failure in the report. Without it, the run fails: `7 tests, 6 passed, 1 failed`, and `robot` exits with 1.
 
-    !!! success "Check: you should now be able to"
-        Write Python keywords, build data-driven and keyword-driven tests from them, run them, and mark a known bug.
-
 ## When it goes wrong
 
 - **`Importing library '.../robot/ShopKeywords.py' failed: ModuleNotFoundError: No module named 'app'`, then `No keyword with name 'Start An Order Of' found.`** Robot couldn't import the library, so none of its keywords exist. Run from the template folder with `--pythonpath .`.
 - **`No keyword with name '...' found.` and the library imported fine.** A typo in the step, or the method is missing. Keyword names ignore case and spaces, so `total should be` works, but `Total Must Be` doesn't.
 - **A comparison fails with `Expected total 85.50, got 85.50`.** The method has no type hint, so it got the text `"85.50"`, and text is never equal to a number. Add `: Decimal`.
 
-## Common mistakes
+- **Logic in `.robot` files.** Loops and `IF` blocks in Robot Framework are hard to read and test. Put logic in Python keywords; keep `.robot` files as steps.
+- **Keywords named after code, like `Call Order Total Api`.** Name them after what the user or business does: `Apply Coupon`.
+- **Committing `results/`.** Reports are made on every run. Keep them out of git; in a pipeline, save them as build artifacts.
 
-!!! warning "Common mistakes"
-    - **Logic in `.robot` files.** Loops and `IF` blocks in Robot Framework are hard to read and test. Put logic in Python keywords; keep `.robot` files as steps.
-    - **Keywords named after code, like `Call Order Total Api`.** Name them after what the user or business does: `Apply Coupon`.
-    - **Committing `results/`.** Reports are made on every run. Keep them out of git; in a pipeline, save them as build artifacts.
-
-!!! failure "If you see this error"
-    **`[ ERROR ] Suite 'Empty' contains no tests or tasks.`**
-    The suite is named after the folder you gave, here `empty`. That folder has no `.robot` files, or the tests have a typo in `*** Test Cases ***`. Check the folder name, and that the section header has three stars on both sides.
+**`[ ERROR ] Suite 'Empty' contains no tests or tasks.`**
+The suite is named after the folder you gave, here `empty`. That folder has no `.robot` files, or the tests have a typo in `*** Test Cases ***`. Check the folder name, and that the section header has three stars on both sides.
 
 ## Try it yourself
 

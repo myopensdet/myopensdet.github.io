@@ -7,33 +7,21 @@ tags:
 nav_title: "JOIN, GROUP BY and subqueries"
 order: 20
 summary: "Join tables, find missing links and duplicates, and compare with a subquery."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# SQL JOIN, GROUP BY and Subqueries for Testers
+# SQL JOIN, GROUP BY and subqueries for testers
 
 One table rarely answers a tester's question. "Which customer placed order 3?" needs `orders` and `customers`. "Did anyone sign up twice?" needs rows grouped together. This lesson covers the three tools for that: **JOIN**, **GROUP BY** and **subqueries**. Most data bugs are found with one of them.
+
+A join is a lookup. Each order has a `customer_id`. The join looks up that number in the customers table and puts the name next to the order, like matching a seat number to a guest list.
+
+"The report shows 6 orders but the screen shows 5." "A customer got two welcome emails." Questions like these are answered with a join or a group. They also become the [data rules](data-validation.md) that run in your test suite.
 
 !!! note "Before you start"
     Read [SQL for testers](sql-for-testers.md) first, and keep the bookshop database open in `psql`.
 
-## What you will learn
-
-- `JOIN` to read two tables together
-- `LEFT JOIN ... WHERE ... IS NULL` to find rows with nothing linked
-- `GROUP BY` and `HAVING` to count per group and find duplicates
-- Subqueries: a query inside a query
-
-## Why this matters at work
-
-"The report shows 6 orders but the screen shows 5." "A customer got two welcome emails." Questions like these are answered with a join or a group. They also become the [data rules](data-validation.md) that run in your test suite.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A join is a lookup. Each order has a `customer_id`. The join looks up that number in the customers table and puts the name next to the order, like matching a seat number to a guest list.
-
-## Step by step
+## Ask questions across tables
 
 1. **Join orders to customers.** `JOIN ... ON` says which columns match. The short names `o` and `c` save typing:
 
@@ -162,9 +150,6 @@ One table rarely answers a tester's question. "Which customer placed order 3?" n
     (3 rows)
     ```
 
-    !!! success "Check: you should now be able to"
-        Join two tables, find rows with nothing linked, count per group, find duplicates, and compare against a subquery.
-
 ## When it goes wrong
 
 - **Far too many rows.** The `ON` condition is missing or wrong, so every row is paired with every row. `SELECT COUNT(*) FROM orders, customers;` answers 25: 5 orders times 5 customers. Check each join has an `ON` that matches a key.
@@ -172,21 +157,17 @@ One table rarely answers a tester's question. "Which customer placed order 3?" n
 - **A total counts twice.** Joining orders to `order_items` repeats each order once per item, so `SUM(o.total)` adds an order's total once for every book in it. Order 2 has two books, so its 49.50 comes out as 99.00. Sum the items, or total the orders before joining.
 - **`NOT IN` returns nothing at all.** If the subquery returns even one `NULL`, `NOT IN` finds no rows. Use `NOT EXISTS`, or add `WHERE book_id IS NOT NULL` inside the subquery.
 
-## Common mistakes
+- **Filtering a group with `WHERE`.** `WHERE COUNT(*) > 1` fails with `ERROR:  aggregate functions are not allowed in WHERE`. Use `HAVING`.
+- **Trusting `UNIQUE` for emails.** It's case-sensitive. Check with `LOWER()`.
+- **No table name on shared columns.** Both tables have `id`. Write `o.id` or `c.id`.
 
-!!! warning "Common mistakes"
-    - **Filtering a group with `WHERE`.** `WHERE COUNT(*) > 1` fails with `ERROR:  aggregate functions are not allowed in WHERE`. Use `HAVING`.
-    - **Trusting `UNIQUE` for emails.** It's case-sensitive. Check with `LOWER()`.
-    - **No table name on shared columns.** Both tables have `id`. Write `o.id` or `c.id`.
+```text
+ERROR:  column reference "id" is ambiguous
+LINE 1: SELECT id, full_name FROM orders JOIN customers ON customers...
+               ^
+```
 
-!!! failure "If you see this error"
-    ```text
-    ERROR:  column reference "id" is ambiguous
-    LINE 1: SELECT id, full_name FROM orders JOIN customers ON customers...
-                   ^
-    ```
-
-    Two joined tables both have an `id` column, and PostgreSQL doesn't know which one you mean. Put the table name or its short name in front: `orders.id`.
+Two joined tables both have an `id` column, and PostgreSQL doesn't know which one you mean. Put the table name or its short name in front: `orders.id`.
 
 ## Try it yourself
 

@@ -8,10 +8,10 @@ tags:
 nav_title: "Gherkin"
 order: 50
 summary: "Every keyword of a feature file, with good and bad steps."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Gherkin Cheat Sheet: Feature Files for BDD
+# Gherkin cheat sheet
 
 --8<-- "modules/toolbox/cheat_sheets/templates/gherkin_cheat_sheet.md:3"
 

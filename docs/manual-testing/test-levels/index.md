@@ -9,22 +9,20 @@ tags:
 nav_title: "Test levels and the pyramid"
 order: 20
 summary: "Unit, integration, API, UI and end-to-end tests, and how many of each to write."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "think_like_a_tester/test_levels_and_the_pyramid"
 ---
 
-# Test Levels and the Test Pyramid: Which Tests to Write, and How Many
+# Test levels and the test pyramid
 
 You can test the same rule in very different ways. You can check one small function in a blink, or drive a whole browser through checkout in many seconds. Both are "tests", but they cost very different amounts of time and trouble. This topic shows you the levels of testing, how to choose between them, and how to tell when a team has the mix wrong.
 
-!!! info "In plain words"
-    Think about checking a new car. You can test each part on a bench: the brakes, the lights, the engine. That is quick, and when something fails you know exactly which part.
-    Then you put some parts together and check they work as one. Last, you take the whole car for a drive. The drive tells you the most, but it takes the longest, and when something feels wrong, it is hard to say which part caused it.
-    Software tests work the same way. Most checks belong on the bench. Only a few need the full drive.
+Think about checking a new car. You can test each part on a bench: the brakes, the lights, the engine. That is quick, and when something fails you know exactly which part.
+Then you put some parts together and check they work as one. Last, you take the whole car for a drive. The drive tells you the most, but it takes the longest, and when something feels wrong, it is hard to say which part caused it.
+Software tests work the same way. Most checks belong on the bench. Only a few need the full drive.
 
-!!! example "Your task"
-    Your team runs an online shop. The tests take ages, and a few fail at random, so people have started to ignore them. Your lead asks: "Can you work out why our tests are so slow and flaky, and what we should change?"
-    This page walks through that task, with a small example shop you can run yourself.
+Your team runs an online shop. The tests take ages, and a few fail at random, so people have started to ignore them. Your lead asks: "Can you work out why our tests are so slow and flaky, and what we should change?"
+This page walks through that task, with a small example shop you can run yourself.
 
 ## Jump to what you need
 
@@ -34,7 +32,7 @@ You can test the same rule in very different ways. You can check one small funct
 - [Non-functional testing](non-functional-testing.md): performance, usability, compatibility and reliability
 - [Choosing the right level](choosing-the-right-level.md): a decision chart for every new test idea
 
-## 1. Understand the ask
+## 1. What "slow and flaky" means here
 
 "The tests are slow and flaky" could mean many things. Ask before you look:
 
@@ -48,7 +46,7 @@ You can test the same rule in very different ways. You can check one small funct
 
 The last answer matters. Tests that nobody owns tend to grow in the easiest direction, not the best one.
 
-## 2. Picture the system
+## 2. Where each test touches the shop
 
 Draw the shop's parts, and where each kind of test touches them:
 
@@ -64,7 +62,7 @@ flowchart LR
 
 Look at the arrows. A UI test goes through every part, so it can break for many reasons. A unit test touches one small part, so when it fails, you know exactly where to look.
 
-## 3. Learn just enough
+## 3. The pyramid and the trophy
 
 Read two well-known articles, about 40 minutes in total:
 
@@ -73,7 +71,7 @@ Read two well-known articles, about 40 minutes in total:
 
 Then read this topic's [test levels](the-test-levels.md) lesson, to see one rule tested at every level.
 
-## 4. Get something running
+## 4. See the shape of the suite
 
 Before you change anything, look at the shape of the suite. Sort the test files into folders by level (`tests/unit`, `tests/api`, `tests/ui` and so on), add the [conftest.py template](#templates) so each test gets marked with its folder's level, and run the [pyramid report](#templates):
 
@@ -101,7 +99,7 @@ Look for UI tests that could become API or unit tests.
 
 There it is. Almost everything is tested through the browser: the slowest and most fragile way. The suite is upside down.
 
-## 5. Decide what to change
+## 5. Which UI tests can move down
 
 Go through the UI tests one by one, with the [decision chart](#templates). For each one, ask: "What is this test really checking? What is the lowest level that could catch that bug?"
 
@@ -115,7 +113,7 @@ Go through the UI tests one by one, with the [decision chart](#templates). For e
 
 Most of the "UI tests" were really checking rules. Those belong lower down, where they run in milliseconds and don't break when a button moves.
 
-## 6. Write a one-page plan
+## 6. The plan for a wider base
 
 A plan to share with your lead:
 
@@ -124,7 +122,7 @@ A plan to share with your lead:
 - **Rule from now on:** every new test idea goes through the decision chart.
 - **Done when:** the pyramid report shows more unit tests than UI tests, and the checkout tests have run without a random failure for two weeks.
 
-## 7. Build in small steps
+## 7. Move one rule at a time
 
 Move one rule at a time. For each one: write the lower-level test, check that it fails when the rule breaks, and only then delete the old UI test. That order matters. If you delete first, you might lose a check without noticing. After checkout, the report for that part of the shop looks like this:
 
@@ -140,32 +138,35 @@ unit         ###########             7   54%
 Total: 13 tests
 ```
 
-## 8. Report and get feedback
+## 8. Before and after, side by side
 
 Show your lead the two reports side by side, the run time before and after, and the list of UI tests you kept, with a reason for each. Also show one real bug the new integration test caught that the unit tests missed (see [The test levels](the-test-levels.md), step 3). A real catch convinces people more than any chart.
 
-## 9. Keep learning on your own
+## 9. Check the shape every few weeks
 
 Run the pyramid report every few weeks, and add it to your team's review of the test suite. Next, read [Test design techniques](../test-design/index.md) to choose good cases within each level, and [UI automation](../../automation-testing/playwright/index.md) when you are ready to write the few browser tests you keep.
 
-!!! tip "How an experienced SDET thinks about this"
-    - "What is this test really checking?" is the most useful question in this whole topic. The answer tells you the level.
-    - A test should fail for one reason. A browser test can fail for fifty, so keep only the ones where the browser is the point.
-    - Speed is a feature of a test suite. Fast tests get run often. Slow tests get skipped, and then they protect nobody.
-    - The pyramid is a guide, not a law. Count your tests, but judge the mix by how fast and how trusted the suite is.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - The full test run takes so long that people only run it before a release.
-    - People rerun failed tests until they pass, instead of asking why they failed.
-    - Every new feature gets a new browser test, and nothing else.
-    - Nobody can say which level a test belongs to.
-    - Unit tests exist, but nobody runs them.
+- "What is this test really checking?" is the most useful question in this whole topic. The answer tells you the level.
+- A test should fail for one reason. A browser test can fail for fifty, so keep only the ones where the browser is the point.
+- Speed is a feature of a test suite. Fast tests get run often. Slow tests get skipped, and then they protect nobody.
+- The pyramid is a guide, not a law. Count your tests, but judge the mix by how fast and how trusted the suite is.
 
-!!! question "Stuck? Try this"
-    - **You can't tell which level a test is.** Look at what it needs to run. Needs a browser: UI. Needs the app running and calls a URL: API. Needs a database or several classes: integration. Needs nothing but the code: unit.
-    - **The team is afraid to delete old UI tests.** Don't delete. Move the check lower first, prove the new test fails when the rule breaks, then show the team both tests. Delete only when they agree.
-    - **There are no unit tests, and the code is hard to test.** Start with API tests. They are fast enough, and they don't need the code to change. Ask developers to add unit tests for new code.
-    - **The browser tests fail at random and you don't know why.** Write down each failure for a week: which test, which step, what error. Patterns appear quickly. The [flaky tests](../../automation-testing/flaky-tests/index.md) topic goes deeper.
+Warning signs to look for:
+
+- The full test run takes so long that people only run it before a release.
+- People rerun failed tests until they pass, instead of asking why they failed.
+- Every new feature gets a new browser test, and nothing else.
+- Nobody can say which level a test belongs to.
+- Unit tests exist, but nobody runs them.
+
+## If you get stuck
+
+- **You can't tell which level a test is.** Look at what it needs to run. Needs a browser: UI. Needs the app running and calls a URL: API. Needs a database or several classes: integration. Needs nothing but the code: unit.
+- **The team is afraid to delete old UI tests.** Don't delete. Move the check lower first, prove the new test fails when the rule breaks, then show the team both tests. Delete only when they agree.
+- **There are no unit tests, and the code is hard to test.** Start with API tests. They are fast enough, and they don't need the code to change. Ask developers to add unit tests for new code.
+- **The browser tests fail at random and you don't know why.** Write down each failure for a week: which test, which step, what error. Patterns appear quickly. The [flaky tests](../../automation-testing/flaky-tests/index.md) topic goes deeper.
 
 ## Templates
 

@@ -9,19 +9,17 @@ tags:
 nav_title: "Reporting and logging"
 order: 50
 summary: "Reports people can read: pytest-html, JUnit XML, logs and screenshots."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "core_automation/reporting_and_logging"
 ---
 
-# Test Reporting and Logging in Python With pytest
+# Test reporting and logging in Python with pytest
 
 A test run is only useful if people can see what happened. Developers need the failing request and response. Your lead wants one page with what passed and failed. The pipeline needs a file it can read. And when a page test fails at night, someone needs to see the page. This topic sets all of that up for one suite: **logs, an HTML report, JUnit XML, and screenshots in the report**, with passwords and card numbers kept out of all of them.
 
-!!! info "In plain words"
-    Tests are a team of inspectors. Logging is each inspector's notebook. The report is the one-page summary for the manager. The XML file is the form the head office's computer reads. Photos are attached to every problem found.
+Tests are a team of inspectors. Logging is each inspector's notebook. The report is the one-page summary for the manager. The XML file is the form the head office's computer reads. Photos are attached to every problem found.
 
-!!! example "Your task"
-    Your lead says: "When a test fails in the pipeline, people ask you what happened. I want them to see it themselves: a report with the failures, what the API answered, and a picture of the page. And no passwords in any of it."
+Your lead says: "When a test fails in the pipeline, people ask you what happened. I want them to see it themselves: a report with the failures, what the API answered, and a picture of the page. And no passwords in any of it."
 
 !!! note "Before you start"
     Read [pytest framework](../pytest/index.md) and [API testing](../../api-testing/index.md). For the page tests, [UI automation](../playwright/index.md) helps. From the [template project](#templates), in a virtual environment: `python -m pip install -r requirements.txt`, then once per computer `python -m playwright install chromium`. The tests start their own practice shop.
@@ -33,7 +31,7 @@ A test run is only useful if people can see what happened. Developers need the f
 3. [JUnit XML for pipelines](junit-xml-for-pipelines.md): the format every CI tool reads
 4. [Screenshots and request logs in reports](screenshots-and-request-logs.md): evidence on every failure, secrets kept out
 
-## 1. Understand the ask
+## 1. Who needs to see a failure
 
 | You ask | Your lead answers |
 | --- | --- |
@@ -43,7 +41,7 @@ A test run is only useful if people can see what happened. Developers need the f
 | Anything that must not be in it? | Passwords, tokens, card numbers. Reports get shared |
 | Does the pipeline need a format? | Yes, JUnit XML: it shows failures on each merge request |
 
-## 2. Picture the system
+## 2. One run, three files
 
 ```mermaid
 flowchart LR
@@ -57,11 +55,11 @@ flowchart LR
 
 One run, three files in `reports/`. The tests don't write any of them directly: pytest and its plugins do, from the results and the log lines.
 
-## 3. Learn just enough
+## 3. Logging first
 
 Read [logging in tests](logging-in-tests.md) first. Good logs make every report better, and a log full of noise or secrets makes every report worse.
 
-## 4. Get something running
+## 4. Make the reports
 
 From the template project folder:
 
@@ -79,7 +77,7 @@ XFAIL tests/test_pages.py::test_remove_updates_the_cart_count - Known bug: the c
 
 Open `reports/report.html` in a browser. The one test that doesn't pass is the planted bug from [UI automation](../playwright/index.md): the cart count doesn't change after **Remove**. Run `python -m pytest --runxfail` to see it as a real failure, with its screenshot in the report.
 
-## 5. Decide what to put in
+## 5. What each file should hold
 
 | Put in reports and logs | Keep out |
 | --- | --- |
@@ -89,41 +87,44 @@ Open `reports/report.html` in a browser. The one test that doesn't pass is the p
 | The name of each test in the log | `print()` lines nobody can turn off |
 | Which app and version was tested | The computer's name, when the report is shared outside the company |
 
-## 6. Write a one-page plan
+## 6. Which files, where, for how long
 
 Which files every run writes (`report.html`, `junit.xml`, `tests.log`), where the pipeline keeps them and for how long, what each log level is for in your team, which fields are secret and how they're hidden, and who looks at the night's report. The [template project](#templates) is that plan as code.
 
-## 7. Build in small steps
+## 7. Logs, then reports, then extras
 
 Add `logging` to your API client first, one INFO line per call. Then pytest's log settings in `pytest.ini`. Then `--junitxml`, then pytest-html. Then the screenshot hook. After each step, make a test fail on purpose and look at what you get.
 
-## 8. Check it with your team
+## 8. Can a developer read it alone?
 
 Send a developer the report of a failed run, and ask: "Can you tell what went wrong without asking me?" Ask the security or platform team which fields count as secrets. Agree how long reports are kept: they can contain test data.
 
-## 9. Keep learning on your own
+## 9. After reports
 
 [CI/CD](../../devops-for-qa/ci-cd/index.md) saves these reports with every pipeline run. Allure, a richer report with history and steps, is added to this topic soon. The [screenshots and traces](../playwright/screenshots-and-traces.md) lesson goes deeper on page evidence.
 
-!!! tip "How an experienced SDET thinks about this"
-    - A failure report must answer "what happened?" without anyone running the test again.
-    - Log every call at INFO in one line. Put the details at DEBUG.
-    - Logs and reports get shared. Hide secrets before they're written, not after.
-    - Quiet other libraries' logs, or your own lines drown.
-    - One run, three files: one for people, one for tools, one for digging.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - `print()` everywhere instead of logging.
-    - A report nobody opens, because it's 40 MB or has no failures on top.
-    - Passwords or tokens in a log or report, even once.
-    - "Works on my machine": the pipeline keeps no report.
-    - Screenshots of every step of every passing test.
+- A failure report must answer "what happened?" without anyone running the test again.
+- Log every call at INFO in one line. Put the details at DEBUG.
+- Logs and reports get shared. Hide secrets before they're written, not after.
+- Quiet other libraries' logs, or your own lines drown.
+- One run, three files: one for people, one for tools, one for digging.
 
-!!! question "Stuck? Try this"
-    - **The log file is empty.** Something reconfigured logging during the run. See [logging in tests](logging-in-tests.md#when-it-goes-wrong).
-    - **No log lines in the terminal.** pytest shows them only for failed tests. Add `--log-cli-level=INFO` to see them live.
-    - **`unrecognized arguments: --html`.** pytest-html isn't installed in this environment: `python -m pip install -r requirements.txt`.
-    - **No screenshot in the report.** The test has no `page` fixture, or it passed.
+Warning signs to look for:
+
+- `print()` everywhere instead of logging.
+- A report nobody opens, because it's 40 MB or has no failures on top.
+- Passwords or tokens in a log or report, even once.
+- "Works on my machine": the pipeline keeps no report.
+- Screenshots of every step of every passing test.
+
+## If you get stuck
+
+- **The log file is empty.** Something reconfigured logging during the run. See [logging in tests](logging-in-tests.md#when-it-goes-wrong).
+- **No log lines in the terminal.** pytest shows them only for failed tests. Add `--log-cli-level=INFO` to see them live.
+- **`unrecognized arguments: --html`.** pytest-html isn't installed in this environment: `python -m pip install -r requirements.txt`.
+- **No screenshot in the report.** The test has no `page` fixture, or it passed.
 
 ## Templates
 

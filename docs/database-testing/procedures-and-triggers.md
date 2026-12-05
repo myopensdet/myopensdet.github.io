@@ -8,33 +8,21 @@ tags:
 nav_title: "Stored procedures and triggers"
 order: 80
 summary: "Call database functions, check every table they touch, and test triggers."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# How to Test Stored Procedures and Triggers in PostgreSQL
+# How to test stored procedures and triggers in PostgreSQL
 
 Some logic lives inside the database, not in the app. A **stored procedure** (in PostgreSQL usually a *function*) is code you call by name: `place_order(customer, book, quantity)`. A **trigger** is code that runs by itself when a row changes: "when an order's status changes, write it to the history table". Both are easy to forget in testing, because no screen shows them. Test them the same way: set up, act, then check every table they should change, and the ones they shouldn't.
+
+A stored function is a vending machine: put in the money and a number, and check you get the snack, the change, and one fewer snack in the machine. A trigger is the machine's counter that ticks by itself every time. You test it by buying something and checking the counter moved.
+
+Database code is often old, written by someone who left, and has no tests. When it breaks, money goes wrong: stock taken twice, an order saved without its items. Testing it from outside, through its effects on the tables, works without reading every line of it.
 
 !!! note "Before you start"
     Read [CRUD tests](crud-tests.md) and [Integrity: keys and rules](integrity-constraints.md). The function and the trigger are in the template's `sql/schema.sql`.
 
-## What you will learn
-
-- How to see which functions and triggers a database has
-- How to call a stored function from pytest and check all its effects
-- How to test that a trigger fires, and that it doesn't fire when it shouldn't
-- Why `now()` doesn't move inside a transaction, and what to use instead
-
-## Why this matters at work
-
-Database code is often old, written by someone who left, and has no tests. When it breaks, money goes wrong: stock taken twice, an order saved without its items. Testing it from outside, through its effects on the tables, works without reading every line of it.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A stored function is a vending machine: put in the money and a number, and check you get the snack, the change, and one fewer snack in the machine. A trigger is the machine's counter that ticks by itself every time. You test it by buying something and checking the counter moved.
-
-## Step by step
+## Test code that lives in the database
 
 1. **Find what's there.** In `psql`, `\df` lists functions. `\d orders` shows the table, and its triggers at the bottom:
 
@@ -143,9 +131,6 @@ Database code is often old, written by someone who left, and has no tests. When 
 
     Same time, to the microsecond. The test makes a brand-new order on purpose, because that's the case where it shows. A test on an old seed row would have passed and hidden it.
 
-    !!! success "Check: you should now be able to"
-        List a database's functions, call one from pytest and check every table it touches, and test that a trigger fires only when it should.
-
 ## When it goes wrong
 
 - **`ERROR:  function place_order(integer, integer) does not exist`.** Wrong number or types of arguments. PostgreSQL finds a function by its name *and* its argument types. Check with `\df place_order`.
@@ -153,16 +138,12 @@ Database code is often old, written by someone who left, and has no tests. When 
 - **A trigger test passes even with the trigger dropped.** The test checks something the app also does. Check something only the trigger does, like the history row.
 - **A time check fails by exactly zero.** `now()` inside one transaction. See step 5.
 
-## Common mistakes
+- **Checking only the return value.** Check every table the function should change.
+- **Not testing the refusal.** "Nothing changed" is half the promise.
+- **Testing triggers only for firing.** Also test they don't fire when nothing changed.
 
-!!! warning "Common mistakes"
-    - **Checking only the return value.** Check every table the function should change.
-    - **Not testing the refusal.** "Nothing changed" is half the promise.
-    - **Testing triggers only for firing.** Also test they don't fire when nothing changed.
-
-!!! failure "If you see this error"
-    **`psycopg.errors.RaiseException: Not enough stock for book 3`**
-    The function itself raised this on purpose, with `RAISE EXCEPTION`. In a test that expects it, catch exactly this class and check the message: `pytest.raises(errors.RaiseException, match="Not enough stock")`.
+**`psycopg.errors.RaiseException: Not enough stock for book 3`**
+The function itself raised this on purpose, with `RAISE EXCEPTION`. In a test that expects it, catch exactly this class and check the message: `pytest.raises(errors.RaiseException, match="Not enough stock")`.
 
 ## Try it yourself
 

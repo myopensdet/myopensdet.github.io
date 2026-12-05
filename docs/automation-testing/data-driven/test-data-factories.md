@@ -9,32 +9,21 @@ tags:
 nav_title: "Test data factories"
 order: 50
 summary: "A valid object in one call; each test changes only what it's about."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Test Data Factories: Valid by Default, One Change per Test
+# Test data factories
 
 A signup has a name, an email, a password and an age. A test about age shouldn't have to spell out the other three, and when a fifth field is added, 40 tests shouldn't break. A **factory** makes a complete, valid object in one call. The test changes **only the field it's about**, and the test reads like its title.
+
+A bakery has a standard cake. For a birthday, they change only the writing on top. Nobody re-describes the flour, eggs and oven for every order.
+
+Test data is where test suites rot. Every test builds its own objects, a new required field arrives, and dozens of tests need editing. With factories, the new field is added in one place. Tests also say what matters: `make_signup(age=17)` can only be about age.
 
 !!! note "Before you start"
     Read [fake data with Faker](fake-data-with-faker.md).
 
-## What you will learn
-
-- How to write a factory with a dataclass and Faker
-- How "valid by default, one change per test" keeps tests short and clear
-- How to check a rule over hundreds of generated objects
-
-## Why this matters at work
-
-Test data is where test suites rot. Every test builds its own objects, a new required field arrives, and dozens of tests need editing. With factories, the new field is added in one place. Tests also say what matters: `make_signup(age=17)` can only be about age.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A bakery has a standard cake. For a birthday, they change only the writing on top. Nobody re-describes the flour, eggs and oven for every order.
-
-## Step by step
+## Build test data with one call
 
 1. **Read the factories.** `helpers/factories.py`:
 
@@ -72,25 +61,18 @@ Test data is where test suites rot. Every test builds its own objects, a new req
 
 4. **Know when to reach for a library.** For objects that save to a database or link to each other (an order needs a customer, who needs an address), [factory_boy](https://factoryboy.readthedocs.io/en/stable/) adds sub-factories and saving. For plain test objects, a dataclass and a function are enough, and need nothing new installed.
 
-    !!! success "Check: you should now be able to"
-        Write a factory that makes a valid object, change one field per test, and check a rule over many generated objects.
-
 ## When it goes wrong
 
 - **`TypeError: Signup.__init__() got an unexpected keyword argument 'agee'. Did you mean 'age'?`** A typo in a change. The dataclass catches it: a plain dict would have quietly added a new key.
 - **A factory test fails for a reason the test isn't about.** The factory made an invalid object. Fix the factory's default, never the test.
 - **A rule over 200 generated orders fails.** Read the order in the message, then run again with the printed seed. Turn that order into a fixed row in a data file, so it's checked on every run.
 
-## Common mistakes
+- **Factories that make edge values by default.** Defaults are typical and valid. Edges are what tests ask for by name.
+- **Building objects by hand in every test.** One new field breaks all of them.
+- **One giant factory with options for every case.** Keep factories small. Tests say what's special.
 
-!!! warning "Common mistakes"
-    - **Factories that make edge values by default.** Defaults are typical and valid. Edges are what tests ask for by name.
-    - **Building objects by hand in every test.** One new field breaks all of them.
-    - **One giant factory with options for every case.** Keep factories small. Tests say what's special.
-
-!!! failure "If you see this error"
-    **`dataclasses.FrozenInstanceError: cannot assign to field 'age'`**
-    The test tried `signup.age = 17`. Make a new object instead: `make_signup(age=17)`.
+**`dataclasses.FrozenInstanceError: cannot assign to field 'age'`**
+The test tried `signup.age = 17`. Make a new object instead: `make_signup(age=17)`.
 
 ## Try it yourself
 

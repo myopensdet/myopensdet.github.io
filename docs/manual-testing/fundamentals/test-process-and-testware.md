@@ -7,33 +7,15 @@ tags:
 nav_title: "The test process and testware"
 order: 50
 summary: "The seven test activities, and what each one leaves behind."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# The Test Process and Testware: Seven Activities, Explained Simply
+# The test process and testware
 
 This lesson explains the seven activities that make up testing, and the things each one produces. Those things are called **testware**.
 
-!!! note "Before you start"
-    Read [The seven testing principles](seven-testing-principles.md) first.
-    It helps to know the [9-step playbook](../../working-as-a-qa/learning-a-new-area/the-9-step-playbook.md): it is the same process, in everyday words.
-
-## What you will learn
-
-- The seven test activities, in order
-- What testware is, with an example for each activity
-- How the activities match the 9-step playbook
-- Why the activities overlap and repeat
-
-## Why this matters at work
-
-Interviews often ask: "Walk me through how you test a feature." Teams also use these words in plans and reports: "We are in test analysis", "Exit criteria are met". Knowing the activities lets you answer clearly and follow those talks.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Building a house has stages: plan it, design it, gather the materials, build it, check it, hand over the keys.
-    Each stage leaves something behind: a drawing, a list, a finished wall. Testing has stages too, and what each stage leaves behind is testware.
+Building a house has stages: plan it, design it, gather the materials, build it, check it, hand over the keys.
+Each stage leaves something behind: a drawing, a list, a finished wall. Testing has stages too, and what each stage leaves behind is testware.
 
 ```mermaid
 flowchart LR
@@ -43,7 +25,13 @@ flowchart LR
     M -.-> E
 ```
 
-## Step by step
+Interviews often ask: "Walk me through how you test a feature." Teams also use these words in plans and reports: "We are in test analysis", "Exit criteria are met". Knowing the activities lets you answer clearly and follow those talks.
+
+!!! note "Before you start"
+    Read [The seven testing principles](seven-testing-principles.md) first.
+    It helps to know the [9-step playbook](../../working-as-a-qa/learning-a-new-area/the-9-step-playbook.md): it is the same process, in everyday words.
+
+## The activities, in order
 
 We use the task from the last topic: test password reset in the shop.
 
@@ -95,25 +83,18 @@ We use the task from the last topic: test password reset in the shop.
     | Execution | 7. Build in small steps |
     | Completion | 8. Report, 9. Keep learning |
 
-    !!! success "Check: you should now be able to"
-        Name the seven activities in order, and give one piece of testware for each.
-
 ## When it goes wrong
 
 - **There is no time for planning or analysis.** Do a small version, not none: a five-line plan in the ticket, and a list of test conditions on a sticky note. Skipping them completely is how important cases get missed.
 - **The test environment is broken on execution day.** Tell your lead straight away, in writing, with the error. Then work on what you can: design more cases, or review the story. Don't wait silently.
 - **Results are messy and hard to report.** Group them into three lists: passed, failed (with bug links), and not run (with the reason). Even a busy manager can read that in one minute.
 
-## Common mistakes
+- **Thinking the activities happen once, in a strict line.** They overlap and repeat. In a two-week sprint you may do all seven in a few days.
+- **Thinking testware means only test code.** Plans, test cases, data, results and reports are all testware.
+- **Skipping completion.** Without a short report, the next person can't see what was tested or reuse your work.
 
-!!! warning "Common mistakes"
-    - **Thinking the activities happen once, in a strict line.** They overlap and repeat. In a two-week sprint you may do all seven in a few days.
-    - **Thinking testware means only test code.** Plans, test cases, data, results and reports are all testware.
-    - **Skipping completion.** Without a short report, the next person can't see what was tested or reuse your work.
-
-!!! failure "If you see this error"
-    **`2 passed, 3 deselected in 0.03s`, but you expected a different number of tests**
-    `-k` matched more or fewer tests than you thought. Run with `-v` to see the names it picked, then change the text after `-k`. It searches test names (including the values in square brackets), not what the tests do.
+**`2 passed, 3 deselected in 0.03s`, but you expected a different number of tests**
+`-k` matched more or fewer tests than you thought. Run with `-v` to see the names it picked, then change the text after `-k`. It searches test names (including the values in square brackets), not what the tests do.
 
 ## Try it yourself
 

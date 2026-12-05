@@ -9,32 +9,21 @@ tags:
 nav_title: "Screenshots and traces"
 order: 60
 summary: "A screenshot and a trace for every failed test, and how to read them."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Screenshots and Traces on Failure in Playwright and pytest
+# Screenshots and traces on failure in Playwright and pytest
 
 A UI test that fails in the night run leaves you an error message and nothing else, unless you planned for it. The template saves two things for every failed test: a **screenshot** of each open tab, and a **trace**: a recording of every action, with a snapshot of the page before and after each one, the network calls and the console. With both, you can usually say what went wrong without running the test again.
+
+A screenshot is a photo of the crash. A trace is the dashcam recording: the minutes before it, frame by frame. The car only keeps the recording when something happened.
+
+"It failed last night, I ran it this morning and it passed" is the start of many lost days. A screenshot shows the page at the moment of failure. A trace shows every step before it. Teams that keep both fix failures in minutes, and can tell a real bug from a flaky test.
 
 !!! note "Before you start"
     Read [Page Object Model](page-object-model.md), and [fixtures and conftest](../pytest/fixtures-and-conftest.md) for `yield` fixtures. Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- How the template saves a screenshot and a trace only when a test fails
-- How to open a trace and read it
-- How to watch a test run, slowed down
-
-## Why this matters at work
-
-"It failed last night, I ran it this morning and it passed" is the start of many lost days. A screenshot shows the page at the moment of failure. A trace shows every step before it. Teams that keep both fix failures in minutes, and can tell a real bug from a flaky test.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A screenshot is a photo of the crash. A trace is the dashcam recording: the minutes before it, frame by frame. The car only keeps the recording when something happened.
-
-## Step by step
+## Read what a failed run leaves behind
 
 1. **Read how it works.** From `tests/conftest.py`:
 
@@ -112,9 +101,6 @@ A UI test that fails in the night run leaves you an error message and nothing el
 
 5. **Keep `reports/` out of Git, and keep it in the pipeline.** The template's `.gitignore` lists `reports/`. In a pipeline, save the folder as the job's artifact when the job fails: [CI/CD](../../devops-for-qa/ci-cd/index.md) shows how.
 
-    !!! success "Check: you should now be able to"
-        Explain how the hook and fixture save evidence only for failures, find a failed test's screenshot, and open its trace.
-
 ## When it goes wrong
 
 - **Screenshots after closing.** Taking a screenshot after `context.close()`:
@@ -128,17 +114,13 @@ A UI test that fails in the night run leaves you an error message and nothing el
 - **Traces from passing tests fill the disk.** Call `tracing.stop()` without a path for passes, as the template does.
 - **The trace viewer won't open in the pipeline.** It needs a screen. Download the ZIP from the pipeline's artifacts and open it on your computer.
 
-## Common mistakes
+- **Screenshots only of the first tab.** The bug may be in the tab that opened. The template saves every tab.
+- **Recording video of every test.** Videos are big and slow to watch. A trace has more, in less space.
+- **Committing `reports/`.** Screenshots can show test data. Keep them out of Git.
+- **Debugging by adding `print` and rerunning ten times.** Open the trace first.
 
-!!! warning "Common mistakes"
-    - **Screenshots only of the first tab.** The bug may be in the tab that opened. The template saves every tab.
-    - **Recording video of every test.** Videos are big and slow to watch. A trace has more, in less space.
-    - **Committing `reports/`.** Screenshots can show test data. Keep them out of Git.
-    - **Debugging by adding `print` and rerunning ten times.** Open the trace first.
-
-!!! failure "If you see this error"
-    **`AttributeError: 'Function' object has no attribute 'report_call'`**, in the tear-down of a test whose set-up failed
-    The fixture read `request.node.report_call` directly. When set-up fails, the test never runs, so there is no `report_call`, and this error is shown on top of the real one. Read it with `getattr(request.node, "report_call", None)`, as the template does.
+**`AttributeError: 'Function' object has no attribute 'report_call'`**, in the tear-down of a test whose set-up failed
+The fixture read `request.node.report_call` directly. When set-up fails, the test never runs, so there is no `report_call`, and this error is shown on top of the real one. Read it with `getattr(request.node, "report_call", None)`, as the template does.
 
 ## Try it yourself
 

@@ -1,7 +1,7 @@
 ---
 title: "Manual and Functional Testing: Test Design, Test Cases and Bug Reports"
 description: "Learn how testers think: test design techniques, test cases, bug reports, test plans and how to learn any new testing area."
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "Manual and Functional Testing"
 order: 30
 kind: "category"
@@ -9,7 +9,7 @@ icon: "lucide/clipboard-check"
 card: "How testers think: test design, test cases, planning and bug reports."
 ---
 
-# Manual and Functional Testing
+# Manual and functional testing
 
 Before you automate anything, you need to know what to test and why. This category teaches the thinking behind every good test: testing basics, test levels, reviews, test design, test cases, planning and bug reports.
 

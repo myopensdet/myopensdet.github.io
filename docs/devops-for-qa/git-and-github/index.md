@@ -9,16 +9,15 @@ tags:
 nav_title: "Git in a team"
 order: 20
 summary: "Branches, pull requests, a real merge conflict, and pushing safely."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "professional_sdet/git_in_a_team"
 ---
 
-# Git in a Team for Testers: Branches, Pull Requests and Conflicts, Step by Step
+# Git in a team for testers
 
 Alone, Git is a save button. In a team, it's how five people change the same test suite without breaking each other's work. The commands are few. What matters is the **workflow** around them, and staying calm when Git says `CONFLICT`. This guide walks the whole flow on a safe practice copy, including a real conflict with a colleague's change.
 
-!!! example "The problem"
-    **A colleague, in the team chat:** "Your pull request has conflicts with main. Can you fix them before I review?"
+**A colleague, in the team chat:** "Your pull request has conflicts with main. Can you fix them before I review?"
 
 ## Step 1: See the team workflow
 

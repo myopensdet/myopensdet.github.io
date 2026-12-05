@@ -9,37 +9,25 @@ tags:
 nav_title: "Decision tables"
 order: 30
 summary: "List every mix of conditions in a table, so no combination is missed."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Decision Table Testing: When the Result Depends on Several Conditions
+# Decision table testing
 
 Some rules are not about one value. They are about a mix: "free delivery for members, or for big orders, but not for express". Read that sentence twice, and you will still not be sure what happens to a member who orders express. A decision table writes every mix down, so nobody has to guess.
+
+Think of a parent deciding if a child can go out to play. Is the homework done? Is it raining? Is it after dark? Each answer is yes or no. Three questions give eight possible mixes, and the parent has an answer for each one, even if they never wrote it down.
+A decision table writes all eight down. Then you can see if any answer is missing, or if two people would give different ones.
+
+The count is simple. Each yes/no condition doubles the rows: 2 conditions give 4 rows, 3 give 8, 4 give 16.
+
+Rules with "and", "or" and "unless" are where stories go wrong. The product owner had one picture in mind, the developer built another, and the tester tests a third. A decision table is something all three can look at and agree on. It is one of the most useful things you can bring to a planning meeting.
 
 !!! note "Before you start"
     You should know what a test case is. [Equivalence partitioning](equivalence-partitioning.md) helps, but is not needed.
     To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
 
-## What you will learn
-
-- What a decision table is, and when to use one
-- How to build one from a rule written in plain words
-- How a table finds missing rules before any code exists
-- How to turn each row into a test
-
-## Why this matters at work
-
-Rules with "and", "or" and "unless" are where stories go wrong. The product owner had one picture in mind, the developer built another, and the tester tests a third. A decision table is something all three can look at and agree on. It is one of the most useful things you can bring to a planning meeting.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a parent deciding if a child can go out to play. Is the homework done? Is it raining? Is it after dark? Each answer is yes or no. Three questions give eight possible mixes, and the parent has an answer for each one, even if they never wrote it down.
-    A decision table writes all eight down. Then you can see if any answer is missing, or if two people would give different ones.
-
-The count is simple. Each yes/no condition doubles the rows: 2 conditions give 4 rows, 3 give 8, 4 give 16.
-
-## Step by step
+## Build the table, then the tests
 
 The delivery rules, as the product owner wrote them in the story:
 
@@ -124,9 +112,6 @@ The delivery rules, as the product owner wrote them in the story:
 
     "Row 4": a member with a small order, standard delivery, was charged $4.99 instead of nothing. You can point to the row in the table, and everyone understands the bug at once.
 
-    !!! success "Check: you should now be able to"
-        Turn a rule into conditions, build the full table, spot the rows the rule doesn't answer, and test each row.
-
 ## When it goes wrong
 
 - **The table is huge.** 6 conditions give 64 rows, 10 give over a thousand. First, check if the rule can be split: maybe "delivery type" and "member price" are two separate rules. If it is still too big, use [pairwise testing](pairwise-testing.md), which picks a smart, small set of combinations.
@@ -134,16 +119,12 @@ The delivery rules, as the product owner wrote them in the story:
 - **A condition isn't yes or no.** Delivery might be standard, express or pick-up. That's fine: the condition gets three values, and the table gets more rows. 3 delivery types × 2 member values × 2 order sizes = 12 rows.
 - **The product owner says "just make it work like before".** Ask them to fill one or two of the unclear rows anyway. "Before" often never had this mix, and an answer now saves a bug report later.
 
-## Common mistakes
+- **Testing only the rows you thought of.** The point of the table is to list *all* the mixes, so the ones nobody thought of become visible.
+- **Filling unclear rows with a guess.** A guess in the table becomes a guess in the test, and then a bug nobody can explain. Ask.
+- **Not showing the table to anyone.** The table is a conversation tool. Share it before you write the tests.
 
-!!! warning "Common mistakes"
-    - **Testing only the rows you thought of.** The point of the table is to list *all* the mixes, so the ones nobody thought of become visible.
-    - **Filling unclear rows with a guess.** A guess in the table becomes a guess in the test, and then a bug nobody can explain. Ask.
-    - **Not showing the table to anyone.** The table is a conversation tool. Share it before you write the tests.
-
-!!! failure "If you see this error"
-    **The table header says `Order  or more`, with the `$50` missing**
-    You used double quotes. Inside double quotes, the shell reads `$5` as a variable, finds nothing, and drops it, before Python even starts. Use single quotes around any condition with a `$` in it: `python decision_table.py 'Member' 'Order $50 or more' 'Express'`.
+**The table header says `Order  or more`, with the `$50` missing**
+You used double quotes. Inside double quotes, the shell reads `$5` as a variable, finds nothing, and drops it, before Python even starts. Use single quotes around any condition with a `$` in it: `python decision_table.py 'Member' 'Order $50 or more' 'Express'`.
 
 ## Try it yourself
 

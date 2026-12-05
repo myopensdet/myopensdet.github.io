@@ -8,33 +8,21 @@ tags:
 nav_title: "CRUD tests"
 order: 60
 summary: "Create, read, update and delete a row, and check exactly what was saved."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# CRUD Tests for a Database: Create, Read, Update, Delete
+# CRUD tests for a database
 
 **CRUD** stands for the four things every app does with data: Create, Read, Update, Delete. In SQL they are `INSERT`, `SELECT`, `UPDATE` and `DELETE`. A CRUD test does one of them and then checks the result in the database, field by field. It sounds simple, and it's where many real bugs hide: a field not saved, an update that touched every row, a delete that did nothing.
+
+Testing a save is like checking a parcel arrived: not only that the courier said "delivered", but that the box is there, with everything inside, at the right house, and that the neighbour didn't get it too.
+
+The most expensive data bugs are quiet. An `UPDATE` with a broken `WHERE` changes every customer's name, and nothing fails until someone looks. A CRUD test that checks "nothing else changed" catches that on the first run.
 
 !!! note "Before you start"
     Read [Connecting from Python](connecting-from-python.md). The tests use the template's `db` fixture, which undoes each test's changes ([Transactions and clean-up](transactions-and-cleanup.md)).
 
-## What you will learn
-
-- How to test each of the four operations
-- How to get a new row's id back with `RETURNING`
-- How to check an update changed only the row it should
-- How to use the row count that `UPDATE` and `DELETE` return
-
-## Why this matters at work
-
-The most expensive data bugs are quiet. An `UPDATE` with a broken `WHERE` changes every customer's name, and nothing fails until someone looks. A CRUD test that checks "nothing else changed" catches that on the first run.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Testing a save is like checking a parcel arrived: not only that the courier said "delivered", but that the box is there, with everything inside, at the right house, and that the neighbour didn't get it too.
-
-## Step by step
+## Create, read, update, delete
 
 1. **Create with a fixture, and get the id back.** `RETURNING id` makes the `INSERT` hand back the id the database made, so you don't have to search for the row:
 
@@ -68,9 +56,6 @@ The most expensive data bugs are quiet. An `UPDATE` with a broken `WHERE` change
     tests/test_crud.py::test_update_of_unknown_id_changes_nothing PASSED     [100%]
     ```
 
-    !!! success "Check: you should now be able to"
-        Test all four operations, get a new id with `RETURNING`, and prove an update changed only its own row.
-
 ## When it goes wrong
 
 - **The read-back finds nothing, but the insert said 1.** You read on a different connection, and the insert isn't committed yet. Each transaction only sees its own changes and committed ones. Read on the same connection, which the `db` fixture does.
@@ -78,16 +63,12 @@ The most expensive data bugs are quiet. An `UPDATE` with a broken `WHERE` change
 - **Comparing a price fails: `Decimal('24.99') == 24.99` is `False`.** Money comes back as `Decimal`. Compare with `Decimal("24.99")`, or with `str(value) == "24.99"`. Never turn money into a `float`.
 - **The `created_at` check fails by a few hours.** Time zones. The column is `timestamptz`, so Python gets a time with a zone. Compare times with times that also have a zone.
 
-## Common mistakes
+- **Checking only the row count.** "1 row inserted" doesn't mean every field was saved right. Read the row back.
+- **Not checking the rest of the table on update.** The bug that changes every row is the worst one.
+- **Depending on a seed row that another test changes.** Each test makes its own row in a fixture.
 
-!!! warning "Common mistakes"
-    - **Checking only the row count.** "1 row inserted" doesn't mean every field was saved right. Read the row back.
-    - **Not checking the rest of the table on update.** The bug that changes every row is the worst one.
-    - **Depending on a seed row that another test changes.** Each test makes its own row in a fixture.
-
-!!! failure "If you see this error"
-    **`TypeError: 'NoneType' object is not subscriptable`**
-    `db.one(...)` returned `None` because no row matched, and the next line did `row["email"]`. Assert the row exists first: `assert row is not None`.
+**`TypeError: 'NoneType' object is not subscriptable`**
+`db.one(...)` returned `None` because no row matched, and the next line did `row["email"]`. Assert the row exists first: `assert row is not None`.
 
 ## Try it yourself
 

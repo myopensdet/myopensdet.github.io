@@ -8,33 +8,21 @@ tags:
 nav_title: "Tests and asserts"
 order: 20
 summary: "Write a test with assert, check errors, and read a failure line by line."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Tests and Asserts in pytest: Write a Test, Read a Failure
+# Tests and asserts in pytest
 
 A pytest test is a function whose name starts with `test`, with one or more `assert` lines. If every `assert` is true, the test passes. If one is false, pytest stops that test and shows exactly what the values were. That's all there is to the basics. The skill is in writing tests that say one clear thing, and in reading failures fast.
+
+An assert is a sentence that must be true: "the total is 10.00". pytest reads every sentence. If one is false, it shows you what it found instead.
+
+Most of your day with tests is reading results. A well-named test with a clear assert tells you what broke before you open a file. A vague one ("test_cart_2 failed") sends you digging.
 
 !!! note "Before you start"
     Read [Project layout](project-layout.md) first. Run the commands from `examples/shop_project`.
 
-## What you will learn
-
-- How to write a test with `assert`
-- How to name tests so failures explain themselves
-- How to check that code raises the right error
-- How to read pytest's failure output
-
-## Why this matters at work
-
-Most of your day with tests is reading results. A well-named test with a clear assert tells you what broke before you open a file. A vague one ("test_cart_2 failed") sends you digging.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    An assert is a sentence that must be true: "the total is 10.00". pytest reads every sentence. If one is false, it shows you what it found instead.
-
-## Step by step
+## Write, run and read a test
 
 1. **Read the tests.**
 
@@ -92,9 +80,6 @@ Most of your day with tests is reading results. A well-named test with a clear a
 
 6. **Choose what runs.** One file: `python -m pytest tests/test_cart.py`. One test: add `::test_total_of_two_items`. By name: `-k refused` runs every test with "refused" in its name. Stop at the first failure: `-x`.
 
-    !!! success "Check: you should now be able to"
-        Write a test with a clear name and assert, check an error with `pytest.raises`, and read a failure from its `>` and `E` lines.
-
 ## When it goes wrong
 
 - **A test passes but checks nothing.** A test with no `assert` always passes. Every test needs at least one check. If you can't think of one, ask what the test is for.
@@ -102,16 +87,12 @@ Most of your day with tests is reading results. A well-named test with a clear a
 - **The failure shows `'...'` and you can't see the difference.** Run that test with `-vv` for the full values.
 - **`assert` on a float fails by a tiny amount.** Use whole cents like this project, or `pytest.approx`: `assert total == pytest.approx(10.0)`.
 
-## Common mistakes
+- **Printing instead of asserting.** pytest can't read a printed "OK".
+- **Names like `test_1` or `test_cart_2`.** Say what should be true.
+- **`pytest.raises` without `match`.** The right error type for the wrong reason still passes.
 
-!!! warning "Common mistakes"
-    - **Printing instead of asserting.** pytest can't read a printed "OK".
-    - **Names like `test_1` or `test_cart_2`.** Say what should be true.
-    - **`pytest.raises` without `match`.** The right error type for the wrong reason still passes.
-
-!!! failure "If you see this error"
-    **`PytestAssertRewriteWarning: assertion is always true, perhaps remove parentheses?`**
-    You wrote `assert (total == 1100, "total is wrong")`. The brackets make a tuple, and a tuple with something in it is always true, so the test can never fail. Write it without brackets: `assert total == 1100, "total is wrong"`.
+**`PytestAssertRewriteWarning: assertion is always true, perhaps remove parentheses?`**
+You wrote `assert (total == 1100, "total is wrong")`. The brackets make a tuple, and a tuple with something in it is always true, so the test can never fail. Write it without brackets: `assert total == 1100, "total is wrong"`.
 
 ## Try it yourself
 
