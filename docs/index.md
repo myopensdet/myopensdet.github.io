@@ -8,12 +8,10 @@ hide:
   - author
   - feedback
   - path
-updated: "2026-11-24"
+updated: "2026-12-05"
 ---
 
 <div class="zts-hero" markdown>
-
-<div markdown>
 
 # myOpenSDET
 
@@ -21,30 +19,83 @@ updated: "2026-11-24"
 
 <p class="zts-hero__sub">Practical QA engineering, learned and documented in public. Real test code you can run, diagrams that show how things work, and notes from real testing jobs.</p>
 
-[Start learning](getting-started/index.md){ .md-button .md-button--primary }
-[Why I made this](#why-i-made-this){ .md-button }
+<p class="zts-hero__links" markdown>[Start learning](getting-started/index.md){ .md-button .md-button--primary } [Why I made this](#why-i-made-this)</p>
 
 </div>
 
-<div class="zts-term" role="img" aria-label="A terminal running pytest: six tests about logging in, the cart, checkout, the API, the database and the web page all pass.">
-<div class="zts-term__bar" aria-hidden="true"><span class="zts-term__dot"></span><span class="zts-term__dot"></span><span class="zts-term__dot"></span><span class="zts-term__title">my-tests</span></div>
-<div class="zts-term__body" aria-hidden="true">
-<span class="zts-term__line" style="--i:0"><span class="zts-term__prompt">$ </span>pytest -v</span>
-<span class="zts-term__line zts-term__dim" style="--i:1">collected 6 items</span>
-<span class="zts-term__line" style="--i:2">test_login.py::test_arshad_can_log_in <span class="zts-term__pass">PASSED</span><span class="zts-term__dim zts-term__pct">  [ 16%]</span></span>
-<span class="zts-term__line" style="--i:3">test_cart.py::test_add_two_books <span class="zts-term__pass">PASSED</span><span class="zts-term__dim zts-term__pct">  [ 33%]</span></span>
-<span class="zts-term__line" style="--i:4">test_checkout.py::test_order_is_created <span class="zts-term__pass">PASSED</span><span class="zts-term__dim zts-term__pct">  [ 50%]</span></span>
-<span class="zts-term__line" style="--i:5">test_api.py::test_products_return_200 <span class="zts-term__pass">PASSED</span><span class="zts-term__dim zts-term__pct">  [ 66%]</span></span>
-<span class="zts-term__line" style="--i:6">test_db.py::test_order_is_saved <span class="zts-term__pass">PASSED</span><span class="zts-term__dim zts-term__pct">  [ 83%]</span></span>
-<span class="zts-term__line" style="--i:7">test_ui.py::test_checkout_button_works <span class="zts-term__pass">PASSED</span><span class="zts-term__dim zts-term__pct">  [100%]</span></span>
-<span class="zts-term__line zts-term__summary" style="--i:8">6 passed in 1.42s</span>
-<span class="zts-term__line" style="--i:9"><span class="zts-term__prompt">$ </span><span class="zts-term__cursor"></span></span>
-</div>
-</div>
+## I need to…
+
+Got a task at work today? Pick it and go straight to the page that helps. The [Case Studies](case-studies/index.md) walk one real task from start to report.
+
+<div class="zts-rows zts-tasks" markdown>
+
+-   **[Test a new API endpoint by Friday](case-studies/new-api-endpoint/index.md)**
+
+    Plan, probe, check and report, with scripts for your own app.
+
+-   **[Test a whole API from its Swagger file](case-studies/api-from-openapi/index.md)**
+
+    Every endpoint listed, the spec reviewed, checks for the pipeline.
+
+-   **[Automate API tests, step by step](case-studies/automate-api-tests/index.md)**
+
+    Install, read the spec, plan, copy GET, POST, PUT and DELETE tests, run.
+
+-   **[Test login and permissions, step by step](case-studies/test-login-and-permissions/index.md)**
+
+    Tokens, logout, and "can user A see user B's data?", with ready tests.
+
+-   **[Check data in a database, step by step](case-studies/check-database-data/index.md)**
+
+    Safe access, a plan, and ready checks for duplicates, orphans and wrong totals.
+
+-   **[Test file upload and CSV import, step by step](case-studies/test-file-upload-and-import/index.md)**
+
+    Size limits, renamed files, Excel CSVs and half-saved imports.
+
+-   **[Test several databases](database-testing/several-databases/index.md)**
+
+    One test on MySQL, PostgreSQL, SQLite and MongoDB.
+
+-   **[Set up BDD](automation-testing/bdd/index.md)**
+
+    Tests in plain English with behave or pytest-bdd.
+
+-   **[Automate UI tests, step by step](case-studies/automate-ui-tests/index.md)**
+
+    Install Playwright, pick the flows, copy login, cart and checkout tests, run.
+
+-   **[Run tests in Docker](devops-for-qa/docker/index.md)**
+
+    The same tests, the same way, on any computer.
+
+-   **[Fix a flaky test](automation-testing/flaky-tests/index.md)**
+
+    For tests that pass one day and fail the next.
+
+-   **[Write a bug report](manual-testing/bug-reports/index.md)**
+
+    Report a bug so a developer can fix it fast.
+
+-   **[Plan testing for a feature](manual-testing/test-planning/index.md)**
+
+    Decide what to test first, on one page.
+
+-   **[Check API speed, step by step](case-studies/check-api-speed/index.md)**
+
+    Agree targets, measure one user then many, read p95 and errors.
+
+-   **[Learn Python for testing](programming-for-testers/index.md)**
+
+    Just enough Python to write real tests.
+
+-   **[Prepare for an interview](working-as-a-qa/interview-preparation/index.md)**
+
+    Common questions, coding tasks and clear answers.
 
 </div>
 
-## Learning categories
+## Contents
 
 Pick a category, or follow a learning path below. Categories marked *Planned* are on the [Roadmap](roadmap.md).
 
@@ -54,7 +105,7 @@ Pick a category, or follow a learning path below. Categories marked *Planned* ar
 
 <article class="zts-cat" markdown>
 
-:lucide-code:{ .zts-cat__icon } [Programming for Testers](programming-for-testers/index.md){ .zts-cat__title }
+[Programming for Testers](programming-for-testers/index.md){ .zts-cat__title }
 
 Python for real test work: test data, results, files, errors and classes.
 
@@ -69,7 +120,7 @@ Python for real test work: test data, results, files, errors and classes.
 
 <article class="zts-cat" markdown>
 
-:lucide-clipboard-check:{ .zts-cat__icon } [Manual and Functional Testing](manual-testing/index.md){ .zts-cat__title }
+[Manual and Functional Testing](manual-testing/index.md){ .zts-cat__title }
 
 How testers think: test design, test cases, planning and bug reports.
 
@@ -84,7 +135,7 @@ How testers think: test design, test cases, planning and bug reports.
 
 <article class="zts-cat" markdown>
 
-:lucide-arrow-left-right:{ .zts-cat__icon } [API Testing](api-testing/index.md){ .zts-cat__title }
+[API Testing](api-testing/index.md){ .zts-cat__title }
 
 HTTP, REST and JSON, then automated API tests with Python, pytest and mocks.
 
@@ -99,7 +150,7 @@ HTTP, REST and JSON, then automated API tests with Python, pytest and mocks.
 
 <article class="zts-cat" markdown>
 
-:lucide-database:{ .zts-cat__icon } [Database and SQL Testing](database-testing/index.md){ .zts-cat__title }
+[Database and SQL Testing](database-testing/index.md){ .zts-cat__title }
 
 SQL for testers, data checks, and comparing what the API says with the database.
 
@@ -114,7 +165,7 @@ SQL for testers, data checks, and comparing what the API says with the database.
 
 <article class="zts-cat" markdown>
 
-:lucide-monitor-check:{ .zts-cat__icon } [Automation Testing](automation-testing/index.md){ .zts-cat__title }
+[Automation Testing](automation-testing/index.md){ .zts-cat__title }
 
 Playwright and pytest: locators, waits, Page Objects, BDD, test data and reports.
 
@@ -129,7 +180,7 @@ Playwright and pytest: locators, waits, Page Objects, BDD, test data and reports
 
 <article class="zts-cat" markdown>
 
-:lucide-infinity:{ .zts-cat__icon } [CI/CD and DevOps for QA](devops-for-qa/index.md){ .zts-cat__title }
+[CI/CD and DevOps for QA](devops-for-qa/index.md){ .zts-cat__title }
 
 Linux, Git, Docker and pipelines: run every test automatically before a release.
 
@@ -144,7 +195,7 @@ Linux, Git, Docker and pipelines: run every test automatically before a release.
 
 <article class="zts-cat zts-cat--planned" markdown>
 
-:lucide-gauge:{ .zts-cat__icon } **Performance Testing**{ .zts-cat__title }
+**Performance Testing**{ .zts-cat__title }
 
 Load, stress, spike and endurance tests with k6, and reports people can act on.
 
@@ -154,7 +205,7 @@ Load, stress, spike and endurance tests with k6, and reports people can act on.
 
 <article class="zts-cat zts-cat--planned" markdown>
 
-:lucide-radio:{ .zts-cat__icon } **IoT and MQTT Testing**{ .zts-cat__title }
+**IoT and MQTT Testing**{ .zts-cat__title }
 
 MQTT brokers, topics and payloads, device data checks and firmware (FOTA) updates.
 
@@ -164,7 +215,7 @@ MQTT brokers, topics and payloads, device data checks and firmware (FOTA) update
 
 <article class="zts-cat zts-cat--planned" markdown>
 
-:lucide-shield-check:{ .zts-cat__icon } **Security Testing**{ .zts-cat__title }
+**Security Testing**{ .zts-cat__title }
 
 OWASP Top 10, login and permission tests, input checks and API security.
 
@@ -180,7 +231,7 @@ OWASP Top 10, login and permission tests, input checks and API security.
 
 <article class="zts-cat" markdown>
 
-:lucide-briefcase:{ .zts-cat__icon } [Case Studies](case-studies/index.md){ .zts-cat__title }
+[Case Studies](case-studies/index.md){ .zts-cat__title }
 
 Real tasks from start to finish: a new API endpoint, login and permissions, file imports.
 
@@ -195,7 +246,7 @@ Real tasks from start to finish: a new API endpoint, login and permissions, file
 
 <article class="zts-cat" markdown>
 
-:lucide-users:{ .zts-cat__icon } [Working as a QA Engineer](working-as-a-qa/index.md){ .zts-cat__title }
+[Working as a QA Engineer](working-as-a-qa/index.md){ .zts-cat__title }
 
 Your first weeks, working with developers, Agile, and sharing your results.
 
@@ -210,7 +261,7 @@ Your first weeks, working with developers, Agile, and sharing your results.
 
 <article class="zts-cat" markdown>
 
-:lucide-wrench:{ .zts-cat__icon } [Toolbox](toolbox/index.md){ .zts-cat__title }
+[Toolbox](toolbox/index.md){ .zts-cat__title }
 
 Cheat sheets, test idea banks, every template and the glossary.
 
@@ -231,120 +282,32 @@ Cheat sheets, test idea banks, every template and the glossary.
 
 Not sure where to begin? Choose the one that sounds most like you. Each path lists lessons in the right order.
 
-<div class="grid cards zts-paths" markdown>
+<div class="zts-rows zts-paths" markdown>
 
--   :lucide-footprints:{ .lg .middle } **Manual tester to automation**
-
-    ---
+-   **[Manual tester to automation](learning-path.md#manual-tester-to-automation)**
 
     You test by hand today and want to automate. Start with Python, then pytest, then your first API test.
 
-    [See the manual tester path](learning-path.md#manual-tester-to-automation)
-
--   :lucide-trending-up:{ .lg .middle } **Build a whole test suite**
-
-    ---
+-   **[Build a whole test suite](learning-path.md#build-a-whole-test-suite)**
 
     You can write tests. Now build whole frameworks, run them in CI, and test databases and BDD.
 
-    [See the test suite path](learning-path.md#build-a-whole-test-suite)
-
--   :lucide-mountain:{ .lg .middle } **Design how a team tests**
-
-    ---
+-   **[Design how a team tests](learning-path.md#design-how-a-team-tests)**
 
     Design test systems, test at scale, and lead quality for a team.
 
-    [See the team path](learning-path.md#design-how-a-team-tests)
-
--   :lucide-calendar-check:{ .lg .middle } **Interview prep in 4 weeks**
-
-    ---
+-   **[Interview prep in 4 weeks](learning-path.md#interview-prep-in-4-weeks)**
 
     A week-by-week plan to get ready for SDET interviews.
-
-    [See the 4-week plan](learning-path.md#interview-prep-in-4-weeks)
 
 </div>
 
 Not sure what you already know? Open the [Skills Matrix](getting-started/skills-matrix.md), tick what you can do, and the first empty box is your next lesson.
 
-## I need to…
-
-Got a task at work today? Pick it and go straight to the page that helps. The [Case Studies](case-studies/index.md) walk one real task from start to report.
-
-<div class="zts-tasks" markdown>
-
--   :lucide-list-checks: **[Test a new API endpoint by Friday](case-studies/new-api-endpoint/index.md)**
-
-    Plan, probe, check and report, with scripts for your own app.
-
--   :lucide-file-json: **[Test a whole API from its Swagger file](case-studies/api-from-openapi/index.md)**
-
-    Every endpoint listed, the spec reviewed, checks for the pipeline.
-
--   :lucide-plug-zap: **[Automate API tests, step by step](case-studies/automate-api-tests/index.md)**
-
-    Install, read the spec, plan, copy GET, POST, PUT and DELETE tests, run.
-
--   :lucide-key-round: **[Test login and permissions, step by step](case-studies/test-login-and-permissions/index.md)**
-
-    Tokens, logout, and "can user A see user B's data?", with ready tests.
-
--   :lucide-database: **[Check data in a database, step by step](case-studies/check-database-data/index.md)**
-
-    Safe access, a plan, and ready checks for duplicates, orphans and wrong totals.
-
--   :lucide-file-up: **[Test file upload and CSV import, step by step](case-studies/test-file-upload-and-import/index.md)**
-
-    Size limits, renamed files, Excel CSVs and half-saved imports.
-
--   :lucide-layers: **[Test several databases](database-testing/several-databases/index.md)**
-
-    One test on MySQL, PostgreSQL, SQLite and MongoDB.
-
--   :lucide-message-square-text: **[Set up BDD](automation-testing/bdd/index.md)**
-
-    Tests in plain English with behave or pytest-bdd.
-
--   :lucide-mouse-pointer-click: **[Automate UI tests, step by step](case-studies/automate-ui-tests/index.md)**
-
-    Install Playwright, pick the flows, copy login, cart and checkout tests, run.
-
--   :lucide-container: **[Run tests in Docker](devops-for-qa/docker/index.md)**
-
-    The same tests, the same way, on any computer.
-
--   :lucide-shuffle: **[Fix a flaky test](automation-testing/flaky-tests/index.md)**
-
-    For tests that pass one day and fail the next.
-
--   :lucide-bug: **[Write a bug report](manual-testing/bug-reports/index.md)**
-
-    Report a bug so a developer can fix it fast.
-
--   :lucide-clipboard-list: **[Plan testing for a feature](manual-testing/test-planning/index.md)**
-
-    Decide what to test first, on one page.
-
--   :lucide-gauge: **[Check API speed, step by step](case-studies/check-api-speed/index.md)**
-
-    Agree targets, measure one user then many, read p95 and errors.
-
--   :lucide-code: **[Learn Python for testing](programming-for-testers/index.md)**
-
-    Just enough Python to write real tests.
-
--   :lucide-briefcase: **[Prepare for an interview](working-as-a-qa/interview-preparation/index.md)**
-
-    Common questions, coding tasks and clear answers.
-
-</div>
-
 ## What is an SDET?
 
 An **SDET** (Software Development Engineer in Test) is a tester who writes code to test software.
-Instead of clicking through an app by hand every day, an SDET writes small programs that do the checking, again and again, in seconds. The window above shows exactly that: six checks on an online shop, all done in about one second.
+Instead of clicking through an app by hand every day, an SDET writes small programs that do the checking, again and again, in seconds.
 
 You don't need any coding experience to start here. Every lesson explains one idea at a time, shows you exactly what to type, and shows you what you should see.
 
