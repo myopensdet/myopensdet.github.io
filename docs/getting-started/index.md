@@ -1,7 +1,7 @@
 ---
 title: "Getting Started: Set Up and Choose Your Path"
 description: "New to myOpenSDET? Set up your computer, find your level with the skills matrix, and choose a learning path."
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "Getting Started"
 order: 10
 kind: "start"
@@ -29,7 +29,7 @@ Everything here is free. You never need to make an account to learn.
 
 Go in this order. Each step takes you to the next one.
 
-<div class="zts-route" markdown>
+<div class="zts-order" markdown>
 
 1.  **[How to use this site](how-to-use-this-site/index.md)**
 

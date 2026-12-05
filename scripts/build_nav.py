@@ -299,7 +299,7 @@ def category_card(section: Page, topics: list[Page]) -> list[str]:
         return [
             '<article class="zts-cat zts-cat--planned" markdown>',
             "",
-            f"{icon(section)}{{ .zts-cat__icon }} **{title}**{{ .zts-cat__title }}",
+            f"**{title}**{{ .zts-cat__title }}",
             "",
             summary,
             "",
@@ -314,7 +314,7 @@ def category_card(section: Page, topics: list[Page]) -> list[str]:
     return [
         '<article class="zts-cat" markdown>',
         "",
-        f"{icon(section)}{{ .zts-cat__icon }} [{title}]({section.rel}){{ .zts-cat__title }}",
+        f"[{title}]({section.rel}){{ .zts-cat__title }}",
         "",
         summary,
         "",
