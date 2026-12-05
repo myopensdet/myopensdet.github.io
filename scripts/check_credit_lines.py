@@ -54,6 +54,7 @@ STYLE_BY_SUFFIX = {
 STYLE_BY_NAME = {
     "Dockerfile": HASH,
     "Makefile": HASH,
+    "Jenkinsfile": SLASHES,
     ".env.example": HASH,
     "docker-compose.yml": HASH,
 }

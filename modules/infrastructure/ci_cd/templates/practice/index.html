@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Template from myOpenSDET: https://myopensdet.github.io/ -->
+<html lang="en">
+<head><meta charset="utf-8"><title>Practice shop</title></head>
+<body>
+  <h1>Practice shop</h1>
+  <p>Book SNS-0042, 24.99</p>
+  <button id="add">Add to cart</button>
+  <p id="cart">Cart: 0 items</p>
+  <script>
+    let count = 0;
+    document.getElementById("add").addEventListener("click", () => {
+      count += 1;
+      document.getElementById("cart").textContent = `Cart: ${count} item${count === 1 ? "" : "s"}`;
+    });
+  </script>
+</body>
+</html>

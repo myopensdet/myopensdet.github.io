@@ -1,0 +1,29 @@
+# Template from myOpenSDET: https://myopensdet.github.io/
+name: Settings
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  show-settings:
+    runs-on: ubuntu-latest
+    env:
+      SHOP_URL: ${{ vars.SHOP_URL }}
+      API_TOKEN: ${{ secrets.API_TOKEN }}
+    steps:
+      - name: Read a variable
+        run: echo "Testing against $SHOP_URL"
+
+      - name: Try to print the secret
+        run: echo "The token is $API_TOKEN"
+
+      - name: Check the secret is there
+        run: |
+          if [ -z "$API_TOKEN" ]; then
+            echo "API_TOKEN is empty. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "API_TOKEN is set (${#API_TOKEN} characters)"

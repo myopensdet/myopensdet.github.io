@@ -191,7 +191,7 @@ topic you need today. Click a category to open it.
 - [Linux and shell](https://myopensdet.github.io/devops-for-qa/linux/): Read logs, search with grep, count with pipes, find ports, a ready log script.
 - [Git in a team](https://myopensdet.github.io/devops-for-qa/git-and-github/): Branches, pull requests, a real merge conflict, and pushing safely.
 - [Docker for testers](https://myopensdet.github.io/devops-for-qa/docker/): Run the same tests the same way on any computer.
-- [CI/CD for testers](https://myopensdet.github.io/devops-for-qa/ci-cd/): Design a test pipeline: when it runs, secrets, reports, a ready workflow.
+- [CI/CD for testers](https://myopensdet.github.io/devops-for-qa/ci-cd/): From your first red pipeline to tests that block bad merges.
 - [Everyday tools](https://myopensdet.github.io/devops-for-qa/everyday-tools/): Copy a request as curl, turn it into a pytest test, debug it in VS Code.
 - [Debugging toolkit](https://myopensdet.github.io/devops-for-qa/debugging/): Read the failure, run it alone, logs, the debugger, curl -v and DevTools.
 - [Networking for testers](https://myopensdet.github.io/devops-for-qa/networking/): Name, port, certificate, answer: find which step breaks, with a ready script.

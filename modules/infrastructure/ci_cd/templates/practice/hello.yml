@@ -1,0 +1,21 @@
+# Template from myOpenSDET: https://myopensdet.github.io/
+name: Hello
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from the pipeline"
+
+      - name: Show the machine
+        run: |
+          echo "Operating system: $RUNNER_OS"
+          python3 --version

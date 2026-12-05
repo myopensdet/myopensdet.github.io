@@ -19,6 +19,8 @@ repos:
         exclude: ^docs/assets/javascripts/vendor/
       - id: check-merge-conflict
       - id: check-yaml
+        # broken.yml is broken on purpose: the CI/CD lesson shows the error it gives.
+        exclude: ^modules/infrastructure/ci_cd/templates/practice/broken\.yml$
       - id: check-toml
       - id: end-of-file-fixer
         # Pinned third-party files must stay byte-for-byte as published (their hash is checked).

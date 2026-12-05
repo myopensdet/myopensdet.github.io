@@ -1,0 +1,50 @@
+# Template from myOpenSDET: https://myopensdet.github.io/
+name: Failures on purpose
+
+on:
+  push:
+    branches: [practice-failures]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  missing-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install only pytest
+        run: pip install pytest==9.2.0
+      - name: Run the database tests
+        run: pytest tests_db
+
+  wrong-action-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v99
+
+  too-slow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: A step that hangs
+        run: sleep 120
+
+  sometimes-fails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: A test that depends on luck
+        run: |
+          roll=$((RANDOM % 2))
+          echo "Rolled $roll"
+          if [ "$roll" -eq 0 ]; then
+            echo "Timed out waiting for the order to appear"
+            exit 1
+          fi
+          echo "Order appeared"

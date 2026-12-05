@@ -1,0 +1,33 @@
+// Template from myOpenSDET: https://myopensdet.github.io/
+// Save as Jenkinsfile in the root of the repository. Needs the Docker Pipeline and JUnit plugins.
+pipeline {
+    agent {
+        docker {
+            image 'python:3.13.18-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72'
+        }
+    }
+    options {
+        timeout(time: 15, unit: 'MINUTES')
+    }
+    triggers {
+        cron('H 2 * * *')
+    }
+    stages {
+        stage('Install') {
+            steps {
+                sh 'python -m venv .venv && .venv/bin/pip install -r requirements.txt'
+            }
+        }
+        stage('Test') {
+            steps {
+                sh '.venv/bin/pytest --junitxml=reports/junit.xml --html=reports/report.html --self-contained-html'
+            }
+        }
+    }
+    post {
+        always {
+            junit 'reports/junit.xml'
+            archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true
+        }
+    }
+}
