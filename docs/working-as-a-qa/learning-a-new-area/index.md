@@ -9,22 +9,20 @@ tags:
 nav_title: "Learning a new testing area"
 order: 10
 summary: "A 9-step playbook for any testing task you have never done before."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "think_like_a_tester/learning_a_new_testing_area"
 ---
 
-# Learning a New Testing Area: a 9-Step Playbook for Any Task
+# Learning a new testing area
 
 Sooner or later, your lead will give you a task you have never done. Maybe it is "test the payments", or "can you look at the database?", or "we need BDD". This page shows you how to handle that moment calmly, one step at a time. Every other topic on this site follows the same nine steps, so once you know them, you know how to start anything.
 
-!!! info "In plain words"
-    Imagine you move to a new city and need to find a doctor. You don't read every book about medicine first.
-    You ask a neighbour where to go, look at a map, try the bus once, and ask again when you get lost.
-    Learning a new testing area works the same way: ask, look, try something small, and learn as you go.
+Imagine you move to a new city and need to find a doctor. You don't read every book about medicine first.
+You ask a neighbour where to go, look at a map, try the bus once, and ask again when you get lost.
+Learning a new testing area works the same way: ask, look, try something small, and learn as you go.
 
-!!! example "Your task"
-    You test an online shop. On Monday your lead says: "Next sprint we test password reset. You have never tested login features, but can you own it?"
-    This page walks through that task, step by step, the way you would do it at work. The example shop runs at `http://127.0.0.1:8080`. On your team, the address will be your test environment.
+You test an online shop. On Monday your lead says: "Next sprint we test password reset. You have never tested login features, but can you own it?"
+This page walks through that task, step by step, the way you would do it at work. The example shop runs at `http://127.0.0.1:8080`. On your team, the address will be your test environment.
 
 ## Jump to what you need
 
@@ -153,24 +151,27 @@ Share three things with your lead: what you tested, what you found, and what is 
 
 Keep a [learning log](#templates): five minutes at the end of each day, one short entry. It feels small, but after a week you can see how far you came, and so can your lead. Next, read [Test design techniques](../../manual-testing/test-design/index.md) to find better test ideas, and [Bug reports](../../manual-testing/bug-reports/index.md) to report what you find.
 
-!!! tip "How an experienced SDET thinks about this"
-    - "I don't know this yet" is a normal part of the job. Experienced people get there faster because they follow the same steps every time, not because they know everything.
-    - Ask questions early, when they are cheap. A question on day one costs ten minutes. The same question in week three can cost a rewrite.
-    - Try the feature by hand before you automate it. You can't automate what you don't understand.
-    - Write down what you decided not to test, and why. It protects you and your team later.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - You have read for two days and still have not tried the feature once.
-    - You can't say in one sentence what "done" means.
-    - Your plan is longer than one page, or nobody has seen it.
-    - You have been stuck on the same problem for more than an hour without asking anyone.
-    - You are testing everything with the same care, instead of the risky parts first.
+- "I don't know this yet" is a normal part of the job. Experienced people get there faster because they follow the same steps every time, not because they know everything.
+- Ask questions early, when they are cheap. A question on day one costs ten minutes. The same question in week three can cost a rewrite.
+- Try the feature by hand before you automate it. You can't automate what you don't understand.
+- Write down what you decided not to test, and why. It protects you and your team later.
 
-!!! question "Stuck? Try this"
-    - **You don't understand the feature at all.** Draw it (step 2). If you can't draw it, ask someone to draw it with you for ten minutes.
-    - **You can't get the feature to work even once.** Check you are in the right environment, with the right account. Then use the [30-minute rule](when-to-ask-for-help.md) and ask.
-    - **There is too much to test.** Sort by risk (step 5) and agree the top five with your lead. The rest goes into "out of scope" for now.
-    - **The docs and the app disagree.** That is a finding, not your mistake. Write it down and ask which one is right.
+Warning signs to look for:
+
+- You have read for two days and still have not tried the feature once.
+- You can't say in one sentence what "done" means.
+- Your plan is longer than one page, or nobody has seen it.
+- You have been stuck on the same problem for more than an hour without asking anyone.
+- You are testing everything with the same care, instead of the risky parts first.
+
+## If you get stuck
+
+- **You don't understand the feature at all.** Draw it (step 2). If you can't draw it, ask someone to draw it with you for ten minutes.
+- **You can't get the feature to work even once.** Check you are in the right environment, with the right account. Then use the [30-minute rule](when-to-ask-for-help.md) and ask.
+- **There is too much to test.** Sort by risk (step 5) and agree the top five with your lead. The rest goes into "out of scope" for now.
+- **The docs and the app disagree.** That is a finding, not your mistake. Write it down and ask which one is right.
 
 ## Templates
 

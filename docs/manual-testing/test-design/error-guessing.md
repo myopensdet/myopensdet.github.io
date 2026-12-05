@@ -9,37 +9,25 @@ tags:
 nav_title: "Error guessing"
 order: 60
 summary: "Try the inputs and actions that break software again and again."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Error Guessing: Use Known Trouble Spots to Find Bugs Fast
+# Error guessing
 
 Experienced testers often find a bug in the first five minutes with a new feature. It looks like magic, but it isn't. They try the things that have broken software many times before: a double click, an emoji, a name with an apostrophe, the 29th of February. That habit is called error guessing, and you can learn it on purpose instead of waiting years to pick it up.
+
+A mechanic who has fixed a hundred cars knows where to look first: the battery, the tyres, the oil. They aren't guessing at random. They are using a list of what usually goes wrong.
+Error guessing is the tester's version: a list of inputs and actions that often break software, tried on purpose.
+
+The "guess" in the name is a little unfair. Good error guessing isn't random. It is **experience written down as a list**, and the list grows each time your team finds a bug.
+
+The other techniques work from the rules. But many bugs live in what the rules *didn't* say: what about spaces, other alphabets, double clicks? Error guessing covers that gap. It is fast and cheap, and it finds the bugs that make users say "how did nobody try this?"
 
 !!! note "Before you start"
     Read [Equivalence partitioning](equivalence-partitioning.md) first. Error guessing adds the groups that rules forget to mention.
     To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
 
-## What you will learn
-
-- What error guessing is, and why it works
-- A checklist of inputs and actions that break software again and again
-- How to probe a feature quickly before writing tests
-- What to do when a guess finds something the rules don't cover
-
-## Why this matters at work
-
-The other techniques work from the rules. But many bugs live in what the rules *didn't* say: what about spaces, other alphabets, double clicks? Error guessing covers that gap. It is fast and cheap, and it finds the bugs that make users say "how did nobody try this?"
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A mechanic who has fixed a hundred cars knows where to look first: the battery, the tyres, the oil. They aren't guessing at random. They are using a list of what usually goes wrong.
-    Error guessing is the tester's version: a list of inputs and actions that often break software, tried on purpose.
-
-The "guess" in the name is a little unfair. Good error guessing isn't random. It is **experience written down as a list**, and the list grows each time your team finds a bug.
-
-## Step by step
+## Guess, probe, then write tests
 
 1. **Start from the checklist.** Copy the [error guessing checklist](index.md#templates). It groups the usual trouble spots: text, numbers, dates, actions and files. Here is the text part:
 
@@ -119,9 +107,6 @@ The "guess" in the name is a little unfair. Good error guessing isn't random. It
 
 7. **Add your team's own bugs to the list.** The last section of the checklist is "Our team's past bugs". After each bug report, ask: "What input caused this? Would it break something else too?" Add it. In a year, your list will be better than any list online.
 
-    !!! success "Check: you should now be able to"
-        Pick guesses from the checklist, probe a feature quickly, spot the results that matter, and turn agreed ones into tests.
-
 ## When it goes wrong
 
 - **A guess finds something, and the developer says "nobody would type that".** Show who would: a customer who pastes their name from an email (spaces), a customer named O'Brien (a quote), every Bengali-speaking customer. A real person behind the input makes the bug real.
@@ -129,16 +114,12 @@ The "guess" in the name is a little unfair. Good error guessing isn't random. It
 - **You run out of ideas.** Look at the [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings), a public list of text that has broken real software. Use it as a source of ideas, not as a list to paste everywhere.
 - **The probe output is long and confusing.** Sort it: refused as expected, accepted as expected, and "surprised me". Only the last group needs your time.
 
-## Common mistakes
+- **Guessing at random.** Use the checklist, and your team's past bugs. Random typing finds little.
+- **Writing a test for an undecided behaviour.** You lock in today's answer, which may be wrong. Ask first.
+- **Testing only text.** Actions break things too: double clicks, the Back button, two tabs, an expired login.
 
-!!! warning "Common mistakes"
-    - **Guessing at random.** Use the checklist, and your team's past bugs. Random typing finds little.
-    - **Writing a test for an undecided behaviour.** You lock in today's answer, which may be wrong. Ask first.
-    - **Testing only text.** Actions break things too: double clicks, the Back button, two tabs, an expired login.
-
-!!! failure "If you see this error"
-    **`SyntaxError` or strange characters like `Ã©` in the output**
-    Your editor or terminal isn't using UTF-8, so characters like é and আ get mixed up. Save the file as UTF-8, and on Windows run `chcp 65001` in the terminal first, or use Windows Terminal, which uses UTF-8 by default.
+**`SyntaxError` or strange characters like `Ã©` in the output**
+Your editor or terminal isn't using UTF-8, so characters like é and আ get mixed up. Save the file as UTF-8, and on Windows run `chcp 65001` in the terminal first, or use Windows Terminal, which uses UTF-8 by default.
 
 ## Try it yourself
 

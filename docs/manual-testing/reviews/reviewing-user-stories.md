@@ -9,35 +9,23 @@ tags:
 nav_title: "Reviewing user stories"
 order: 20
 summary: "A worksheet that turns a vague story into one the team can build and test."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Reviewing User Stories: Turn a Vague Story Into a Testable One
+# Reviewing user stories
 
 A story review is the most useful hour a tester can spend in a sprint. You read the story before anyone builds it, ask the questions it doesn't answer, and help turn "refunds should be fast" into "refunds are approved or refused within 2 working days". This lesson walks through a full review, with the worksheet, from the first read to the finished story.
+
+Think of a recipe that says "add some salt and bake until done". An experienced cook can guess. A new cook can't, and two cooks will make two different cakes.
+A story is a recipe for a feature. Reviewing it means asking "how much salt? how long?" before anyone starts cooking.
+
+"The story didn't say" is one of the most common sentences in software teams, and it always arrives too late: in a bug report, a demo, or from a customer. A review moves that sentence to before the sprint, where fixing it costs a message.
 
 !!! note "Before you start"
     Read [What static testing is](what-is-static-testing.md) first.
     You don't need to install anything. The vague-word scanner in step 2 is optional, and needs only Python.
 
-## What you will learn
-
-- How to read a story in three passes
-- What makes an acceptance criterion testable
-- How to find the cases a story doesn't mention
-- How to send questions that get fast answers
-
-## Why this matters at work
-
-"The story didn't say" is one of the most common sentences in software teams, and it always arrives too late: in a bug report, a demo, or from a customer. A review moves that sentence to before the sprint, where fixing it costs a message.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a recipe that says "add some salt and bake until done". An experienced cook can guess. A new cook can't, and two cooks will make two different cakes.
-    A story is a recipe for a feature. Reviewing it means asking "how much salt? how long?" before anyone starts cooking.
-
-## Step by step
+## Read a story three times
 
 Here is the story, as it arrived:
 
@@ -101,9 +89,6 @@ Here is the story, as it arrived:
 
     Every criterion now has a number, a limit or a clear result. Criteria 2 and 7 come from the missing-cases questions. And notice criterion 6: "errors are handled properly" became one concrete error, with what the customer gets. That one sentence is now three test cases.
 
-    !!! success "Check: you should now be able to"
-        Review a story in three passes, say which criteria can't be tested and why, and find at least two missing cases with the worksheet.
-
 ## When it goes wrong
 
 - **The product owner says "use common sense".** Common sense differs between people, which is exactly the problem. Reply with your guess written down: "OK, I'll test 30 days. Please say if that's wrong." Now it's a decision, not a guess.
@@ -111,16 +96,12 @@ Here is the story, as it arrived:
 - **You get an answer in chat, but the story stays the same.** Ask for the story to be updated, or update it yourself if you're allowed. Answers in chat are lost by next week.
 - **The developer has already started.** Review anyway. Send the questions to the developer too. Finding a gap on day one of coding is still much cheaper than finding it in testing.
 
-## Common mistakes
+- **Only checking the criteria that are written.** The most important cases are usually the missing ones.
+- **Sending twenty questions at once, unsorted.** Put the ones that block testing first, and keep "nice to know" for later.
+- **Rewriting the story yourself without asking.** Suggest wording, but the product owner decides what the feature is.
 
-!!! warning "Common mistakes"
-    - **Only checking the criteria that are written.** The most important cases are usually the missing ones.
-    - **Sending twenty questions at once, unsorted.** Put the ones that block testing first, and keep "nice to know" for later.
-    - **Rewriting the story yourself without asking.** Suggest wording, but the product owner decides what the feature is.
-
-!!! failure "If you see this error"
-    **"That's an edge case, we'll handle it later."**
-    Sometimes that's fine. Then ask for it to be written down: "Refunding twice: not handled in this story, follow-up story created." A known gap is a decision. An unknown gap is a bug.
+**"That's an edge case, we'll handle it later."**
+Sometimes that's fine. Then ask for it to be written down: "Refunding twice: not handled in this story, follow-up story created." A known gap is a decision. An unknown gap is a bug.
 
 ## Try it yourself
 

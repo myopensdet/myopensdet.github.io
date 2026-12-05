@@ -8,34 +8,22 @@ tags:
 nav_title: "Parametrize"
 order: 40
 summary: "One test, many rows of data, each with a readable name."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Parametrize in pytest: One Test, Many Rows of Data
+# Parametrize in pytest
 
 Many rules need the same check with different data: WELCOME5 at the minimum, above it, with spaces, in lower case. Instead of five copied tests, `@pytest.mark.parametrize` runs one test once per row. Each row shows up as its own test in the results, so one failing row doesn't hide the others. It's the natural home for [boundary values](../../manual-testing/test-design/boundary-values.md) and [decision tables](../../manual-testing/test-design/decision-tables.md).
+
+A form letter: "Dear ___, your order of ___ has shipped." You write it once and fill it in for each customer.
+A parametrized test is a form letter, and each row of data fills in the blanks.
+
+Test design gives you tables of cases. Parametrize turns a table into tests almost line by line. And when a new case comes up, like "what about lower case?", you add one row, not one test.
 
 !!! note "Before you start"
     Read [Fixtures and conftest.py](fixtures-and-conftest.md) first. Run the commands from `examples/shop_project`.
 
-## What you will learn
-
-- How to write a parametrized test
-- How to name each row with `pytest.param(..., id=...)`
-- Why passing and refused cases go in separate tests
-- How parametrize works together with fixtures
-
-## Why this matters at work
-
-Test design gives you tables of cases. Parametrize turns a table into tests almost line by line. And when a new case comes up, like "what about lower case?", you add one row, not one test.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A form letter: "Dear ___, your order of ___ has shipped." You write it once and fill it in for each customer.
-    A parametrized test is a form letter, and each row of data fills in the blanks.
-
-## Step by step
+## Many cases, one test
 
 1. **Read the coupon tests.**
 
@@ -74,9 +62,6 @@ Test design gives you tables of cases. Parametrize turns a table into tests almo
 
 7. **Many rows from a range.** `@pytest.mark.parametrize("quantity", range(1, 51))` makes 50 tests. That's what the `nightly` marker on that test is for: big tables can run once a night instead of on every push. See [markers](markers.md).
 
-    !!! success "Check: you should now be able to"
-        Write a parametrized test with named rows, keep refused cases in their own test, and add a new case as one row.
-
 ## When it goes wrong
 
 - **`In tests/test_coupons.py::test_coupon_lowers_the_total: function uses no argument 'expected'`.** A parameter name in the decorator doesn't match the test's arguments. Make the names the same.
@@ -84,16 +69,12 @@ Test design gives you tables of cases. Parametrize turns a table into tests almo
 - **The test names are unreadable.** Add `id=` to each `pytest.param`, or pass `ids=[...]` to the decorator.
 - **One failing row and you want to rerun only it.** Copy its full name from the output: `python -m pytest "tests/test_coupons.py::test_coupon_lowers_the_total[save10]"`. Use quotes, because of the brackets.
 
-## Common mistakes
+- **`if` statements inside a parametrized test.** Split it into two tests.
+- **Copying the code's logic into the expected values**, like `expected = subtotal - 500`. Write the number you expect: `1500`.
+- **Hundreds of rows on every push.** Mark big tables `nightly`.
 
-!!! warning "Common mistakes"
-    - **`if` statements inside a parametrized test.** Split it into two tests.
-    - **Copying the code's logic into the expected values**, like `expected = subtotal - 500`. Write the number you expect: `1500`.
-    - **Hundreds of rows on every push.** Mark big tables `nightly`.
-
-!!! failure "If you see this error"
-    **`duplicate parametrization of 'code'`**
-    Two `parametrize` decorators on the same test use the same name. Rename one, or merge them into one table.
+**`duplicate parametrization of 'code'`**
+Two `parametrize` decorators on the same test use the same name. Rename one, or merge them into one table.
 
 ## Try it yourself
 

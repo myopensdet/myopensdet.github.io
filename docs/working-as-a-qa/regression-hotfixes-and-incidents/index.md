@@ -9,16 +9,15 @@ tags:
 nav_title: "Regression, hotfixes and incidents"
 order: 80
 summary: "Pick the right tests for a change, and stay calm in an incident."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "professional_sdet/regression_hotfixes_and_incidents"
 ---
 
-# Regression, Hotfixes and Incidents: Pick the Right Tests Under Pressure, Step by Step
+# Regression, hotfixes and incidents
 
 Production is broken, customers are complaining, and the fix will be ready in an hour. Someone asks: "What do we need to test before it goes out?" Running everything takes four hours. Running nothing is how one bug becomes two. This guide sets up your tests so you can answer that question in a minute, and shows what a tester does during and after an incident.
 
-!!! example "The problem"
-    **Your lead, in the incident channel:** "Refunds are failing in production. The fix is almost ready. What's the minimum we must test before we release it?"
+**Your lead, in the incident channel:** "Refunds are failing in production. The fix is almost ready. What's the minimum we must test before we release it?"
 
 ## Step 1: Design your test suites for speed and safety
 

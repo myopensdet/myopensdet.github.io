@@ -9,33 +9,21 @@ tags:
 nav_title: "Compose test environments"
 order: 30
 summary: "Database, app and tests in one file, started with one command."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Docker Compose Test Environments: App, Database and Test Runner
+# Docker Compose test environments
 
-A real test run needs several things at once: a database, the app on top of it, and the tests. They must start in the right order, find each other, and disappear afterwards. **Docker Compose** does all of that from one file, `docker-compose.yml`. With it, one command builds the environment and runs the tests, and another deletes it.
+A real test run needs three things at once: a database, the app on top of it, and the tests. They must start in the right order and find each other. Then they must go away. **Docker Compose** does all of that from one file, `docker-compose.yml`. One command builds it all and runs the tests. Another deletes it.
+
+A Compose file is a stage plan for a play. It lists every actor: database, app and tests. It says when each walks on (only after the one before is ready) and what each needs. The director (`docker compose`) reads the plan and runs the whole show. When it's over, the stage is cleared.
+
+"Run the tests" often means: start the database, wait, run migrations, start the app, wait, set five settings, then run pytest. Steps in a wiki go out of date. A Compose file is the same on every laptop and in the pipeline. And it gets checked each time someone runs it.
 
 !!! note "Before you start"
     Read [the Dockerfile lesson](dockerfile-for-a-test-suite.md). For the database part of Compose in more depth, see [Docker Compose for test databases](../../database-testing/several-databases/docker-compose-for-databases.md). Have the [template project](index.md#templates) open in a terminal.
 
-## What you will learn
-
-- How a Compose file describes an app, its database and a test runner
-- How health checks make each part wait until the one before it is ready
-- How to run the tests with one command, and why the exit code matters
-- How services find each other by name, and how to clean up
-
-## Why this matters at work
-
-"Run the tests" often means: start the database, wait, run migrations, start the app, wait, set five settings, then run pytest. Written in a wiki, it goes out of date. Written as a Compose file, it's the same on every laptop and in the pipeline, and it's checked every time someone runs it.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A Compose file is a stage plan for a play. It lists every actor (database, app, tests), when each walks on (only after the one before is ready), and what each needs. The director (`docker compose`) reads the plan and runs the whole show. When it's over, the stage is cleared.
-
-## Step by step
+## Start the app and its database together
 
 1. **Read the file.** The template's `docker-compose.yml`:
 
@@ -139,7 +127,7 @@ A real test run needs several things at once: a database, the app on top of it, 
 
     `172.20.0.4` is the test container's address on that network. You never type it: use the name.
 
-6. **Check the exit code.** Pipelines decide "passed" or "failed" from the exit code, not from the text. Run with a wrong address on purpose:
+6. **Check the exit code.** Pipelines read the exit code, not the text, to decide "passed" or "failed". Run it with a wrong address on purpose:
 
     ```bash
     docker compose run --rm -e API_URL=http://localhost:8000 tests
@@ -155,7 +143,7 @@ A real test run needs several things at once: a database, the app on top of it, 
 
     `localhost` is the test container itself, so every test fails, and `docker compose run` passes pytest's exit code on: `1`. With all tests passing, it's `0`. That's how a pipeline knows.
 
-7. **Run the same tests from your computer.** The ports in `.env` are open on `127.0.0.1`, so the tests also run outside Docker, from a virtual environment with `requirements.txt` installed. The tests read both addresses from the environment:
+7. **Run the same tests from your computer.** The ports in `.env` are open on `127.0.0.1`. So the tests also run outside Docker, from a virtual environment with `requirements.txt` installed. The tests read both addresses from the environment:
 
     ```bash
     DATABASE_URL=postgresql://books_tester:local_only_password@127.0.0.1:58132/books python -m pytest -q
@@ -187,9 +175,6 @@ A real test run needs several things at once: a database, the app on top of it, 
 
     In a pipeline, `.env` doesn't exist: set `POSTGRES_PASSWORD` as a secret variable instead, and Compose reads it the same way. [CI/CD](../ci-cd/index.md) builds on this.
 
-    !!! success "Check: you should now be able to"
-        Read a Compose file with a database, an app and a test runner, start them in order with health checks, run the tests with one command, explain how services find each other by name, use the exit code, and delete everything afterwards.
-
 ## When it goes wrong
 
 - **`required variable POSTGRES_PASSWORD is missing a value`.** No `.env` next to `docker-compose.yml`. `cp .env.example .env`, then set a password.
@@ -198,17 +183,13 @@ A real test run needs several things at once: a database, the app on top of it, 
 - **The app container keeps restarting, or never gets healthy.** Read its log: `docker compose logs api`. A wrong `DATABASE_URL` or a database that isn't ready are the usual reasons.
 - **Old data breaks a test.** You ran `down` without `-v`, so the database kept last run's rows. Use `down -v`, or write tests that don't depend on an empty database.
 
-## Common mistakes
+- **`depends_on` without `condition: service_healthy`.** It only waits for the container to start, not for the database to be ready. Tests fail now and then, and look flaky.
+- **`localhost` in the URLs between services.** Use the service names.
+- **Passwords written into `docker-compose.yml`.** The file is committed. Use `${VARIABLE}` and `.env`.
+- **Forgetting `down -v` in the pipeline after a failure.** Keep the exit code, clean up, then exit with it.
 
-!!! warning "Common mistakes"
-    - **`depends_on` without `condition: service_healthy`.** It only waits for the container to start, not for the database to be ready. Tests fail now and then, and look flaky.
-    - **`localhost` in the URLs between services.** Use the service names.
-    - **Passwords written into `docker-compose.yml`.** The file is committed. Use `${VARIABLE}` and `.env`.
-    - **Forgetting `down -v` in the pipeline after a failure.** Keep the exit code, clean up, then exit with it.
-
-!!! failure "If you see this error"
-    **`no such service: apii`** from `docker compose run --rm tests`
-    A service name in `depends_on` doesn't match one under `services:`: here `apii` instead of `api`. Names must match exactly, letter for letter. `docker compose --profile tests config` checks the whole file without starting anything, and names the problem: `service "tests" depends on undefined service "apii"`. Without `--profile tests` it skips the `tests` service and finds nothing wrong.
+**`no such service: apii`** from `docker compose run --rm tests`
+A service name in `depends_on` doesn't match one under `services:`: here `apii` instead of `api`. Names must match exactly, letter for letter. `docker compose --profile tests config` checks the whole file without starting anything, and names the problem: `service "tests" depends on undefined service "apii"`. Without `--profile tests` it skips the `tests` service and finds nothing wrong.
 
 ## Try it yourself
 

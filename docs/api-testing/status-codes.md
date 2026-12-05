@@ -8,17 +8,15 @@ tags:
 nav_title: "Status codes"
 order: 30
 summary: "What 200, 201, 404 and 500 mean, and how to test wrong ones."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# Status Codes: What 200, 201, 404 and 500 Mean, and What APIs Get Wrong
+# Status codes
 
 The **status code** is the first thing to check in every response. It is a three-digit number, and its first digit says the group: 2xx it worked, 4xx the request was wrong, 5xx the server broke. Apps, browsers and monitoring all decide what to do from this number. So a wrong code is a real bug, even when the body looks fine.
 
 !!! note "Before you start"
     Read [How HTTP works](how-http-works.md) first. The example file is `examples/status_codes.py`. It needs the internet.
-
-## Why testers need this
 
 A mobile app decides what to show from the status code:
 
@@ -28,7 +26,7 @@ A mobile app decides what to show from the status code:
 
 If the API answers `200` with an error inside the body, or `500` for a missing field, the app shows the wrong screen. Developers usually test the happy path, where the code is `200`. Testers are often the only ones who check the codes for everything else.
 
-## How it works
+## What the first digit says
 
 ```mermaid
 flowchart TD
@@ -49,7 +47,7 @@ flowchart TD
 | 4xx | The request was wrong | 400, 401, 403, 404, 409, 422, 429 |
 | 5xx | The server failed | 500, 502, 503, 504 |
 
-## The code
+## Ask for each code
 
 ```python title="examples/status_codes.py"
 --8<-- "modules/core_automation/api_testing/examples/status_codes.py"
@@ -76,8 +74,6 @@ HTTPError: 404 Client Error: Not Found for url: https://httpbin.org/status/404
 
 `https://httpbin.org/status/404` answers with whatever code you put in the path. It is a handy way to see how your code reacts to each one.
 
-## Line by line
-
 - `for code in [200, 201, ...]` asks httpbin for each code in turn.
 - `response.status_code` is the number, and `response.reason` is the short text after it, like `Not Found`.
 - `f"{response.reason:<22}"` pads the text to 22 letters, so the last column lines up.
@@ -85,7 +81,7 @@ HTTPError: 404 Client Error: Not Found for url: https://httpbin.org/status/404
 - **No error was raised for 404 or 500.** To `requests`, a 404 is a normal answer: the server replied. It hands you the response and lets you decide. Tests need that: a test for "an unknown id gives 404" must be able to see the 404.
 - `response.raise_for_status()` turns a 4xx or 5xx into an `HTTPError`. The last output line shows its message. Use it in helper code where any error should stop everything, like logging in. Don't use it in a test that expects a 4xx.
 
-## How it is used in a real QA project
+## Exact codes in your tests
 
 **Test for the exact code.** `assert response.status_code == 404` is a real check. `assert response.status_code != 500` is not: it passes for `200`, `403` and `418` too.
 
@@ -124,7 +120,6 @@ Write a pytest test that checks a wrong password gets a `401` from Restful-booke
 ??? success "Solution"
     ```python
     import requests
-
 
     def test_wrong_password_is_401():
         response = requests.post(

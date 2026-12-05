@@ -9,16 +9,15 @@ tags:
 nav_title: "Check database data, step by step"
 order: 30
 summary: "Safe access, read the tables, plan, copy the SQL checks, run, read the results."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/check_database_data"
 ---
 
-# How to Test Data in a Database With SQL and pytest, Step by Step
+# How to test data in a database with SQL and pytest, step by step
 
 An API says "201 Created". A page says "Order placed". But was the data really saved, and saved right? And after last night's release, is the data in the database still healthy? This guide takes you from nothing to automated database checks: what to ask for, what to look at, which checks to write, and ready templates to copy. Follow the steps in order.
 
-!!! example "The situation"
-    **Your lead:** "After the last release, some order totals looked wrong in the admin page. Can you set up checks on the shop database, so we catch bad data before customers do?"
+**Your lead:** "After the last release, some order totals looked wrong in the admin page. Can you set up checks on the shop database, so we catch bad data before customers do?"
 
 You'll practise on a small **shop database** in PostgreSQL, started on your computer with one command. Like real databases, it has some bad rows hidden in it. When you finish, you point the same checks at your own database.
 

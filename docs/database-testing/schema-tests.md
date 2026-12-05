@@ -8,33 +8,21 @@ tags:
 nav_title: "Schema tests"
 order: 40
 summary: "Check the tables, columns, types and keys match what the app expects."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Database Schema Tests: Check Tables and Columns With pytest
+# Database schema tests
 
 The **schema** is the shape of the database: which tables exist, which columns they have, of which type, and which may be empty. The app's code is written for one shape. When a migration changes it by mistake, say a column becomes nullable or a type changes, the app breaks later, in a place far from the cause. A schema test catches it on the day of the change.
+
+A schema test is a checklist for the building, not the furniture. Before anyone moves in, you check every room is there, every door is where the plan says, and the fire exits aren't locked.
+
+Migrations are code, and code has bugs. Common ones: a new column left nullable when it shouldn't be, a `numeric` money column changed to `real`, a foreign key forgotten. None of them break anything on the day. They break the reports a month later. Schema tests run in seconds and point straight at the problem.
 
 !!! note "Before you start"
     Read [Connecting from Python](connecting-from-python.md). The tests here use the template's `db` fixture.
 
-## What you will learn
-
-- Where a database describes itself: `information_schema`
-- How to write the expected shape as a Python dict
-- How to test columns, types, `NOT NULL`, `UNIQUE` and foreign keys
-- What a failing schema test tells you
-
-## Why this matters at work
-
-Migrations are code, and code has bugs. Common ones: a new column left nullable when it shouldn't be, a `numeric` money column changed to `real`, a foreign key forgotten. None of them break anything on the day. They break the reports a month later. Schema tests run in seconds and point straight at the problem.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A schema test is a checklist for the building, not the furniture. Before anyone moves in, you check every room is there, every door is where the plan says, and the fire exits aren't locked.
-
-## Step by step
+## Check the tables match what the app expects
 
 1. **Ask the database about itself.** Every SQL database has `information_schema`, a set of read-only tables that describe the other tables. The columns of `customers`:
 
@@ -90,30 +78,23 @@ Migrations are code, and code has bugs. Common ones: a new column left nullable 
 
 5. **Decide what else is worth checking.** Columns and types catch most mistakes. Add checks for keys and rules the app depends on: unique emails, foreign keys, and indexes on columns the app searches by, if your team cares about speed. Don't check everything that exists. Check what would hurt if it changed.
 
-    !!! success "Check: you should now be able to"
-        Read a table's columns from `information_schema`, write the expected shape, and read a failing schema test.
-
 ## When it goes wrong
 
 - **The test finds no columns at all.** The table is in a different schema (a namespace inside the database). `current_schema()` is usually `public`. Check with `SELECT table_schema, table_name FROM information_schema.tables WHERE table_name = 'customers';`.
 - **The type reads `character varying`, not `varchar`.** `information_schema` uses the long, standard names: `character varying`, `timestamp with time zone`, `numeric`. Write those in `EXPECTED`.
 - **The test fails after every migration.** Good, that's its job. Check the change was meant, and update `EXPECTED` in the same pull request as the migration, so the reviewer sees both.
 
-## Common mistakes
+- **Generating `EXPECTED` from the database.** Then the test can never fail. Write it from the migration or the data model.
+- **Checking only that a table exists.** A table with the wrong columns still exists.
+- **One big test for all tables.** The first difference hides the rest. One test per table.
 
-!!! warning "Common mistakes"
-    - **Generating `EXPECTED` from the database.** Then the test can never fail. Write it from the migration or the data model.
-    - **Checking only that a table exists.** A table with the wrong columns still exists.
-    - **One big test for all tables.** The first difference hides the rest. One test per table.
+```text
+E       AssertionError: assert {} == {'id': ('inte...zone', False)}
+E
+E         Right contains 4 more items:
+```
 
-!!! failure "If you see this error"
-    ```text
-    E       AssertionError: assert {} == {'id': ('inte...zone', False)}
-    E
-    E         Right contains 4 more items:
-    ```
-
-    The left side is empty: the query found no columns. The table name is spelled differently, or it's in another schema. See the first item in "When it goes wrong".
+The left side is empty: the query found no columns. The table name is spelled differently, or it's in another schema. See the first item in "When it goes wrong".
 
 ## Try it yourself
 

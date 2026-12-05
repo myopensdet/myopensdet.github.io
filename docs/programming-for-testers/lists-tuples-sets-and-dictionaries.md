@@ -8,17 +8,15 @@ tags:
 nav_title: "Lists, tuples, sets and dictionaries"
 order: 20
 summary: "Results in a list, fixed rules in a tuple, missing items with a set, API data in a dictionary."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Lists, Tuples, Sets and Dictionaries: Hold Many Test Values at Once
+# Lists, tuples, sets and dictionaries
 
 One variable holds one value. Real test data comes in groups: all the status codes from a run, the device IDs you expect, the fields in an API response. Python has four ways to hold a group of values. Each one is good at a different job, and picking the right one makes a check one line long instead of ten.
 
 !!! note "Before you start"
     You need Python 3.13 and the lesson on [variables and data types](variables-and-data-types.md). The example file is `examples/collections_demo.py`.
-
-## Why testers need this
 
 A device dashboard shows the devices that sent data today. Your job is to check that every expected device is there, and that each device's API answer has all the fields it should. You need to:
 
@@ -30,7 +28,7 @@ A device dashboard shows the devices that sent data today. Your job is to check 
 
 Each of those needs a different collection.
 
-## How it works
+## Four ways to hold many values
 
 | Collection | Written like | Order | Duplicates | Can change | Use it for |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +52,7 @@ flowchart TD
 
 *Start at the top. A name to look up means a dictionary. Only "which values" means a set. Fixed values mean a tuple. Everything else is a list.*
 
-## The code
+## Use each one
 
 The script works through the dashboard check, one collection at a time. It starts with text, because most values you read from a page or a file are strings that need cleaning first.
 
@@ -78,8 +76,6 @@ online None unknown
 ['last_seen']
 {'id': 'SNS-0042', 'status': 'online', 'battery': 86, 'firmware': None}
 ```
-
-## Line by line
 
 **Part 1: clean the text first.**
 
@@ -115,7 +111,7 @@ online None unknown
 - `required_fields - response.keys()` uses the set trick on the keys. It shows the field the API forgot: `last_seen`.
 - `response["battery"] = 86` changes a value. The same line with a new key would add it.
 
-## How it is used in a real QA project
+## Which one tests use, and when
 
 - **Lists** hold rows of test data, the steps in a test case, and the results of a run. [Conditions and loops](conditions-and-loops.md) shows how to go through a list one item at a time.
 - **Tuples** hold fixed settings, like allowed status codes or a screen size `(1280, 720)`. pytest's [parametrize](../automation-testing/pytest/parametrize.md) uses tuples for each set of test inputs.

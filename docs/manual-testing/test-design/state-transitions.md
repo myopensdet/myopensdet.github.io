@@ -9,32 +9,14 @@ tags:
 nav_title: "State transitions"
 order: 40
 summary: "Draw the statuses and moves, then test every allowed move and every refused one."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# State Transition Testing: For Anything With a Status That Changes
+# State transition testing
 
 An order is placed, then paid, then shipped, then delivered. An account is new, then active, then locked. A support ticket is open, then in progress, then closed. Whenever something has a status, the same action can be fine in one status and a disaster in another. Cancelling a placed order is normal. Cancelling a delivered one should be impossible. State transition testing checks both.
 
-!!! note "Before you start"
-    Read [Decision tables](decision-tables.md) first: a state table works in a similar way.
-    To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
-
-## What you will learn
-
-- What states, actions and transitions are
-- How to draw a state diagram and turn it into a state table
-- How to test every allowed move, and every move that must be refused
-- Why expected results must come from the rules, not the code
-
-## Why this matters at work
-
-Some of the worst bugs live here: a refund paid twice, a shipped order cancelled, a locked account that still logs in. They happen because people test the normal path (place, pay, ship, deliver) and forget to ask what happens when an action comes at the wrong moment. Users and attackers find those moments quickly.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a washing machine. It has states: off, washing, spinning, done. Some buttons work in some states and not others. You can open the door when it is done, but not while it is spinning. A good washing machine test presses every button in every state, and checks the door stays shut while spinning.
+Think of a washing machine. It has states: off, washing, spinning, done. Some buttons work in some states and not others. You can open the door when it is done, but not while it is spinning. A good washing machine test presses every button in every state, and checks the door stays shut while spinning.
 
 Three words to know:
 
@@ -57,7 +39,13 @@ stateDiagram-v2
     refunded --> [*]
 ```
 
-## Step by step
+Some of the worst bugs live here: a refund paid twice, a shipped order cancelled, a locked account that still logs in. They happen because people test the normal path (place, pay, ship, deliver) and forget to ask what happens when an action comes at the wrong moment. Users and attackers find those moments quickly.
+
+!!! note "Before you start"
+    Read [Decision tables](decision-tables.md) first: a state table works in a similar way.
+    To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
+
+## From a diagram to tests
 
 1. **List the states and actions.** From the story: 6 states (placed, paid, shipped, delivered, cancelled, refunded) and 4 actions (pay, cancel, ship, deliver).
 
@@ -112,9 +100,6 @@ stateDiagram-v2
 
     "DID NOT RAISE" means the app allowed something it should have refused. The test name tells you exactly which cell: shipped, cancel. Maybe it *is* a good idea. But it is a change to the rules, and the product owner should decide, not a line of code.
 
-    !!! success "Check: you should now be able to"
-        Draw a state diagram, turn it into a table, and explain why the "no" cells matter as much as the arrows.
-
 ## When it goes wrong
 
 - **Your tests pass, but they would pass with the bug too.** This happened while writing this lesson. The first version of the test built its "not allowed" list from the code's own `TRANSITIONS` table. When the shipped-cancel bug was added to the code, it was also added to the test's idea of "allowed", and all tests stayed green. The fix: the test keeps its own list, written from the story. **Never build expected results from the code you are testing.** Then break the code on purpose once, and check a test fails.
@@ -122,16 +107,12 @@ stateDiagram-v2
 - **Nobody knows what should happen in a "no" cell.** That is a real finding. Should paying twice show an error, or quietly do nothing? Ask. And ask what the user should *see*: "Can't cancel an order that is shipped" is much kinder than a blank page.
 - **Two things happen at once.** The customer presses cancel while the warehouse presses ship. Which wins? Unit tests can't easily show this. Note it as a risk in your plan, and test it at the API level later, by sending both requests close together.
 
-## Common mistakes
+- **Testing only the happy path.** Place, pay, ship, deliver works. But most of the risk is in the 19 "no" cells.
+- **Not checking the state after a refused action.** The error message appeared, but did the order still change to "refunded"? Check both.
+- **Copying the code's state table into the test.** A wrong table then passes its own tests. Write the test's table from the rules.
 
-!!! warning "Common mistakes"
-    - **Testing only the happy path.** Place, pay, ship, deliver works. But most of the risk is in the 19 "no" cells.
-    - **Not checking the state after a refused action.** The error message appeared, but did the order still change to "refunded"? Check both.
-    - **Copying the code's state table into the test.** A wrong table then passes its own tests. Write the test's table from the rules.
-
-!!! failure "If you see this error"
-    **`Failed: DID NOT RAISE NotAllowedError`**
-    The app allowed a move the test expected it to refuse. Check the story first: is the move really not allowed? If the rule is right, it is a bug, and the test name (like `[shipped-cancel]`) tells you which state and action.
+**`Failed: DID NOT RAISE NotAllowedError`**
+The app allowed a move the test expected it to refuse. Check the story first: is the move really not allowed? If the rule is right, it is a bug, and the test name (like `[shipped-cancel]`) tells you which state and action.
 
 ## Try it yourself
 

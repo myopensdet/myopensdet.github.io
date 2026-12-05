@@ -9,35 +9,23 @@ tags:
 nav_title: "Finding ambiguity and missing cases"
 order: 30
 summary: "Spot words with two meanings, and the cases nobody wrote down."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Finding Ambiguity and Missing Cases in Requirements
+# Finding ambiguity and missing cases in requirements
 
 Two kinds of problem hide in almost every requirement. **Ambiguity**: words that two people read differently, like "fast" or "recent". And **missing cases**: things nobody wrote down at all, like what happens when the payment fails. The first kind you can partly find with a tool. The second kind needs a person asking the right questions. This lesson gives you both.
+
+"Meet me after lunch" sounds clear, until one person comes at 1 o'clock and the other at 3. Nobody lied. The words just had room for two meanings.
+A requirement full of words like "soon", "some" and "easy" has the same problem, many times over.
+
+Ambiguity doesn't cause errors you can see. Everyone reads "fast" and nods. The problem appears weeks later, when the developer's "fast" (one hour) meets the customer's "fast" (right now). Finding these words early is quick, and it stops the most annoying kind of argument: two people who were both right by the text.
 
 !!! note "Before you start"
     Read [Reviewing user stories](reviewing-user-stories.md) first.
     The scanner needs only Python. Run the commands from the `examples` folder.
 
-## What you will learn
-
-- The usual vague words, and the question to ask about each
-- How to run the vague-word scanner on any story
-- How to handle a word that is flagged but fine
-- A short set of questions that finds missing cases in any feature
-
-## Why this matters at work
-
-Ambiguity doesn't cause errors you can see. Everyone reads "fast" and nods. The problem appears weeks later, when the developer's "fast" (one hour) meets the customer's "fast" (right now). Finding these words early is quick, and it stops the most annoying kind of argument: two people who were both right by the text.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    "Meet me after lunch" sounds clear, until one person comes at 1 o'clock and the other at 3. Nobody lied. The words just had room for two meanings.
-    A requirement full of words like "soon", "some" and "easy" has the same problem, many times over.
-
-## Step by step
+## Find the unclear and the missing
 
 1. **Learn the usual suspects.** Most vague words fall into a few groups:
 
@@ -103,9 +91,6 @@ Ambiguity doesn't cause errors you can see. Everyone reads "fast" and nods. The 
     "active user": "Active by what rule? Logged in within how many days?",
     ```
 
-    !!! success "Check: you should now be able to"
-        Name the six kinds of vague words, run the scanner and explain its output, and find at least three missing cases with the five questions.
-
 ## When it goes wrong
 
 - **The scanner flags too much.** A long spec can give 50 flags. Don't send 50 questions. Sort them: fix the ones in acceptance criteria first, because those become tests. Flags in background text can wait.
@@ -113,16 +98,12 @@ Ambiguity doesn't cause errors you can see. Everyone reads "fast" and nods. The 
 - **The product owner answers with another vague word.** "Fast" becomes "really quick". Offer numbers to choose from: "Within 1 hour, 1 day, or 2 working days?" A choice is easier to answer than a blank.
 - **Nobody knows the answer.** That is a real finding. Write it down as "Open: who decides the refund limit?" with a name and a date. The feature shouldn't start until it has an owner.
 
-## Common mistakes
+- **Treating the scanner's silence as "the story is fine".** It only finds words. Missing cases need the five questions.
+- **Fixing the word instead of the meaning.** Changing "fast" to "quickly" fixes nothing. Replace it with a number.
+- **Asking about every flag in background text.** Spend your questions on the acceptance criteria.
 
-!!! warning "Common mistakes"
-    - **Treating the scanner's silence as "the story is fine".** It only finds words. Missing cases need the five questions.
-    - **Fixing the word instead of the meaning.** Changing "fast" to "quickly" fixes nothing. Replace it with a number.
-    - **Asking about every flag in background text.** Spend your questions on the acceptance criteria.
-
-!!! failure "If you see this error"
-    **`FileNotFoundError: [Errno 2] No such file or directory: 'story.md'`**
-    The scanner can't find the file. Check the name and the folder, or give the full path. You can also paste the story instead: run `python ambiguity_scan.py`, paste the text, then press Ctrl+D (Mac and Linux) or Ctrl+Z then Enter (Windows).
+**`FileNotFoundError: [Errno 2] No such file or directory: 'story.md'`**
+The scanner can't find the file. Check the name and the folder, or give the full path. You can also paste the story instead: run `python ambiguity_scan.py`, paste the text, then press Ctrl+D (Mac and Linux) or Ctrl+Z then Enter (Windows).
 
 ## Try it yourself
 

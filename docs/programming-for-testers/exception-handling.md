@@ -8,17 +8,15 @@ tags:
 nav_title: "Exception handling"
 order: 70
 summary: "Read a traceback fast, set bad data aside without stopping, and always clean up."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Exception Handling: Read a Traceback, Catch Bad Data, and Always Clean Up
+# Exception handling
 
 When Python hits a problem it can't get past, it **raises an exception**: it stops and prints what went wrong and where. For a tester, exceptions are two things. They are clues: the traceback tells you where a script or test broke. And they are tools: with `try` and `except`, your code can deal with bad data, report it clearly, and keep going.
 
 !!! note "Before you start"
     You need Python 3.13 and the lessons on [functions](functions.md) and [object-oriented programming](object-oriented-programming.md). The example file is `examples/errors_demo.py`.
-
-## Why testers need this
 
 Your test listens to messages from devices (for example over MQTT) and checks each temperature. Real devices send broken messages: text instead of a number, a missing field, something that is not JSON at all. Without exception handling, the first bad message crashes your test, and you learn nothing about the other 999. You want to:
 
@@ -27,7 +25,7 @@ Your test listens to messages from devices (for example over MQTT) and checks ea
 - disconnect from the broker even when something crashes,
 - read a traceback in seconds when a test does crash.
 
-## How it works
+## Keep it, set it aside, or stop
 
 Python tries the code in `try`. If an exception happens, it jumps to the first `except` that matches that kind of error. The `finally` block runs at the end in every case.
 
@@ -44,7 +42,7 @@ flowchart TD
 
 *Only the exceptions you name are caught. Anything else still crashes, which is what you want for bugs you did not expect. `finally` runs on every path, even the crash.*
 
-## The code
+## Catch bad data
 
 ```python title="examples/errors_demo.py"
 --8<-- "modules/start_here/python_for_testers/examples/errors_demo.py"
@@ -65,8 +63,6 @@ rejected: no temperature field: '{"device": "SNS-0044"}'
 rejected: not JSON: 'temperature=19'
 rejected: 85.0 is out of range: '{"device": "SNS-0045", "temperature": 85}'
 ```
-
-## Line by line
 
 **Your own exception.**
 
@@ -111,7 +107,7 @@ KeyError: 'battery'
 
 Now look at the data on line 14: the device sent `"batery"`, spelled wrong. The script is fine. The device's message is the bug.
 
-## How it is used in a real QA project
+## Errors in real tests
 
 - **Expected errors are tests too.** "A negative quantity is refused" is a real requirement. `pytest.raises` checks that the right exception is raised, with the right message. The exercise below uses it.
 - **Cleanup with `finally`.** Tests close connections, delete test data and log out in `finally`, or in [fixtures](../automation-testing/pytest/fixtures-and-conftest.md) with `yield`, which work the same way.

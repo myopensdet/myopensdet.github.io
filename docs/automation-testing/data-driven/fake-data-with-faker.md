@@ -9,32 +9,21 @@ tags:
 nav_title: "Fake data with Faker"
 order: 40
 summary: "Realistic fake data, safe emails, and a seed to repeat any run."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Fake Test Data With Faker: Realistic, Safe and Repeatable
+# Fake test data with Faker
 
 Typing `test1@test.com` into every test is quick, and it hides bugs: every test uses the same short name, the same plain email, the same round number. **Faker** makes realistic values instead: real-looking names, emails, passwords and prices, different every run. Two rules keep it under control: **the data must be safe, and every run must be repeatable.**
+
+A driving instructor doesn't test you on the same street every day. Each lesson picks new streets. If something goes wrong, they write down the route, so you can drive it again.
+
+Copying production data into tests puts real people's details where they don't belong: in logs, screenshots, bug reports and laptops. Fake data looks just as real and belongs to nobody. Random fake data also tries values nobody thought to write down, which is how it finds bugs.
 
 !!! note "Before you start"
     Read [one test, many rows](one-test-many-rows.md). The template needs `faker` (in its `requirements.txt`).
 
-## What you will learn
-
-- When fake data helps, and when fixed rows are better
-- Which Faker emails are safe, and which ones look like real inboxes
-- How one seed per run makes any failure repeatable
-
-## Why this matters at work
-
-Copying production data into tests puts real people's details where they don't belong: in logs, screenshots, bug reports and laptops. Fake data looks just as real and belongs to nobody. Random fake data also tries values nobody thought to write down, which is how it finds bugs.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A driving instructor doesn't test you on the same street every day. Each lesson picks new streets. If something goes wrong, they write down the route, so you can drive it again.
-
-## Step by step
+## Make safe data you can repeat
 
 1. **See what Faker makes.** With the template's factories and a fixed seed:
 
@@ -90,25 +79,18 @@ Copying production data into tests puts real people's details where they don't b
 
     Without the seed, that's a test that failed once in the pipeline and never again: "flaky". With it, `TEST_SEED=139 python -m pytest` fails every time, until the bug is fixed. Then add age 18 as a fixed row in your data file, so it's tested on every run, not only by luck.
 
-    !!! success "Check: you should now be able to"
-        Make realistic fake data with Faker, keep its emails safe, and repeat any run with its seed.
-
 ## When it goes wrong
 
 - **A test fails once and passes on the next run.** Look for the seed at the top of the failed run, and run again with `TEST_SEED=<seed>`.
 - **The same seed gives different data.** Something else uses the same `fake` first, in a different order. Run the one failing test alone with the seed, or give each test its own seeded `Faker`.
 - **`faker.exceptions.UniquenessException: Got duplicated values after 1,000 iterations.`** `fake.unique` ran out of new values: you asked for more unique values than Faker can make from that list. Ask for fewer, or drop `unique` where repeats are fine.
 
-## Common mistakes
+- **Copying production data into tests.** Real people's details end up in logs and screenshots. Make fake data instead.
+- **No seed, or a seed nobody prints.** A random failure you can't repeat is worse than no test.
+- **Random data for edge cases.** Random values rarely hit exactly 18. Edges belong in fixed rows; Faker is for "any valid value".
 
-!!! warning "Common mistakes"
-    - **Copying production data into tests.** Real people's details end up in logs and screenshots. Make fake data instead.
-    - **No seed, or a seed nobody prints.** A random failure you can't repeat is worse than no test.
-    - **Random data for edge cases.** Random values rarely hit exactly 18. Edges belong in fixed rows; Faker is for "any valid value".
-
-!!! failure "If you see this error"
-    **An email bounce or a message to someone you don't know, from a test run**
-    The tests used real-looking addresses. Use `safe_email()` (or `email()` in Faker 40, which also uses example domains), and check the domains in a test.
+**An email bounce or a message to someone you don't know, from a test run**
+The tests used real-looking addresses. Use `safe_email()` (or `email()` in Faker 40, which also uses example domains), and check the domains in a test.
 
 ## Try it yourself
 

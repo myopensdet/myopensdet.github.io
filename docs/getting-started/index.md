@@ -9,7 +9,7 @@ icon: "lucide/rocket"
 card: "Set up your computer, find your level and choose a learning path."
 ---
 
-# Getting Started
+# Getting started
 
 New to test automation? Welcome. This is the right place to begin.
 

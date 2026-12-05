@@ -8,23 +8,21 @@ tags:
 nav_title: "Functions"
 order: 40
 summary: "Give a check a name, so you can test it and use it in every test."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Functions: Turn a Check into a Tool You Can Test and Reuse
+# Functions
 
 A **function** is a piece of work with a name. You write it once with `def`, then use it anywhere by calling its name. Test code is full of them: a function that checks a reading, one that builds fake test data, one that writes a report line. Functions keep your tests short, and a function that returns a value can be tested on its own.
 
 !!! note "Before you start"
     You need Python 3.13 and the lesson on [conditions and loops](conditions-and-loops.md). The example file is `examples/functions_demo.py`.
 
-## Why testers need this
-
 In the [last lesson](conditions-and-loops.md), the range check `-20 <= temperature <= 60` sat inside a loop. Now three tests need the same check: the device API test, the dashboard test and the CSV import test. If each test copies the line, and the rule changes to `-25`, you must find and fix every copy. If one is missed, a test checks the old rule and still passes.
 
 A function fixes this. The rule lives in one place, every test calls it, and a change is one edit.
 
-## How it works
+## Inputs in, an answer out
 
 Values go in through the **parameters**. The function does its work. One value comes out with `return`.
 
@@ -37,7 +35,7 @@ flowchart TD
 
 *You pass in what changes between calls. Parameters with a default (`low`) can be left out. The function hands back one result with `return`.*
 
-## The code
+## Turn a check into a function
 
 ```python title="examples/functions_demo.py"
 --8<-- "modules/start_here/python_for_testers/examples/functions_demo.py"
@@ -62,8 +60,6 @@ None
 True False True
 ```
 
-## Line by line
-
 **The first function.**
 
 - `def is_valid_reading(temperature, low=-20.0, high=60.0)` makes a function. `temperature`, `low` and `high` are its **parameters**: names for the values you pass in. `low` and `high` have **default values**, so callers can leave them out.
@@ -86,7 +82,7 @@ True False True
 
 - The last line tries the **edges** of the range: exactly 60.0 (valid), just above it (not valid), and exactly -20.0 (valid). Bugs hide at edges, so a good test always tries them. Because the function returns a value, checking it is one line.
 
-## How it is used in a real QA project
+## Where functions show up in tests
 
 - **Shared checks.** Rules like "valid reading", "valid email" or "price in range" live in one function. Every test uses it.
 - **Test data builders.** Functions like `make_device()` or `make_user()` build fake data with safe defaults. See [test data factories](../automation-testing/data-driven/test-data-factories.md) for the bigger version.

@@ -9,33 +9,15 @@ tags:
 nav_title: "Boundary values"
 order: 20
 summary: "Test right at each limit and one step past it, where off-by-one bugs live."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Boundary Value Analysis: Test at the Edges, Where Bugs Hide
+# Boundary value analysis
 
 If you learn only one test design technique, learn this one. Bugs gather at edges: the last allowed value, the first refused one. A developer types `<` when they meant `<=`, and everyone who is exactly 18 is turned away. Boundary value analysis is how you catch that before a customer does.
 
-!!! note "Before you start"
-    Read [Equivalence partitioning](equivalence-partitioning.md) first. Boundaries are the edges between its groups.
-    To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
-
-## What you will learn
-
-- Why bugs gather at the edges of a range
-- How to pick boundary values: two-value and three-value
-- A real off-by-one bug that group tests miss and an edge test catches
-- How to use the `boundaries.py` helper
-
-## Why this matters at work
-
-"Free shipping from $50", "password at least 8 characters", "code valid for 10 minutes", "up to 10 items". Almost every story has a limit in it. And the limit is exactly where a tiny slip in the code changes the result. Edge tests are cheap, and they catch real bugs again and again.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a ride at a fair: "You must be 120 cm tall." The person checking doesn't worry about tall adults or tiny babies. The hard cases are the children who are almost exactly 120 cm. That is where the mistakes happen.
-    Software is the same. Values in the middle of a group are easy. Values at the edge are where `<` and `<=` get mixed up.
+Think of a ride at a fair: "You must be 120 cm tall." The person checking doesn't worry about tall adults or tiny babies. The hard cases are the children who are almost exactly 120 cm. That is where the mistakes happen.
+Software is the same. Values in the middle of a group are easy. Values at the edge are where `<` and `<=` get mixed up.
 
 ```mermaid
 flowchart LR
@@ -44,7 +26,13 @@ flowchart LR
 
 For each edge, test the last value on one side and the first value on the other.
 
-## Step by step
+"Free shipping from $50", "password at least 8 characters", "code valid for 10 minutes", "up to 10 items". Almost every story has a limit in it. And the limit is exactly where a tiny slip in the code changes the result. Edge tests are cheap, and they catch real bugs again and again.
+
+!!! note "Before you start"
+    Read [Equivalence partitioning](equivalence-partitioning.md) first. Boundaries are the edges between its groups.
+    To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
+
+## Test at the edges
 
 1. **Find every edge.** Each range has two: the lowest allowed value and the highest. Age 18 to 120 has edges at 18 and 120. Username length 3 to 20 has edges at 3 and 20.
 
@@ -122,9 +110,6 @@ For each edge, test the last value on one side and the first value on the other.
 
     Read the failure line: the test with age 18 expected no problems, but got "Age must be 18 to 120". One character in the code, and one edge test caught it. This is why boundaries are worth learning first.
 
-    !!! success "Check: you should now be able to"
-        Find the edges of any range, list the values on both sides, and explain why the group tests missed the `<` bug.
-
 ## When it goes wrong
 
 - **The story doesn't say whether the edge is included.** "Under 18 can't sign up" and "18 and over can sign up" mean the same, but "up to 120" is not clear. Ask. Then write the answer into the story, so the next person doesn't have to ask.
@@ -132,16 +117,12 @@ For each edge, test the last value on one side and the first value on the other.
 - **The edge is checked in two places.** Many apps check a rule in the browser and again in the API. Test the edges in both, because they are different code and can disagree. A form that allows 120 while the API refuses it is a bug.
 - **An edge test fails, and the developer says "that's a tiny detail".** Explain who it hurts: "Every customer who is exactly 18 can't sign up." A real person on the edge makes the bug easy to understand.
 
-## Common mistakes
+- **Testing only one side of the edge.** 18 alone isn't enough. You need 17 too, to prove the edge is in the right place.
+- **Forgetting the top edge.** Low limits get tested often. High limits (120, 20 characters, 10 items) are forgotten more, and break just as often.
+- **Copying the expected result from the app.** Write it from the rule. Otherwise a wrong app passes its own test.
 
-!!! warning "Common mistakes"
-    - **Testing only one side of the edge.** 18 alone isn't enough. You need 17 too, to prove the edge is in the right place.
-    - **Forgetting the top edge.** Low limits get tested often. High limits (120, 20 characters, 10 items) are forgotten more, and break just as often.
-    - **Copying the expected result from the app.** Write it from the rule. Otherwise a wrong app passes its own test.
-
-!!! failure "If you see this error"
-    **`ValueError: low (120) must not be bigger than high (18)`**
-    You gave `boundaries.py` the numbers the wrong way round. Put the lowest allowed value first: `python boundaries.py 18 120`.
+**`ValueError: low (120) must not be bigger than high (18)`**
+You gave `boundaries.py` the numbers the wrong way round. Put the lowest allowed value first: `python boundaries.py 18 120`.
 
 ## Try it yourself
 

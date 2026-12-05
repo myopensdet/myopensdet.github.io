@@ -8,35 +8,23 @@ tags:
 nav_title: "Test plan"
 order: 20
 summary: "Plan one feature's testing: scope, risks, approach, and when it's done."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Test Plan: Plan One Feature's Testing, With a Full Example
+# Test plan
 
 A **test plan** says what you will test for one feature or release, in what order, how, by whom, and when you'll call it done. It's short, it's reviewed, and it changes when the feature changes. This lesson writes the plan for the refund feature, section by section.
+
+Before a trip, you write: where we're going, what we're not doing this time, what could go wrong, what to pack, and when we'll be home.
+A test plan is the same list, for one feature.
+
+A plan is how the team sees your testing before it happens. The developer spots a risk you missed. The product owner says "partial refunds aren't in this release". Each of those comments, made on day one, saves a surprise on release day.
 
 !!! note "Before you start"
     Read [Test strategy](test-strategy.md) first. If you haven't yet, the [one-page plan](../../working-as-a-qa/learning-a-new-area/index.md#templates) from the first topic is a lighter version of the same idea.
     You don't need to install anything for this lesson.
 
-## What you will learn
-
-- The ten sections of a feature test plan, and what each is for
-- How to write scope so nobody is surprised
-- How to turn risks into an approach table
-- How to get a plan reviewed
-
-## Why this matters at work
-
-A plan is how the team sees your testing before it happens. The developer spots a risk you missed. The product owner says "partial refunds aren't in this release". Each of those comments, made on day one, saves a surprise on release day.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before a trip, you write: where we're going, what we're not doing this time, what could go wrong, what to pack, and when we'll be home.
-    A test plan is the same list, for one feature.
-
-## Step by step
+## Write the plan
 
 1. **Write what and why, in two sentences.** What changes, and what would hurt if it broke:
 
@@ -75,9 +63,6 @@ A plan is how the team sees your testing before it happens. The developer spots 
 
     The risk table in this plan is the real output of `risk_score.py`. This topic's tests check that the two stay the same.
 
-    !!! success "Check: you should now be able to"
-        Write a test plan for a feature with scope, risks, approach, entry and exit criteria, and get it reviewed.
-
 ## When it goes wrong
 
 - **Nobody reads the plan.** It's probably too long. Cut it to what someone needs to agree with: scope, risks, approach, exit criteria. Ask for review in a 15-minute call instead of by email.
@@ -85,16 +70,12 @@ A plan is how the team sees your testing before it happens. The developer spots 
 - **You don't know who will do what.** Write the tasks anyway, with "?" for the name, and ask in the review. Empty names are the fastest way to find gaps in a team.
 - **The release date moves closer.** Don't squeeze everything. Drop the light risks first, write that down in the plan, and tell the team. That's what the risk order is for.
 
-## Common mistakes
+- **Leaving out "out of scope".** Then everyone assumes something different.
+- **An approach that lists tools, not checks.** "pytest and Playwright" says nothing. "Boundary values on days 0, 30, 31" says what you'll do.
+- **Writing the plan after testing.** Then it's a report, not a plan.
 
-!!! warning "Common mistakes"
-    - **Leaving out "out of scope".** Then everyone assumes something different.
-    - **An approach that lists tools, not checks.** "pytest and Playwright" says nothing. "Boundary values on days 0, 30, 31" says what you'll do.
-    - **Writing the plan after testing.** Then it's a report, not a plan.
-
-!!! failure "If you see this error"
-    **"Why didn't you test X?" after the release.**
-    Check the plan. If X is in "out of scope" with a reason, point to it calmly: that was agreed. If it isn't in the plan at all, add a line to your own checklist for next time, and add X to the risk list now.
+**"Why didn't you test X?" after the release.**
+Check the plan. If X is in "out of scope" with a reason, point to it calmly: that was agreed. If it isn't in the plan at all, add a line to your own checklist for next time, and add X to the risk list now.
 
 ## Try it yourself
 

@@ -9,16 +9,15 @@ tags:
 nav_title: "Check API speed, step by step"
 order: 50
 summary: "Targets, one user, many users, read p95 and errors, speed tests in pytest."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/check_api_speed"
 ---
 
-# How to Check API Speed Under Load, Step by Step
+# How to check API speed under load, step by step
 
 "Is it fast enough?" sounds simple. It isn't, because a page that answers in 50 ms for you can take half a second, or fail, when ten people use it at once. This guide takes you from nothing to a repeatable speed check: what to agree first, how to measure, how to read the numbers, and ready scripts to copy. Follow the steps in order.
 
-!!! example "The situation"
-    **Your lead:** "Marketing is sending a newsletter on Monday. Can you check the shop API holds up when lots of people come at once?"
+**Your lead:** "Marketing is sending a newsletter on Monday. Can you check the shop API holds up when lots of people come at once?"
 
 You'll practise on a **small practice API** that runs on your own computer, with two speed problems of the kind real apps ship. Never practise on a public site: load you send costs its owner money and can take it down for everyone.
 

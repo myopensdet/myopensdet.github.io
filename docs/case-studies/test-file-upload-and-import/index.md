@@ -9,16 +9,15 @@ tags:
 nav_title: "Test file upload and import, step by step"
 order: 45
 summary: "Get the rules, try by hand, plan, copy upload and import tests, run, read."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/test_file_upload_and_import"
 ---
 
-# How to Test File Uploads and CSV Imports, Step by Step
+# How to test file uploads and CSV imports, step by step
 
 "Users can now upload a profile photo." "Sales can import customers from a spreadsheet." Both sound small, and both break in the same ways: files that are too big, files that aren't what their name says, spreadsheets saved the "wrong" way, and imports that save half a file. This guide takes you from nothing to automated upload and import tests, with ready templates to copy. Follow the steps in order.
 
-!!! example "The situation"
-    **Your lead:** "We're releasing document upload and the customer import next week. Can you test both and automate the checks?"
+**Your lead:** "We're releasing document upload and the customer import next week. Can you test both and automate the checks?"
 
 You'll practise on a **small practice API** that runs on your own computer. It has an upload and a CSV import, with three bugs of the kind real apps ship. It keeps files in memory, never on disk. When you finish, you point the same tests at your own app.
 

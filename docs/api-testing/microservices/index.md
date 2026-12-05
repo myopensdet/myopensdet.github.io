@@ -9,16 +9,15 @@ tags:
 nav_title: "Testing microservices"
 order: 940
 summary: "Test one service alone, then the conversations between services, and follow one request through all of them."
-updated: "2026-11-24"
+updated: "2026-12-05"
 code: "advanced_testing/microservices"
 ---
 
-# Testing Microservices: One Service Alone, the Calls Between Them, and Tracing
+# Testing microservices
 
 A **microservice** system is one app split into small programs, each with its own job and its own team: orders, stock, payments. They talk to each other over HTTP. Each team tests its own service, and each service works. The bugs live **between** them: one service is slow, another is down, and nobody planned what happens next. This guide tests those gaps with a practice shop of three services you run on your own computer.
 
-!!! example "The problem"
-    **Your lead:** "Last release, payments was slow for ten minutes. Customers saw 'payment failed', which is fine. But the items they tried to buy stayed reserved, and the shop showed 'sold out' for the rest of the day. Every team's tests passed. How do we test what happens between services?"
+**Your lead:** "Last release, payments was slow for ten minutes. Customers saw 'payment failed', which is fine. But the items they tried to buy stayed reserved, and the shop showed 'sold out' for the rest of the day. Every team's tests passed. How do we test what happens between services?"
 
 ## Step 1: See what can break between services
 

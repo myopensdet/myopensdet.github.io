@@ -8,32 +8,21 @@ tags:
 nav_title: "What is BDD"
 order: 10
 summary: "Agree on examples first, then let them become the tests."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# What Is BDD? Behaviour-Driven Development, TDD and ATDD
+# What is BDD?
 
 **BDD (behaviour-driven development)** is a way of working, not a tool. Before a feature is built, the people who want it, the people who build it and the people who test it agree on **examples** of how it should behave. The examples are written in plain words (Given, When, Then), and then they become automated tests. The tools, behave and pytest-bdd, only do that last part.
+
+Before building a house, the owner, the builder and the inspector walk through it on paper: "When I open the front door, I see the stairs." Each sentence they agree on becomes something the inspector checks at the end. BDD is that walk-through, for software.
+
+"Set up BDD" is a common request, and it often goes wrong: someone installs a tool, rewrites existing tests in Given/When/Then, and nobody outside the test team ever reads them. The tests got longer, nothing else changed. Knowing what BDD is for lets you set it up so it helps.
 
 !!! note "Before you start"
     Read [Test design techniques](../../manual-testing/test-design/index.md). No code in this lesson.
 
-## What you will learn
-
-- What BDD is, and what it's for
-- How TDD, ATDD and BDD relate
-- When BDD is worth it, and when it only adds work
-
-## Why this matters at work
-
-"Set up BDD" is a common request, and it often goes wrong: someone installs a tool, rewrites existing tests in Given/When/Then, and nobody outside the test team ever reads them. The tests got longer, nothing else changed. Knowing what BDD is for lets you set it up so it helps.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before building a house, the owner, the builder and the inspector walk through it on paper: "When I open the front door, I see the stairs." Each sentence they agree on becomes something the inspector checks at the end. BDD is that walk-through, for software.
-
-## Step by step
+## From an example to a test
 
 1. **Know the three test-first ideas.**
 
@@ -67,25 +56,18 @@ updated: "2026-11-22"
 
 4. **Know when it isn't worth it.** BDD costs time: a feature file, step definitions, and the conversations. It pays off when people outside the test team read and discuss the scenarios. If only engineers will ever read them, plain pytest tests are shorter and easier to change. Unit tests are almost never worth writing in Gherkin.
 
-    !!! success "Check: you should now be able to"
-        Explain BDD, TDD and ATDD in one sentence each, and say when BDD is worth setting up.
-
 ## When it goes wrong
 
 - **Nobody outside the test team reads the feature files.** BDD has become a slow way to write tests. Bring a scenario to the next refinement meeting, or move back to plain pytest.
 - **Scenarios are written after the code, by testers alone.** You get tests, not agreement. Write them before, with the product owner and a developer: see [writing scenarios with the business](writing-scenarios-with-the-business.md).
 - **Scenarios full of clicks and field names.** They describe the screen, not the behaviour. See [Gherkin and feature files](gherkin-and-feature-files.md).
 
-## Common mistakes
+- **"We do BDD because we use behave."** The tool is the smallest part. The conversations are BDD.
+- **Rewriting every existing test in Gherkin.** Keep Gherkin for behaviour the business cares about.
+- **One giant feature file per app.** One feature file per feature, with a few clear scenarios.
 
-!!! warning "Common mistakes"
-    - **"We do BDD because we use behave."** The tool is the smallest part. The conversations are BDD.
-    - **Rewriting every existing test in Gherkin.** Keep Gherkin for behaviour the business cares about.
-    - **One giant feature file per app.** One feature file per feature, with a few clear scenarios.
-
-!!! failure "If you hear this"
-    **"The BDD tests take longer to write than the code."**
-    Check who reads them. If nobody outside engineering does, BDD isn't helping that team. Say so, and suggest plain pytest for those tests.
+**"The BDD tests take longer to write than the code."**
+Check who reads them. If nobody outside engineering does, BDD isn't helping that team. Say so, and suggest plain pytest for those tests.
 
 ## Try it yourself
 

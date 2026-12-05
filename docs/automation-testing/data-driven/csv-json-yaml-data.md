@@ -9,32 +9,21 @@ tags:
 nav_title: "CSV, JSON and YAML data"
 order: 20
 summary: "One loader for three formats, and the trap in each one."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Test Data From CSV, JSON and YAML Files in pytest
+# Test data from CSV, JSON and YAML files in pytest
 
 Test data comes in whatever format the team already uses: a CSV from the product owner, a JSON file from the API team, a YAML file next to the config. One small loader reads all three. The hard part isn't reading them. It's **what each format quietly does to your values.**
+
+Three suppliers send the same goods in different boxes. The loader opens each box the right way. Then you check the goods: one supplier always sends text, one rounds the prices, one swaps "NO" for "false".
+
+A data-driven test can be wrong without failing. A YAML file turns a country code into `False`, a CSV hands you `"30"` instead of `30`, a float turns 19.99 into 19.989999… The test then checks the wrong thing, or fails with an error that points nowhere near the data file.
 
 !!! note "Before you start"
     Read [one test, many rows](one-test-many-rows.md).
 
-## What you will learn
-
-- A loader that turns CSV, JSON and YAML rows into pytest cases
-- Which format to choose for which data
-- The trap in each format, with the real error it causes
-
-## Why this matters at work
-
-A data-driven test can be wrong without failing. A YAML file turns a country code into `False`, a CSV hands you `"30"` instead of `30`, a float turns 19.99 into 19.989999… The test then checks the wrong thing, or fails with an error that points nowhere near the data file.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Three suppliers send the same goods in different boxes. The loader opens each box the right way. Then you check the goods: one supplier always sends text, one rounds the prices, one swaps "NO" for "false".
-
-## Step by step
+## Load the same cases from three files
 
 1. **Read the loader.** `helpers/data_loaders.py`:
 
@@ -112,9 +101,6 @@ A data-driven test can be wrong without failing. A YAML file turns a country cod
     28 passed, 1 xfailed in 0.03s
     ```
 
-    !!! success "Check: you should now be able to"
-        Load test cases from CSV, JSON and YAML, convert their values safely, and avoid the trap in each format.
-
 7. **Choose a format.**
 
     | Format | Good for | Watch out for |
@@ -129,16 +115,12 @@ A data-driven test can be wrong without failing. A YAML file turns a country cod
 - **`ValueError: dup.csv: two cases are called 'adult'`.** Two rows have the same name. pytest would run both, and a failure wouldn't say which. Rename one.
 - **A YAML value is `True`, `False` or a strange number.** It wasn't quoted. Quote it.
 
-## Common mistakes
+- **`yaml.load` instead of `yaml.safe_load`.** The unsafe loaders can be made to run code from the file.
+- **`Decimal(19.99)`.** It gives 19.989999999999998436805981327779591083526611328125. Use `Decimal("19.99")`, or `Decimal(str(value))` as `to_decimal` does.
+- **`bool("false")`.** It's `True`: any text that isn't empty is. Use `to_bool`.
 
-!!! warning "Common mistakes"
-    - **`yaml.load` instead of `yaml.safe_load`.** The unsafe loaders can be made to run code from the file.
-    - **`Decimal(19.99)`.** It gives 19.989999999999998436805981327779591083526611328125. Use `Decimal("19.99")`, or `Decimal(str(value))` as `to_decimal` does.
-    - **`bool("false")`.** It's `True`: any text that isn't empty is. Use `to_bool`.
-
-!!! failure "If you see this error"
-    **`KeyError: 'case'` on a CSV that clearly has a `case` column**
-    The file starts with Excel's invisible mark. Open it with `encoding="utf-8-sig"`.
+**`KeyError: 'case'` on a CSV that clearly has a `case` column**
+The file starts with Excel's invisible mark. Open it with `encoding="utf-8-sig"`.
 
 ## Try it yourself
 

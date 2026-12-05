@@ -8,35 +8,23 @@ tags:
 nav_title: "Anatomy of a test case"
 order: 10
 summary: "The parts of a good test case, and a vague one rewritten until anyone can run it."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Anatomy of a Test Case: The Parts That Make It Clear and Repeatable
+# Anatomy of a test case
 
 Most bad test cases aren't wrong. They're just unclear: "Test refund. Should work." Two people run that and do different things, and both say it passed. This lesson takes the parts of a test case one by one, shows why each exists, and rewrites a vague case until anyone could run it.
+
+A good test case is like directions to a friend's house: start here, turn left at the bakery, it is the blue door. You don't write "find the house, it should be easy".
+Each part of a test case answers one question the person running it would otherwise have to guess.
+
+Test cases are read by more people than you think: a teammate running the release check, a developer trying to reproduce a failure, a new tester in a year. A clear case saves each of them time. A vague one gets run differently every time, which means it tells you nothing.
 
 !!! note "Before you start"
     It helps to know what acceptance criteria are. If not, read [Reviewing user stories](../reviews/reviewing-user-stories.md) first.
     You don't need to install anything for this lesson.
 
-## What you will learn
-
-- The parts of a test case, and why each one is there
-- How to write an expected result nobody can argue with
-- How to fix a vague test case, step by step
-- How the same case looks as an automated test
-
-## Why this matters at work
-
-Test cases are read by more people than you think: a teammate running the release check, a developer trying to reproduce a failure, a new tester in a year. A clear case saves each of them time. A vague one gets run differently every time, which means it tells you nothing.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A good test case is like directions to a friend's house: start here, turn left at the bakery, it is the blue door. You don't write "find the house, it should be easy".
-    Each part of a test case answers one question the person running it would otherwise have to guess.
-
-## Step by step
+## Fix a vague test case
 
 1. **Start from a vague case.** This is the kind you will find in many real projects:
 
@@ -104,9 +92,6 @@ Test cases are read by more people than you think: a teammate running the releas
 
     The test name starts with the case ID, so a failure in the pipeline points straight at TC-06.
 
-    !!! success "Check: you should now be able to"
-        Name the parts of a test case, explain why each exists, and rewrite a vague case so anyone can run it.
-
 ## When it goes wrong
 
 - **Your test cases are too long to keep up to date.** Long cases usually check many things. Split them, and move common setup ("log in as a customer with one delivered item") into a shared precondition you write once.
@@ -114,16 +99,12 @@ Test cases are read by more people than you think: a teammate running the releas
 - **People pass a case without really checking.** Make the expected result something you have to look at: exact text, an exact amount, a status. "Page looks fine" is easy to tick without looking.
 - **You don't know the exact message text.** Ask, or check the design. If nobody knows, that's a finding: the message hasn't been decided, so users might see anything.
 
-## Common mistakes
+- **"Works as expected" as the expected result.** Write what you expect, exactly.
+- **One test case checking five things.** When it fails, nobody knows which part broke.
+- **No test data.** "An old item" isn't data. "Delivered 2026-10-16" is.
 
-!!! warning "Common mistakes"
-    - **"Works as expected" as the expected result.** Write what you expect, exactly.
-    - **One test case checking five things.** When it fails, nobody knows which part broke.
-    - **No test data.** "An old item" isn't data. "Delivered 2026-10-16" is.
-
-!!! failure "If you see this error"
-    **A test case "passes" for one person and "fails" for another.**
-    The case is ambiguous. Compare what each person did: different data, different starting state, or a different reading of the expected result. Fix the case so only one reading is possible, then run it again.
+**A test case "passes" for one person and "fails" for another.**
+The case is ambiguous. Compare what each person did: different data, different starting state, or a different reading of the expected result. Fix the case so only one reading is possible, then run it again.
 
 ## Try it yourself
 

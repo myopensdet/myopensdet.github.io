@@ -9,16 +9,15 @@ tags:
 nav_title: "Linux and shell"
 order: 10
 summary: "Read logs, search with grep, count with pipes, find ports, a ready log script."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "infrastructure/linux_and_shell"
 ---
 
-# Linux and Shell for Testers: Read Logs and Find Problems, Step by Step
+# Linux and shell for testers
 
 "Check the server logs" is one of the most common things a tester hears. The logs are on a Linux server, there's no mouse, and the file has 400,000 lines. This guide teaches the dozen commands that cover almost all of it, on a practice log, with a ready script for the rest.
 
-!!! example "The situation"
-    **Your lead:** "Last night's run had failures on orders and the cart. Can you look at the server logs and tell the developers what happened?"
+**Your lead:** "Last night's run had failures on orders and the cart. Can you look at the server logs and tell the developers what happened?"
 
 ## Step 1: Get a shell and the practice logs
 

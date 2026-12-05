@@ -8,17 +8,15 @@ tags:
 nav_title: "Virtual environments and pip"
 order: 100
 summary: "Give each project its own packages, pin their versions, and rebuild the same setup anywhere."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Virtual Environments and pip: Give Every Test Project Its Own Tools
+# Virtual environments and pip
 
 **pip** installs Python packages, like pytest or Playwright. A **virtual environment** is a folder with its own Python and its own packages, for one project only. Each test project gets one. A file called `requirements.txt` lists the exact versions, so your laptop, your teammate's laptop and the CI server all run the tests with the same tools.
 
 !!! note "Before you start"
     You need Python 3.13. On macOS and Linux the command may be `python3`; on Windows it is often `py`. See [Environment setup](../getting-started/environment-setup/index.md) if Python is not installed yet.
-
-## Why testers need this
 
 You look after two test projects. The device API tests need the newest pytest. An older mobile test project still needs an older version, and nobody has time to update it this month. If both projects share one set of packages, updating pytest for one breaks the other.
 
@@ -26,7 +24,7 @@ It gets worse on a team. A test passes on your laptop and fails in the pipeline.
 
 Virtual environments and pinned versions fix both problems.
 
-## How it works
+## One set of tools per project
 
 Each project folder has its own `.venv` folder with its own packages. The system Python is left alone. `requirements.txt` goes into Git; the `.venv` folder does not.
 
@@ -40,7 +38,7 @@ flowchart TD
 
 *Every place that runs the device API tests builds its `.venv` from the same `requirements.txt`, so the versions match. The old project keeps its own versions, and the system Python stays clean.*
 
-## Step by step
+## Make an environment and install
 
 These commands and outputs are from a real run on macOS with Python 3.13. Windows commands are in the tabs.
 
@@ -126,7 +124,7 @@ python -m pip install -r requirements.txt
 
 **7. Leave it when you are done.** `deactivate` goes back to the normal Python. Next time, activate it again before you work.
 
-## How it is used in a real QA project
+## Environments on a team
 
 - **Every test project has a `.venv` and a `requirements.txt`** (or a `pyproject.toml`, which newer projects use for the same job). The README says how to build it, like the steps above.
 - **The CI pipeline builds the environment from the file** on every run, then runs the tests. See [CI/CD for testers](../devops-for-qa/ci-cd/index.md).

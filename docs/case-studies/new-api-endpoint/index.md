@@ -9,18 +9,17 @@ tags:
 nav_title: "Test a new API endpoint"
 order: 10
 summary: "From \"please test this by Friday\" to a plan, tests and a report."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/new_api_endpoint"
 ---
 
-# How to Test a New API Endpoint When the Docs Are Thin
+# How to test a new API endpoint when the docs are thin
 
 A developer finishes an endpoint and hands it to you. There is a ticket with two lines, maybe a Swagger page, and a deadline. Nobody has written down what should happen with bad input. This playbook takes you from that moment to a test plan, automated checks and a report your team can act on, in five steps.
 
-!!! example "The situation"
-    **Ticket:** "New endpoint `POST /carts/add` is on staging. It creates a cart for a user. Please test before Friday's release."
+**Ticket:** "New endpoint `POST /carts/add` is on staging. It creates a cart for a user. Please test before Friday's release."
 
-    That's all. No list of rules, no examples of errors.
+That's all. No list of rules, no examples of errors.
 
 ## What you'll have at the end
 
@@ -189,19 +188,21 @@ For this endpoint, the summary would read: *"The happy path works. Bad input is 
 - **`A header needs a colon`.** Write headers as `"Name: value"`, in quotes.
 - **The tests pass but you know there's a bug.** The check was written from today's behaviour. Rewrite it from the rule.
 
-!!! tip "How an experienced SDET thinks about this"
-    - Find out what it *should* do before you look at what it *does*.
-    - Change one thing per case, so every answer tells you something.
-    - Sort surprises into "wrong" and "can't tell". Ask about the second group before reporting.
-    - Write checks from the rules. A check copied from today's output protects the bugs.
-    - Put the plan and the results in the ticket, where the next person will look.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - Testing only the valid body because "that's what the ticket says".
-    - Reporting "it accepts 0" as a bug before asking if that's intended.
-    - Tokens pasted into bug reports or committed in test files.
-    - A report with no "ready or not".
-    - Probing production "just to compare".
+- Find out what it *should* do before you look at what it *does*.
+- Change one thing per case, so every answer tells you something.
+- Sort surprises into "wrong" and "can't tell". Ask about the second group before reporting.
+- Write checks from the rules. A check copied from today's output protects the bugs.
+- Put the plan and the results in the ticket, where the next person will look.
+
+Warning signs to look for:
+
+- Testing only the valid body because "that's what the ticket says".
+- Reporting "it accepts 0" as a bug before asking if that's intended.
+- Tokens pasted into bug reports or committed in test files.
+- A report with no "ready or not".
+- Probing production "just to compare".
 
 ## Templates
 

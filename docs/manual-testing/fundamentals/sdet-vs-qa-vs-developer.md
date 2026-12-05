@@ -8,34 +8,16 @@ tags:
 nav_title: "SDET vs QA vs developer"
 order: 20
 summary: "Three roles, one bug: what each person does, and where the jobs overlap."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# SDET vs QA vs Developer: Who Does What with the Same Bug
+# SDET vs QA vs developer
 
 This lesson compares the three roles by following one bug through a team, so you can see where each job starts and stops.
 
-!!! note "Before you start"
-    Read [What an SDET does](what-an-sdet-does.md) first.
-    **QA** means Quality Assurance. In job ads it usually means a tester who mostly tests by hand.
-
-## What you will learn
-
-- What a developer, a QA tester and an SDET each do
-- Where the three jobs overlap
-- How the same bug looks to each of them
-- How to tell from a job ad which role it really is
-
-## Why this matters at work
-
-Job titles are messy. One company's "QA Engineer" writes code all day; another's "SDET" mostly tests by hand. If you know what the work is, you can ask the right questions in an interview, and you know which skills to grow.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a restaurant. The cook makes the food and tastes it. The food inspector checks plates by looking, smelling and tasting.
-    An SDET is like an inspector who also builds a machine that checks every plate for the right temperature, all night.
-    All three care about good food. They just check it in different ways.
+Think of a restaurant. The cook makes the food and tastes it. The food inspector checks plates by looking, smelling and tasting.
+An SDET is like an inspector who also builds a machine that checks every plate for the right temperature, all night.
+All three care about good food. They just check it in different ways.
 
 ```mermaid
 flowchart TB
@@ -55,7 +37,13 @@ flowchart TB
     Q2 -. "both explore and report" .- S1
 ```
 
-## Step by step
+Job titles are messy. One company's "QA Engineer" writes code all day; another's "SDET" mostly tests by hand. If you know what the work is, you can ask the right questions in an interview, and you know which skills to grow.
+
+!!! note "Before you start"
+    Read [What an SDET does](what-an-sdet-does.md) first.
+    **QA** means Quality Assurance. In job ads it usually means a tester who mostly tests by hand.
+
+## One bug, three jobs
 
 We follow one real kind of bug through a team. The user story says: "Orders of $50.00 or more ship free." A customer orders exactly $50.00 worth of books and is charged $4.99 for shipping.
 
@@ -104,25 +92,18 @@ We follow one real kind of bug through a team. The user story says: "Orders of $
 
 5. **Read a job ad the right way.** Ignore the title. Look at the tasks. "Write and maintain automated tests in Python" means SDET work, whatever the title says. "Execute test cases and log defects" means mostly manual QA work.
 
-    !!! success "Check: you should now be able to"
-        Say what each role does with the same bug, and spot from the tasks in a job ad which role it is.
-
 ## When it goes wrong
 
 - **The developer says "it works on my machine".** Share the exact steps, the environment and the data you used. Then try it together on one screen for five minutes. Most "works for me" arguments end the moment both people see the same thing.
 - **Nobody owns the automated tests.** Failures pile up and everyone ignores them. Raise it with your lead: every test suite needs a named owner, and someone who looks at failures every day.
 - **You are asked to do all three jobs at once.** Write down what you can do this sprint, and what will wait. Show it to your lead and let them choose. Saying "yes" to everything usually means doing everything badly.
 
-## Common mistakes
+- **Thinking one role is "better".** Teams need all three kinds of thinking. A great manual tester finds bugs nobody thought to automate.
+- **Thinking developers don't test.** Good developers write many tests. The SDET adds tests that cross many parts of the system.
+- **Trusting the job title.** Read the list of tasks. Titles mean different things at different companies.
 
-!!! warning "Common mistakes"
-    - **Thinking one role is "better".** Teams need all three kinds of thinking. A great manual tester finds bugs nobody thought to automate.
-    - **Thinking developers don't test.** Good developers write many tests. The SDET adds tests that cross many parts of the system.
-    - **Trusting the job title.** Read the list of tasks. Titles mean different things at different companies.
-
-!!! failure "If you see this error"
-    **`python3: No module named pytest`** (the path in front depends on your computer)
-    pytest is not installed for the Python you used. Run `python -m pip install pytest`, then the test command again. If you use a virtual environment, turn it on first.
+**`python3: No module named pytest`** (the path in front depends on your computer)
+pytest is not installed for the Python you used. Run `python -m pip install pytest`, then the test command again. If you use a virtual environment, turn it on first.
 
 ## Try it yourself
 

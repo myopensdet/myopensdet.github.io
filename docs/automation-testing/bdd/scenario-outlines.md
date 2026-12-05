@@ -8,32 +8,21 @@ tags:
 nav_title: "Scenario outlines"
 order: 40
 summary: "One scenario, one run per row of an Examples table."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Scenario Outlines and Examples Tables in behave and pytest-bdd
+# Scenario outlines and examples tables in behave and pytest-bdd
 
 Some rules need the same scenario with different numbers: 2 copies, 3 copies, 10 copies. A **Scenario Outline** writes the scenario once, with `<placeholders>`, and an **Examples** table gives one row per run. It's [data-driven testing](../data-driven/index.md) inside a feature file, in a form the business can read and add rows to.
+
+A form letter: "Dear `<name>`, your order of `<copies>` books costs `<total>`." The table is the mailing list. One letter goes out per row.
+
+Price tables, limits and rules with many cases are where business people know the edges best. An Examples table lets them check the edges and add a row, without touching code.
 
 !!! note "Before you start"
     Read [step definitions](step-definitions.md).
 
-## What you will learn
-
-- How `<placeholders>` and the `Examples:` table work
-- How each tool names and reports each row
-- What happens when a placeholder and a column don't match
-
-## Why this matters at work
-
-Price tables, limits and rules with many cases are where business people know the edges best. An Examples table lets them check the edges and add a row, without touching code.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A form letter: "Dear `<name>`, your order of `<copies>` books costs `<total>`." The table is the mailing list. One letter goes out per row.
-
-## Step by step
+## Turn examples into rows
 
 1. **Read the outline.** From `features/cart.feature`:
 
@@ -81,9 +70,6 @@ Price tables, limits and rules with many cases are where business people know th
 
 3. **Choose the rows.** Same rule as any data-driven test: the edges. Here 10 is the largest allowed amount. 11 is outside the rule, so it's its own scenario, "More than 10 copies is refused", because the behaviour is different: a message, and no change to the total.
 
-    !!! success "Check: you should now be able to"
-        Write a Scenario Outline with an Examples table, and find a failing row in each tool's report.
-
 ## When it goes wrong
 
 - **A column is misspelt.** The table says `copy`, the step says `<copies>`. The placeholder isn't replaced, so the step text keeps `<copies>`, and no step matches:
@@ -108,16 +94,12 @@ Price tables, limits and rules with many cases are where business people know th
 - **Every row fails the same way.** The step or the driver is wrong, not the table.
 - **One row fails.** Work its value out by hand. Either the row or the app is wrong, and the product owner decides which.
 
-## Common mistakes
+- **Rows with different behaviour in one table.** Refused amounts, errors and successes need different `Then` steps. Give each behaviour its own scenario.
+- **Fifty rows of the same kind.** A few edges say more. Long tables belong in a data file.
+- **Placeholders in the scenario's name only.** They must be in the steps to change anything.
 
-!!! warning "Common mistakes"
-    - **Rows with different behaviour in one table.** Refused amounts, errors and successes need different `Then` steps. Give each behaviour its own scenario.
-    - **Fifty rows of the same kind.** A few edges say more. Long tables belong in a data file.
-    - **Placeholders in the scenario's name only.** They must be in the steps to change anything.
-
-!!! failure "If you see this error"
-    **A step with `<something>` still in its text**
-    The column name and the placeholder don't match. They must be spelt the same, including case.
+**A step with `<something>` still in its text**
+The column name and the placeholder don't match. They must be spelt the same, including case.
 
 ## Try it yourself
 

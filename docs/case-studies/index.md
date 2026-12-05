@@ -1,7 +1,7 @@
 ---
 title: "Case Studies: Real Testing Tasks From Start to Finish"
 description: "Practical playbooks for testers and SDETs with a real task at work: how to plan it, how to test it, and ready scripts and templates to run against your own app."
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "Case Studies"
 order: 110
 kind: "extra"
@@ -9,7 +9,7 @@ icon: "lucide/briefcase"
 card: "Real tasks from start to finish: a new API endpoint, login and permissions, file imports."
 ---
 
-# Case Studies
+# Case studies
 
 You have a task at work and you're not sure where to start. Each case study takes one real task, like "test this new API endpoint by Friday", and walks it from the first hour to the final report. You get a plan you can copy, scripts that run against **your own app**, and a report template.
 

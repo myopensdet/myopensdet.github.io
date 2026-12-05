@@ -9,10 +9,10 @@ tags:
 nav_title: "Playwright locators"
 order: 40
 summary: "get_by_role and friends, filters, actions and expect checks."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Playwright Locators Cheat Sheet (Python): Find, Act and Check
+# Playwright locators cheat sheet (Python)
 
 --8<-- "modules/toolbox/cheat_sheets/templates/locators_cheat_sheet.md:3"
 

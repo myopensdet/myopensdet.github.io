@@ -9,24 +9,22 @@ tags:
 nav_title: "Programming for Testers"
 order: 20
 summary: "Just enough Python to write real tests: data, loops, functions, classes and files."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "start_here/python_for_testers"
 kind: "category"
 icon: "lucide/code"
 card: "Python for real test work: test data, results, files, errors and classes."
 ---
 
-# Python for Testers: Just Enough Python to Write Real Tests and Tools
+# Python for testers
 
 You don't need to be a software developer to write good tests, but you do need to read and write everyday Python. Tests are small programs. So are the helper scripts testers write all the time: summarise a test run, compare two API responses, check a CSV export. This topic teaches the Python that shows up in that work, and nothing that doesn't.
 
-!!! info "In plain words"
-    Learning Python for testing is like learning enough of a language to live in a new country. You don't need poetry. You need to read signs, ask for things, and understand the answer.
-    Every lesson here is one of those everyday sentences.
+Learning Python for testing is like learning enough of a language to live in a new country. You don't need poetry. You need to read signs, ask for things, and understand the answer.
+Every lesson here is one of those everyday sentences.
 
-!!! example "Your task"
-    The nightly test run saves its results as a JSON file. Every morning someone opens it and counts the failures by hand. Your lead asks: "Can you write a small script that tells us what failed, and which tests are slow?"
-    This page builds that script, and each lesson teaches one piece of it.
+The nightly test run saves its results as a JSON file. Every morning someone opens it and counts the failures by hand. Your lead asks: "Can you write a small script that tells us what failed, and which tests are slow?"
+This page builds that script, and each lesson teaches one piece of it.
 
 !!! note "Before you start"
     You need Python 3.11 or newer. If it isn't installed, see [Environment setup](../getting-started/environment-setup/index.md), or the official [Python downloads](https://www.python.org/downloads/) page.
@@ -48,7 +46,7 @@ Work through them in order if Python is new to you. Each one uses real test data
 10. [Virtual environments and pip](virtual-environments-and-pip.md): give every test project its own tools
 11. [Reading other people's code](reading-other-peoples-code.md): find your way around a test suite you didn't write
 
-## 1. Understand the ask
+## 1. What the morning summary needs
 
 | You ask | Your lead answers |
 | --- | --- |
@@ -57,7 +55,7 @@ Work through them in order if Python is new to you. Each one uses real test data
 | Who will run it? | The pipeline, and anyone on the team |
 | Does it need to stop the pipeline? | Yes: if something failed, it should end with an error code |
 
-## 2. Picture the system
+## 2. From a JSON file to a summary
 
 ```mermaid
 flowchart LR
@@ -67,11 +65,11 @@ flowchart LR
     S --> E["Exit code:<br/>0 all passed, 1 something failed"]
 ```
 
-## 3. Learn just enough
+## 3. The Python you need
 
 You need [dictionaries and lists](lists-tuples-sets-and-dictionaries.md) (the file is a list of tests), [loops](conditions-and-loops.md) (to count them), [JSON](json.md) (to read the file) and [functions](functions.md) (to keep it testable). Start with those four lessons if you're short of time.
 
-## 4. Get something running
+## 4. Look at the data first
 
 Look at the shape of the data first. Here's the start of the file:
 
@@ -86,15 +84,15 @@ Look at the shape of the data first. Here's the start of the file:
 
 A dictionary with a `"tests"` list, and each test is a dictionary with a name, an outcome and a time. Once you see the shape, the code almost writes itself: load it, loop over the tests, count.
 
-## 5. Decide what to put in
+## 5. Counts, failures, slow tests
 
 The lead asked for three things: counts, failures with their message, and the slowest tests. Skipped tests count too, so a skipped PayPal test isn't hidden. Keep the output short enough to read in ten seconds.
 
-## 6. Write a one-page plan
+## 6. A few lines at the top of the script
 
 For a small script, the plan is a few lines in the docstring at the top: what it does, how to run it, what the input looks like, and what the exit codes mean. The [run summary starter](#templates) shows that docstring.
 
-## 7. Build in small steps
+## 7. Load, count, then report
 
 Build it one piece at a time, running it after each step: load the file and print the number of tests; then count outcomes; then list failures; then the slowest tests. When it's done:
 
@@ -119,31 +117,34 @@ Slowest 3:
 
 It ends with exit code 1, because two tests failed. The pipeline sees that and marks the run red.
 
-## 8. Report and get feedback
+## 8. Share it in one line
 
 Share it with one line: "`python run_summary.py nightly_results.json` prints the summary, and fails the job if a test failed." Then watch what people ask for next ("can it post to the team channel?"). That's how small scripts grow into team tools.
 
-## 9. Keep learning on your own
+## 9. Next: real tests
 
 Next, go to the [pytest framework](../automation-testing/pytest/index.md) topic, where you'll write real tests with the Python from here. The official [Python tutorial](https://docs.python.org/3/tutorial/index.html) is excellent when you want more depth on any lesson.
 
-!!! tip "How an experienced SDET thinks about this"
-    - Look at the data before writing code. Print it, read its shape, then decide.
-    - Run your code after every few lines. Small steps mean small mistakes.
-    - Put the work in functions, so a test can check them without running the whole script.
-    - Copy the error message into a search engine exactly. Someone has had it before.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - Copying code you don't understand, and changing it until it seems to work.
-    - Installing packages without a virtual environment.
-    - Scripts that only print, and never return an exit code, so the pipeline can't tell if they failed.
-    - Real passwords or tokens typed into a script.
+- Look at the data before writing code. Print it, read its shape, then decide.
+- Run your code after every few lines. Small steps mean small mistakes.
+- Put the work in functions, so a test can check them without running the whole script.
+- Copy the error message into a search engine exactly. Someone has had it before.
 
-!!! question "Stuck? Try this"
-    - **You don't understand an error.** Read the last line of the traceback first: it says what went wrong. The line above it says where. See [Errors and exceptions](exception-handling.md).
-    - **You don't know what a value is.** Print it, and its type: `print(repr(value), type(value))`. Most beginner bugs are a value that isn't what you thought.
-    - **The code is too big to understand.** Copy the smallest part into a new file and run that alone.
-    - **You've tried for 30 minutes.** Ask for help, with the code, the exact error, and what you've already tried. See [When to ask for help](../working-as-a-qa/learning-a-new-area/when-to-ask-for-help.md).
+Warning signs to look for:
+
+- Copying code you don't understand, and changing it until it seems to work.
+- Installing packages without a virtual environment.
+- Scripts that only print, and never return an exit code, so the pipeline can't tell if they failed.
+- Real passwords or tokens typed into a script.
+
+## If you get stuck
+
+- **You don't understand an error.** Read the last line of the traceback first: it says what went wrong. The line above it says where. See [Errors and exceptions](exception-handling.md).
+- **You don't know what a value is.** Print it, and its type: `print(repr(value), type(value))`. Most beginner bugs are a value that isn't what you thought.
+- **The code is too big to understand.** Copy the smallest part into a new file and run that alone.
+- **You've tried for 30 minutes.** Ask for help, with the code, the exact error, and what you've already tried. See [When to ask for help](../working-as-a-qa/learning-a-new-area/when-to-ask-for-help.md).
 
 ## Templates
 

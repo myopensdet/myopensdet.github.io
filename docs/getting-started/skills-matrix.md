@@ -7,19 +7,18 @@ tags:
   - Getting started
 hide:
   - progress
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "Skills Matrix"
 order: 30
 summary: "Every SDET skill, grouped by area. Tick what you know and find your next lesson."
 ---
 
-# SDET Skills Matrix: Every Testing Skill in One Checklist
+# SDET skills matrix
 
 This page lists every skill SDETs use at work, grouped by area, with a link to the lesson that teaches it.
 
-!!! info "In plain words"
-    Think of this page as a map of a big city. Each area has its own streets to learn.
-    You tick the ones you already have, and the empty boxes show you where to go next.
+Think of this page as a map of a big city. Each area has its own streets to learn.
+You tick the ones you already have, and the empty boxes show you where to go next.
 
 !!! note "Before you start"
     You don't need to know anything to use this page.

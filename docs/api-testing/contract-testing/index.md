@@ -9,16 +9,15 @@ tags:
 nav_title: "Contract testing"
 order: 910
 summary: "Catch breaking API changes between teams before release, with Pact."
-updated: "2026-11-24"
+updated: "2026-12-05"
 code: "advanced_testing/contract_testing"
 ---
 
-# Contract Testing With Pact: Catch Breaking API Changes Between Teams
+# Contract testing with Pact
 
 Two teams, two services. The orders team calls the stock team's API. The orders team's tests use a fake stock service, so they're fast and stable. Then the stock team renames one field. Their tests pass, because they changed their tests too. The orders team's tests pass, because the fake didn't change. Production breaks. A **contract test** closes that gap. The consumer's tests write down exactly what it needs, and the provider checks every change against that list.
 
-!!! example "The problem"
-    **Your lead:** "Stock renamed `price_cents` to `price` last sprint. Every test was green, and checkout showed £0.00 for an hour. The two teams test separately, and an end-to-end test of everything takes 40 minutes. How do we catch this in minutes, before release?"
+**Your lead:** "Stock renamed `price_cents` to `price` last sprint. Every test was green, and checkout showed £0.00 for an hour. The two teams test separately, and an end-to-end test of everything takes 40 minutes. How do we catch this in minutes, before release?"
 
 ## Step 1: See how a contract test works
 

@@ -8,33 +8,15 @@ tags:
 nav_title: "The test levels"
 order: 10
 summary: "Unit, integration, API, UI and end-to-end tests, with one rule tested at each."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Test Levels Explained: Unit, Integration, API, UI and End-to-End Tests
+# Test levels explained
 
 People talk about "unit tests", "API tests" and "end-to-end tests" as if everyone knows what they mean. Often they don't, and two people use the same word for different things. This lesson takes one small shop and tests it at every level, so you can see the difference for yourself.
 
-!!! note "Before you start"
-    You should know what an automated test is. If not, read [What an SDET does](../fundamentals/what-an-sdet-does.md) first.
-    To run the examples, you need Python, plus `pip install pytest fastapi httpx2`. You can also just read along: every output is on the page.
-
-## What you will learn
-
-- What each of the five levels checks
-- How fast each level is, with real timings
-- What one level catches that another misses
-- How to sort tests into folders by level
-
-## Why this matters at work
-
-When a teammate says "we need more tests", the next question is always "what kind?" If you know the levels, you can answer that properly, and you can read any test suite and understand what it protects. You will also stop writing slow browser tests for things a tiny unit test could check.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a restaurant. You can taste one sauce on its own (unit). You can taste the sauce on the pasta (integration). You can check the kitchen hands out the right dish for each order slip (API). You can sit at a table and order like a guest (UI). And you can do the whole evening: book, eat, pay and leave (end-to-end).
-    Each check is useful. But you wouldn't book a full dinner every time you change the salt in the sauce.
+Think of a restaurant. You can taste one sauce on its own (unit). You can taste the sauce on the pasta (integration). You can check the kitchen hands out the right dish for each order slip (API). You can sit at a table and order like a guest (UI). And you can do the whole evening: book, eat, pay and leave (end-to-end).
+Each check is useful. But you wouldn't book a full dinner every time you change the salt in the sauce.
 
 ```mermaid
 flowchart TB
@@ -46,7 +28,13 @@ flowchart TB
     E2E --- UI --- API --- INT --- UNIT
 ```
 
-## Step by step
+When a teammate says "we need more tests", the next question is always "what kind?" If you know the levels, you can answer that properly, and you can read any test suite and understand what it protects. You will also stop writing slow browser tests for things a tiny unit test could check.
+
+!!! note "Before you start"
+    You should know what an automated test is. If not, read [What an SDET does](../fundamentals/what-an-sdet-does.md) first.
+    To run the examples, you need Python, plus `pip install pytest fastapi httpx2`. You can also just read along: every output is on the page.
+
+## From one function to the whole app
 
 Our example is a tiny shop with one important rule: orders of $50.00 or more ship free, and a coupon `SAVE10` takes 10% off. Money is in cents, so 5000 means $50.00. The shop has three files: the money rules, a cart that uses them, and a small web API.
 
@@ -162,25 +150,18 @@ Our example is a tiny shop with one important rule: orders of $50.00 or more shi
     12 passed, 1 deselected in 0.13s
     ```
 
-    !!! success "Check: you should now be able to"
-        Name the five levels, say what each checks, and explain why the integration test caught a bug that seven unit tests missed.
-
 ## When it goes wrong
 
 - **A test is hard to place.** Ask what it needs to run. Only code: unit. Several of your classes, or a database: integration. A running app and a URL: API. A browser: UI. A full system with real services: end-to-end.
 - **The same detail is tested at three levels.** Keep the lowest one that really catches the bug, and delete the others once you are sure. Duplicates make every change three times more expensive.
 - **People argue about names.** Some teams say "component test" for unit, or "system test" for end-to-end. Don't fight about words. Agree on one list for your team and write it in the README.
 
-## Common mistakes
+- **Testing money rules through the browser.** It is slow, and the test breaks when the page changes. Test rules in unit tests.
+- **Only unit tests.** They can't see wiring mistakes, like the one in step 3. You need a few tests of the parts together.
+- **Calling every automated test "end-to-end".** Name the level properly. It changes how you run it and how you fix it.
 
-!!! warning "Common mistakes"
-    - **Testing money rules through the browser.** It is slow, and the test breaks when the page changes. Test rules in unit tests.
-    - **Only unit tests.** They can't see wiring mistakes, like the one in step 3. You need a few tests of the parts together.
-    - **Calling every automated test "end-to-end".** Name the level properly. It changes how you run it and how you fix it.
-
-!!! failure "If you see this error"
-    **`ModuleNotFoundError: No module named 'shop'`**
-    Python can't find the example code. Run the tests from the folder that contains both `shop/` and `tests/`, and use `python -m pytest` instead of `pytest`. The `python -m` part adds the current folder to the places Python looks.
+**`ModuleNotFoundError: No module named 'shop'`**
+Python can't find the example code. Run the tests from the folder that contains both `shop/` and `tests/`, and use `python -m pytest` instead of `pytest`. The `python -m` part adds the current folder to the places Python looks.
 
 ## Try it yourself
 

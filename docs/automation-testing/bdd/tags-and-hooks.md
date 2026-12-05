@@ -8,32 +8,21 @@ tags:
 nav_title: "Tags and hooks"
 order: 50
 summary: "Pick scenarios with tags; set up and clean up with hooks."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Tags and Hooks in behave and pytest-bdd
+# Tags and hooks in behave and pytest-bdd
 
 **Tags** are labels on scenarios, like `@smoke`. They choose what runs: the five smoke scenarios on every change, everything at night. **Hooks** are code that runs around the scenarios: start the app before everything, give every scenario a fresh cart, take a screenshot when a step fails. Here the two tools differ most, so this lesson shows them side by side.
+
+Tags are coloured stickers on folders: "run the red ones first". Hooks are the opening and closing routine of a shop: unlock and switch on before the first customer, tidy after each one, lock up at night.
+
+A suite with no tags runs everything or nothing. A suite with no hooks repeats setup in every step, leaks state between scenarios, and leaves nothing to look at when a UI test fails at night.
 
 !!! note "Before you start"
     Read [step definitions](step-definitions.md) and [Fixtures and conftest](../pytest/fixtures-and-conftest.md).
 
-## What you will learn
-
-- How to tag scenarios and run only some of them
-- How each tool handles a scenario that fails because of a known bug
-- behave's hooks in `environment.py`, and pytest-bdd's fixtures and hooks
-
-## Why this matters at work
-
-A suite with no tags runs everything or nothing. A suite with no hooks repeats setup in every step, leaks state between scenarios, and leaves nothing to look at when a UI test fails at night.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Tags are coloured stickers on folders: "run the red ones first". Hooks are the opening and closing routine of a shop: unlock and switch on before the first customer, tidy after each one, lock up at night.
-
-## Step by step
+## Pick scenarios and run code around them
 
 1. **Tag scenarios.** In the feature files, `@smoke` is on "One book" and "SAVE10 takes 10% off". `@known_bug` is on the scenario that fails because of the planted bug, with the bug id in its description.
 
@@ -136,9 +125,6 @@ A suite with no tags runs everything or nothing. A suite with no hooks repeats s
         - `pytest_bdd_step_error` is a pytest-bdd hook: it runs when a step fails, and takes the screenshot.
         - `pytest_bdd_apply_tag` turns tags into markers.
 
-    !!! success "Check: you should now be able to"
-        Tag scenarios and run a subset, handle a known bug in each tool, and set up and clean up with hooks.
-
 ## When it goes wrong
 
 - **pytest-bdd stops before running anything.** A new tag `@wip` that isn't listed in `pytest.ini`:
@@ -160,16 +146,12 @@ A suite with no tags runs everything or nothing. A suite with no hooks repeats s
     The second one is noise. Clean-up hooks must close only what was started: the template now sets every attribute first in `before_all`, and checks each one in `after_all`.
 - **A failed UI scenario has no screenshot.** The hook ran after the page was closed. Take the screenshot before closing, as the template does.
 
-## Common mistakes
+- **Tags for everything.** `@cart @coupon @regression @sprint42`: nobody keeps them up to date. A few tags with clear meanings.
+- **Deleting a failing scenario because it's a known bug.** Tag it, and link the bug. When the bug is fixed, you'll know.
+- **Setup in steps that every scenario repeats.** If every scenario needs it and it isn't part of the behaviour, it's a hook.
 
-!!! warning "Common mistakes"
-    - **Tags for everything.** `@cart @coupon @regression @sprint42`: nobody keeps them up to date. A few tags with clear meanings.
-    - **Deleting a failing scenario because it's a known bug.** Tag it, and link the bug. When the bug is fixed, you'll know.
-    - **Setup in steps that every scenario repeats.** If every scenario needs it and it isn't part of the behaviour, it's a hook.
-
-!!! failure "If you see this error"
-    **`0 scenarios passed, 0 failed, 9 skipped`**
-    behave ran nothing: a `default_tags` or `--tags` expression matches no scenario. This one was `--tags=@known-bug`. Check the spelling: `@known_bug` and `@known-bug` are different tags.
+**`0 scenarios passed, 0 failed, 9 skipped`**
+behave ran nothing: a `default_tags` or `--tags` expression matches no scenario. This one was `--tags=@known-bug`. Check the spelling: `@known_bug` and `@known-bug` are different tags.
 
 ## Try it yourself
 

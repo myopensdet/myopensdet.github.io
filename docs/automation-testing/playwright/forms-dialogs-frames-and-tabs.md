@@ -8,33 +8,21 @@ tags:
 nav_title: "Forms, dialogs, frames and tabs"
 order: 50
 summary: "Selects, radios, checkboxes, confirm dialogs, iframes and new tabs."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Forms, Dialogs, Iframes and New Tabs in Playwright
+# Forms, dialogs, iframes and new tabs in Playwright
 
 A checkout page has everything that makes UI tests hard. It has a form with a dropdown and radio buttons. The card field lives inside an **iframe**: another page shown inside this one. The terms link opens a **new tab**. And the cart page asks a **confirm dialog** before it empties the cart. Each needs one specific move in Playwright. Without it, the test waits and times out, or does nothing and fails later.
+
+An iframe is a picture frame on the wall with another room's window in it: to touch something in there, you first reach through the frame. A dialog is a doorbell: someone must answer it, or it's ignored. A new tab is a second door that opens: you have to notice it opened, then walk through.
+
+Payment forms are almost always in an iframe from the payment provider. "Are you sure?" dialogs guard every delete. Terms, help and invoices open in new tabs. UI suites often fail at these steps with a timeout, and nobody knows why. Each one needs one move, and this page shows it.
 
 !!! note "Before you start"
     Read [Page Object Model](page-object-model.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- How to fill text fields, choose from a select, and check radio buttons and checkboxes
-- How to answer confirm and alert dialogs
-- How to reach a field inside an iframe
-- How to catch a new tab and check it
-
-## Why this matters at work
-
-Payment forms are almost always in an iframe from the payment provider. "Are you sure?" dialogs guard every delete. Terms, help and invoices open in new tabs. UI suites often fail at these steps with a timeout, and nobody knows why. Each one needs one move, and this page shows it.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    An iframe is a picture frame on the wall with another room's window in it: to touch something in there, you first reach through the frame. A dialog is a doorbell: someone must answer it, or it's ignored. A new tab is a second door that opens: you have to notice it opened, then walk through.
-
-## Step by step
+## Get through checkout
 
 1. **Read the checkout page object.** `pages/checkout_page.py`:
 
@@ -101,9 +89,6 @@ Payment forms are almost always in an iframe from the payment provider. "Are you
 
     68.98 is the cart (63.99) plus express delivery (4.99).
 
-    !!! success "Check: you should now be able to"
-        Fill text fields, selects, radios and checkboxes; answer a confirm dialog both ways; fill a field inside an iframe; and check a page opened in a new tab.
-
 ## When it goes wrong
 
 - **The dialog wasn't answered.** With no handler, Playwright dismisses dialogs by itself: the same as clicking Cancel. The cart stays full, and the next check fails, far from the cause:
@@ -139,17 +124,13 @@ Payment forms are almost always in an iframe from the payment provider. "Are you
     The heading is in the other tab. Use `expect_page()` around the click.
 - **The option isn't in the select.** `select_option("France")` when the list has no France waits, then times out, and its call log says `did not find some options`.
 
-## Common mistakes
+- **Setting the dialog handler after the click.** The dialog is already gone. Handler first, then click.
+- **`click()` on a checkbox to tick it.** If it's already ticked, that unticks it. Use `check()`.
+- **Real card numbers in tests.** Use the test card numbers your payment provider publishes, never a real one.
+- **Switching to the new tab and forgetting the old one.** Both are open; check the one you mean.
 
-!!! warning "Common mistakes"
-    - **Setting the dialog handler after the click.** The dialog is already gone. Handler first, then click.
-    - **`click()` on a checkbox to tick it.** If it's already ticked, that unticks it. Use `check()`.
-    - **Real card numbers in tests.** Use the test card numbers your payment provider publishes, never a real one.
-    - **Switching to the new tab and forgetting the old one.** Both are open; check the one you mean.
-
-!!! failure "If you see this error"
-    **`Locator.select_option: Timeout 3000ms exceeded.`** with **`did not find some options`** in the call log
-    The text you asked for isn't one of the options. Compare it with the option labels on the page, or use the option's `value`.
+**`Locator.select_option: Timeout 3000ms exceeded.`** with **`did not find some options`** in the call log
+The text you asked for isn't one of the options. Compare it with the option labels on the page, or use the option's `value`.
 
 ## Try it yourself
 

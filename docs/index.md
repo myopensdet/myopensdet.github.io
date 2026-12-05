@@ -311,16 +311,14 @@ Instead of clicking through an app by hand every day, an SDET writes small progr
 
 You don't need any coding experience to start here. Every lesson explains one idea at a time, shows you exactly what to type, and shows you what you should see.
 
-## How every lesson works
+## How the lessons work
 
-Every lesson follows the same pattern, so you always know what comes next.
+Each lesson starts with the idea in a few plain sentences. Then you build it, step by step. On every lesson you get:
 
-1. **The idea in plain words**, with a diagram that shows how it works.
-2. **Real test code** that runs, with the output it really prints.
-3. **Line by line**: what each part does and why.
-4. **In a real QA project**: where you will use it at work.
-5. **Your task**: a small exercise, with the answer hidden until you want it.
-6. **When it goes wrong**: the errors people hit, and how to fix them.
+- **Code that runs**, with the output it really printed.
+- **The errors people hit**, word for word, and how to fix them.
+- **An exercise**, with the answer hidden until you want it.
+- **Links to the official docs**, to go deeper.
 
 ## Why I made this
 

@@ -8,33 +8,21 @@ tags:
 nav_title: "pytest.ini"
 order: 60
 summary: "The settings file, line by line, and how to check what's in use."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# pytest.ini: The Settings File, Line by Line
+# pytest.ini
 
 `pytest.ini` holds the settings that every run should use: where the tests are, where the code is, which options are always on, and which markers exist. With it, `python -m pytest` does the right thing for everyone, the same way, without a long command. This lesson goes through the example project's file line by line.
+
+`pytest.ini` is the settings menu of a phone, saved once. You don't choose the language and the ringtone every time you make a call.
+
+When the options live in people's heads, everyone runs the tests differently, and results differ. When they live in `pytest.ini`, the pipeline and every laptop run the same thing. It's also the first file to read in a project you've just joined.
 
 !!! note "Before you start"
     Read [Markers](markers.md) first. Run the commands from `examples/shop_project`.
 
-## What you will learn
-
-- What each line of a typical `pytest.ini` does
-- How pytest finds the settings file, and why you run from its folder
-- How to check which tests would run, without running them
-- Where else pytest settings can live
-
-## Why this matters at work
-
-When the options live in people's heads, everyone runs the tests differently, and results differ. When they live in `pytest.ini`, the pipeline and every laptop run the same thing. It's also the first file to read in a project you've just joined.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    `pytest.ini` is the settings menu of a phone, saved once. You don't choose the language and the ringtone every time you make a call.
-
-## Step by step
+## The file, one line at a time
 
 1. **Read the file.**
 
@@ -72,9 +60,6 @@ When the options live in people's heads, everyone runs the tests differently, an
 
 9. **Know where settings can live.** pytest looks for its settings in `pytest.ini`, `pyproject.toml` (under `[tool.pytest.ini_options]`), `tox.ini` or `setup.cfg`, starting from the folders of the paths you give it and moving up. The first one it finds wins, and its folder becomes the rootdir. The header of a normal run shows which one: `configfile: pytest.ini`. One settings file per project avoids surprises.
 
-    !!! success "Check: you should now be able to"
-        Explain each line of a `pytest.ini`, check which tests would run with `--co`, and find which settings file pytest is using.
-
 ## When it goes wrong
 
 - **pytest ignores your settings.** You ran it from another folder, or another settings file higher up was found first. Look at the `rootdir:` and `configfile:` lines at the top of a normal run.
@@ -82,16 +67,12 @@ When the options live in people's heads, everyone runs the tests differently, an
 - **`-m` on the command line doesn't add to the one in `addopts`.** That's how it works: the last `-m` wins. If you want both, write them together: `-m "smoke and not api"`.
 - **Tests from a `venv` or `node_modules` folder are collected.** Set `testpaths`, so pytest only looks where your tests are.
 
-## Common mistakes
+- **Forgetting `[pytest]`.** Then the file is ignored, quietly.
+- **Settings in two files.** `pytest.ini` and `pyproject.toml` both with settings confuse everyone. Pick one.
+- **A huge `addopts`.** Keep options that every run needs. Put the rest in the README.
 
-!!! warning "Common mistakes"
-    - **Forgetting `[pytest]`.** Then the file is ignored, quietly.
-    - **Settings in two files.** `pytest.ini` and `pyproject.toml` both with settings confuse everyone. Pick one.
-    - **A huge `addopts`.** Keep options that every run needs. Put the rest in the README.
-
-!!! failure "If you see this error"
-    **`python -m pytest: error: unrecognized arguments: --strict-marker`**
-    An option in `addopts` or on the command line is misspelled (`--strict-marker` instead of `--strict-markers`), or belongs to a plugin that isn't installed. Fix the spelling, or install the plugin.
+**`python -m pytest: error: unrecognized arguments: --strict-marker`**
+An option in `addopts` or on the command line is misspelled (`--strict-marker` instead of `--strict-markers`), or belongs to a plugin that isn't installed. Fix the spelling, or install the plugin.
 
 ## Try it yourself
 

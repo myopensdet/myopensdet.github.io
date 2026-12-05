@@ -8,33 +8,21 @@ tags:
 nav_title: "HTML reports with pytest-html"
 order: 20
 summary: "One HTML file per run that anyone can open."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# HTML Test Reports With pytest-html
+# HTML test reports with pytest-html
 
 pytest's terminal output is for the person who ran the tests. Everyone else needs something they can open: a page with what passed and failed, the error of each failure, and the logs. **pytest-html** writes that page after every run, as one HTML file you can attach to a ticket, a chat or a pipeline run. It takes one line in `pytest.ini`.
+
+The terminal output is your own rough notes during an exam. The HTML report is the clean results sheet you hand to the teacher: every question, right or wrong, and your working for the wrong ones.
+
+"Can you send me the results?" is asked after every test run. A screenshot of a terminal doesn't answer it, and a 2,000-line console log doesn't either. One HTML file does: anyone can open it, filter it to failures, and read the error and the logs, without Python installed.
 
 !!! note "Before you start"
     Read [logging in tests](logging-in-tests.md). Have the [template project](index.md#templates) installed: `requirements.txt` includes `pytest-html==4.2.0`.
 
-## What you will learn
-
-- How to make an HTML report on every run, as one file
-- What the report shows, and how to read a failure in it
-- How to change its title and add your own Environment rows
-- What to hide before you share a report
-
-## Why this matters at work
-
-"Can you send me the results?" is asked after every test run. A screenshot of a terminal doesn't answer it, and a 2,000-line console log doesn't either. One HTML file does: anyone can open it, filter it to failures, and read the error and the logs, without Python installed.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The terminal output is your own rough notes during an exam. The HTML report is the clean results sheet you hand to the teacher: every question, right or wrong, and your working for the wrong ones.
-
-## Step by step
+## Make a report you can share
 
 1. **Make it on every run.** In `pytest.ini`:
 
@@ -93,9 +81,6 @@ pytest's terminal output is for the person who ran the tests. Everyone else need
 
     With it in `conftest.py`, neither row is in the report. Test data is the other thing to check: the report holds whatever your tests and logs wrote, so keep secrets out of logs (see [screenshots and request logs](screenshots-and-request-logs.md)).
 
-    !!! success "Check: you should now be able to"
-        Make a self-contained HTML report on every run, filter it to failures, read a failure's error and logs, set its title and Environment rows, and remove rows before sharing it.
-
 ## When it goes wrong
 
 - **`pytest: error: unrecognized arguments: --html=reports/report.html --self-contained-html`.** pytest-html isn't installed in the Python that ran pytest. Activate the virtual environment, then `python -m pip install -r requirements.txt`.
@@ -103,16 +88,12 @@ pytest's terminal output is for the person who ran the tests. Everyone else need
 - **The report is huge.** Usually screenshots of every step, or logs at DEBUG of every test. Attach screenshots only to failures, and keep DEBUG in the log file.
 - **The report is from an old run.** Each run overwrites `reports/report.html`. In a pipeline, save the file from each run as that run's artifact.
 
-## Common mistakes
+- **Sending the terminal output instead of the report.** The report filters, folds and keeps the screenshots.
+- **Committing reports to Git.** They change every run and may hold test data. The template's `.gitignore` lists `reports/`.
+- **Sharing reports outside the team without looking at them.** Check the Environment table and the logs first.
 
-!!! warning "Common mistakes"
-    - **Sending the terminal output instead of the report.** The report filters, folds and keeps the screenshots.
-    - **Committing reports to Git.** They change every run and may hold test data. The template's `.gitignore` lists `reports/`.
-    - **Sharing reports outside the team without looking at them.** Check the Environment table and the logs first.
-
-!!! failure "If you see this error"
-    **`PermissionError: [Errno 13] Permission denied: '.../reports/report.html'`**, at the end of the run
-    The tests ran, but the report can't be written: the folder is read-only, or (on Windows) another program has the file open and locked. Close it, or write somewhere else with `--html=other/report.html`. Without `--self-contained-html`, the same error names `assets` and comes before any test runs.
+**`PermissionError: [Errno 13] Permission denied: '.../reports/report.html'`**, at the end of the run
+The tests ran, but the report can't be written: the folder is read-only, or (on Windows) another program has the file open and locked. Close it, or write somewhere else with `--html=other/report.html`. Without `--self-contained-html`, the same error names `assets` and comes before any test runs.
 
 ## Try it yourself
 

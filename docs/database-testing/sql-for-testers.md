@@ -7,33 +7,21 @@ tags:
 nav_title: "SQL for testers"
 order: 10
 summary: "Read, filter, sort and count rows: the queries you'll type every day."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# SQL for Testers: SELECT, WHERE, ORDER BY and COUNT
+# SQL for testers
 
 The app says "Order placed". Was it saved, with the right total, for the right customer? The only way to know is to look in the database, and you look with **SQL** (Structured Query Language). A tester needs a small part of SQL, and uses it every day: read rows, filter them, sort them, count them.
 
-!!! note "Before you start"
-    You need a PostgreSQL database with the bookshop tables. The [topic page](index.md#4-get-something-running) shows how to start one in Docker and load the tables in two commands.
-
-## What you will learn
-
-- How tables, rows and columns fit together
-- `SELECT`, `WHERE`, `ORDER BY` and `LIMIT`
-- `COUNT`, `SUM` and other totals
-- Why `NULL` needs `IS NULL`, not `= NULL`
-
-## Why this matters at work
+A database is a set of spreadsheets that know about each other. Each table is one sheet, each row is one line, and each column has one kind of value. SQL is how you ask: "show me these columns, from this sheet, only the lines where this is true".
 
 Bug reports get better when you can say "order 3 is saved with status `new` and total 15.00" instead of "the order looks wrong". Checking the database also finds bugs the screen hides: a rounding error, a missing row, a wrong status.
 
-## The idea in plain words
+!!! note "Before you start"
+    You need a PostgreSQL database with the bookshop tables. The [topic page](index.md#4-start-a-throwaway-database) shows how to start one in Docker and load the tables in two commands.
 
-!!! info "In plain words"
-    A database is a set of spreadsheets that know about each other. Each table is one sheet, each row is one line, and each column has one kind of value. SQL is how you ask: "show me these columns, from this sheet, only the lines where this is true".
-
-## Step by step
+## Your first queries
 
 1. **Open a SQL prompt.** With the Docker database from the topic page:
 
@@ -131,9 +119,6 @@ Bug reports get better when you can say "order 3 is saved with status `new` and 
 
     Both answer 0 right now, because nothing has changed status yet. The [triggers lesson](procedures-and-triggers.md) adds rows here. Once a row with no `old_status` exists, the first query still says 0, and only the second finds it.
 
-    !!! success "Check: you should now be able to"
-        Read the columns you need from a table, filter, sort, take the first few rows, and count them.
-
 ## When it goes wrong
 
 - **`ERROR:  column "Paid" does not exist`** from `WHERE status = "Paid"`. You used double quotes. In SQL, `'paid'` is text and `"paid"` is a column name. Use single quotes for values.
@@ -141,21 +126,17 @@ Bug reports get better when you can say "order 3 is saved with status `new` and 
 - **The row is there, but `WHERE email = 'Arshad@example.com'` finds nothing.** Text comparison is case-sensitive. Use `WHERE LOWER(email) = LOWER('Arshad@example.com')`, and ask whether the app should save emails in lower case.
 - **The numbers look rounded.** Money should be a `numeric` column, never `real` or `double precision`. Check with `\d orders`. A float column is a bug to report.
 
-## Common mistakes
+- **Comparing with `= NULL`.** Use `IS NULL` and `IS NOT NULL`.
+- **No `ORDER BY` in a test.** The order of rows isn't promised.
+- **Running `UPDATE` or `DELETE` by hand on a shared database without a `WHERE`.** It changes every row. Run the same `WHERE` as a `SELECT` first.
 
-!!! warning "Common mistakes"
-    - **Comparing with `= NULL`.** Use `IS NULL` and `IS NOT NULL`.
-    - **No `ORDER BY` in a test.** The order of rows isn't promised.
-    - **Running `UPDATE` or `DELETE` by hand on a shared database without a `WHERE`.** It changes every row. Run the same `WHERE` as a `SELECT` first.
+```text
+ERROR:  syntax error at or near "FROM"
+LINE 1: SELECT id, title, FROM books;
+                          ^
+```
 
-!!! failure "If you see this error"
-    ```text
-    ERROR:  syntax error at or near "FROM"
-    LINE 1: SELECT id, title, FROM books;
-                              ^
-    ```
-
-    Usually a comma before `FROM`. The `^` points at the word right after the mistake. Remove the last comma in the column list.
+Usually a comma before `FROM`. The `^` points at the word right after the mistake. Remove the last comma in the column list.
 
 ## Try it yourself
 

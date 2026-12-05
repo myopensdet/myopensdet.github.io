@@ -9,36 +9,23 @@ tags:
 nav_title: "Environment setup"
 order: 20
 summary: "Install Python, VS Code and Docker, and run your first tests."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Environment Setup: Python, VS Code and Docker for Test Automation
+# Environment setup
 
 Every lesson on this site runs real code on your computer. This page gets your computer ready, once: **Python 3.13** to run tests, **VS Code** to edit them, **Git** to fetch projects, and **Docker** to run the practice databases and the Practice App. At the end you download the files for one topic and run its tests. If you can do that, you can do every lesson.
+
+Before cooking, you set up the kitchen: a cooker (Python), a worktop (VS Code), a fridge with the ingredients (Docker runs the databases), and a recipe card for each dish (`requirements.txt`). You set up the kitchen once. After that, each new recipe only takes a minute to start.
+
+On your first day in a test team, someone hands you a project and says "get the tests running". The steps are always the same as here: the right Python, a virtual environment, `pip install -r requirements.txt`, Docker for the services, then run. Most "the tests don't work on my machine" problems are a step from this page done differently. Do it right once, and you'll know how to check it every time.
 
 !!! note "Before you start"
     - About an hour, and permission to install programs on your computer. On a work laptop, IT may need to do some of it.
     - About 10 GB of free disk space. Most of it is for Docker.
     - No coding experience. Type each command exactly as shown, then compare what you see with the box under it.
 
-## What you will learn
-
-- How to open a terminal and type a command
-- How to install Python 3.13, and how to check you're really using it
-- How to install VS Code, Git and Docker, and check each one works
-- How to download a topic's files, make a virtual environment, and run its tests
-- What to do when nothing can be installed: GitHub Codespaces
-
-## Why this matters at work
-
-On your first day in a test team, someone hands you a project and says "get the tests running". The steps are always the same as here: the right Python, a virtual environment, `pip install -r requirements.txt`, Docker for the services, then run. Most "the tests don't work on my machine" problems are a step from this page done differently. Do it right once, and you'll know how to check it every time.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before cooking, you set up the kitchen: a cooker (Python), a worktop (VS Code), a fridge with the ingredients (Docker runs the databases), and a recipe card for each dish (`requirements.txt`). You set up the kitchen once. After that, each new recipe only takes a minute to start.
-
-## Step by step
+## Install and check
 
 ### 1. Open a terminal
 
@@ -259,9 +246,6 @@ If you can't install programs, for example on a locked work laptop, use **GitHub
 
 GitHub gives free accounts a monthly allowance of Codespaces hours. Stop the codespace when you're done, so it doesn't use them up.
 
-!!! success "Check: you should now be able to"
-    Open a terminal, check your Python is 3.13, run Docker's test container, get a topic's files, make a virtual environment with 3.13, install its `requirements.txt`, and see `3 passed`.
-
 ## When it goes wrong
 
 - **`pip` can't find a version.** You made the virtual environment with an old Python. With macOS's own Python 3.9:
@@ -277,17 +261,13 @@ GitHub gives free accounts a monthly allowance of Codespaces hours. Stop the cod
 - **PowerShell says running scripts is disabled.** Windows blocks the activate script by default. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then activate again.
 - **`BrowserType.launch: Executable doesn't exist at ...`** in a web page test. The browser isn't downloaded yet. Run `python -m playwright install chromium` in the virtual environment.
 
-## Common mistakes
+- **Installing packages with no virtual environment on.** They go into the system's Python, or pip refuses. Look for `(.venv)` at the start of the prompt.
+- **Running commands from the wrong folder.** pip can't find `requirements.txt` (see below). `cd` into the project folder first.
+- **Copying the `.venv` folder to another computer or folder.** It only works where it was made. Make a new one and install from `requirements.txt`.
+- **Uninstalling or upgrading the system Python on macOS or Linux.** The system needs it. Install 3.13 next to it instead.
 
-!!! warning "Common mistakes"
-    - **Installing packages with no virtual environment on.** They go into the system's Python, or pip refuses. Look for `(.venv)` at the start of the prompt.
-    - **Running commands from the wrong folder.** pip can't find `requirements.txt` (see below). `cd` into the project folder first.
-    - **Copying the `.venv` folder to another computer or folder.** It only works where it was made. Make a new one and install from `requirements.txt`.
-    - **Uninstalling or upgrading the system Python on macOS or Linux.** The system needs it. Install 3.13 next to it instead.
-
-!!! failure "If you see this error"
-    **`ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'`**
-    You're in the wrong folder. Type `ls` (Windows: `dir`) to see what's here, and `cd` into the folder that has `requirements.txt`.
+**`ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements.txt'`**
+You're in the wrong folder. Type `ls` (Windows: `dir`) to see what's here, and `cd` into the folder that has `requirements.txt`.
 
 ## Try it yourself
 

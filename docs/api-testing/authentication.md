@@ -8,17 +8,15 @@ tags:
 nav_title: "Authentication"
 order: 60
 summary: "API keys, Basic, Bearer tokens and OAuth2, and keeping secrets out of code."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# API Authentication: API Keys, Basic, Bearer Tokens and OAuth2
+# API authentication
 
 Most APIs want to know who is calling. Almost all of them use one of four ways: an **API key** in a header, **Basic auth** with a username and password, a **Bearer token** you got from a login, or **OAuth2**, where a separate server gives out tokens. Your tests must send the right one. They must also test what happens without it, because a missing login check is one of the worst bugs an API can have.
 
 !!! note "Before you start"
     Read [Headers and JSON](headers-and-json.md) first: every login travels in a header. The example file is `examples/auth_demo.py`. It needs the internet. The keys and passwords in it are fake, or the demo accounts that [httpbin](https://httpbin.org/) and [DummyJSON](https://dummyjson.com/docs/auth) publish for practice.
-
-## Why testers need this
 
 Login bugs are security bugs:
 
@@ -29,7 +27,7 @@ Login bugs are security bugs:
 
 And login code is where secrets leak: a token pasted into a test file, or printed in a CI log that the whole company can read.
 
-## How it works
+## How a token gets you in
 
 The Bearer token flow is the one you will meet most:
 
@@ -55,7 +53,7 @@ sequenceDiagram
 | Bearer token | `Authorization: Bearer <token>` after a login | Most web and mobile APIs |
 | OAuth2 | A token server gives a Bearer token | Service-to-service, "Log in with ..." |
 
-## The code
+## Log in four ways
 
 ```python title="examples/auth_demo.py"
 --8<-- "modules/core_automation/api_testing/examples/auth_demo.py"
@@ -74,8 +72,6 @@ Bearer     200 True | no token: 401
 Login      200 then /auth/me: 200 emilys
 Bad token  401 {'message': 'Invalid/Expired Token!'}
 ```
-
-## Line by line
 
 **API key.**
 
@@ -96,7 +92,7 @@ Bad token  401 {'message': 'Invalid/Expired Token!'}
 
 **Not every "token" is a Bearer token.** Restful-booker wants its token as a cookie, `Cookie: token=...`, as in [the HTTP methods lesson](http-methods.md). Always read the API's docs.
 
-## How it is used in a real QA project
+## Logging in once per run
 
 **Log in once per run, in a fixture.** Tokens expire, and logins are slow. A session-scoped pytest fixture logs in once, and every test uses the token. The [API project](index.md) does this, and skips with a clear message when the login is not set.
 
@@ -161,11 +157,9 @@ Write two pytest tests for DummyJSON's `/auth/me`:
 
     BASE = "https://dummyjson.com"
 
-
     def test_me_needs_a_login():
         response = requests.get(f"{BASE}/auth/me", timeout=15)
         assert response.status_code == 401
-
 
     def test_me_refuses_a_badly_shaped_header():
         login = {"username": "emilys", "password": "emilyspass", "expiresInMins": 5}

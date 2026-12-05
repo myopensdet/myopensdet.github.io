@@ -8,34 +8,22 @@ tags:
 nav_title: "Markers"
 order: 50
 summary: "Label tests as smoke, nightly or api, and choose which ones run."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Markers in pytest: Smoke, Nightly and API, and Choosing What Runs
+# Markers in pytest
 
 A **marker** is a label on a test: `@pytest.mark.smoke`. With `-m smoke`, only tests with that label run. Teams use markers to run a quick set on every push, a long set every night, and tests that need a server only when there is one. pytest also has built-in markers to skip a test, or to mark a known bug.
+
+Markers are coloured stickers on folders: red for urgent, blue for "end of month".
+When you're in a hurry, you grab only the red ones.
+
+A pipeline that runs every test on every push gets slow, and people stop waiting for it. Markers let the team decide: smoke tests in two minutes on every push, the full set at night, API tests on staging before a release. Same tests, different selections.
 
 !!! note "Before you start"
     Read [Tests and asserts](tests-and-asserts.md) first. Run the commands from `examples/shop_project`.
 
-## What you will learn
-
-- How to mark tests, and register markers in `pytest.ini`
-- How to choose what runs with `-m`
-- The built-in markers: `skip`, `skipif` and `xfail`
-- How `--strict-markers` catches typos
-
-## Why this matters at work
-
-A pipeline that runs every test on every push gets slow, and people stop waiting for it. Markers let the team decide: smoke tests in two minutes on every push, the full set at night, API tests on staging before a release. Same tests, different selections.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Markers are coloured stickers on folders: red for urgent, blue for "end of month".
-    When you're in a hurry, you grab only the red ones.
-
-## Step by step
+## Label tests and choose what runs
 
 1. **Register your markers.** In `pytest.ini`, each marker gets a line with a short description:
 
@@ -83,9 +71,6 @@ A pipeline that runs every test on every push gets slow, and people stop waiting
 
     That's the `typo_demo` folder. The example project has `--strict-markers` in `addopts`, so it's always on.
 
-    !!! success "Check: you should now be able to"
-        Register and use markers, run a selection with `-m`, skip a test with a reason, and mark a known bug with `xfail`.
-
 ## When it goes wrong
 
 - **`-m smoke` runs nothing.** No test has the marker, or it's spelled differently. `python -m pytest -m smoke --co -q` lists what would run.
@@ -93,16 +78,12 @@ A pipeline that runs every test on every push gets slow, and people stop waiting
 - **Many tests are skipped and nobody knows why.** Run with `-ra` and read the reasons. Skips without reasons, or with old ones, are hidden gaps in testing.
 - **An xfail test has been there for a year.** Check its bug. If it's "won't fix", maybe the test is wrong. If it's still open, ask about it in triage.
 
-## Common mistakes
+- **Using `skip` for a known bug.** Use `xfail` with the bug's ID, so you hear when it's fixed.
+- **Too many markers.** Three or four that the team really uses beat fifteen.
+- **Smoke tests that take ten minutes.** Smoke means fast. Keep it to the most important few.
 
-!!! warning "Common mistakes"
-    - **Using `skip` for a known bug.** Use `xfail` with the bug's ID, so you hear when it's fixed.
-    - **Too many markers.** Three or four that the team really uses beat fifteen.
-    - **Smoke tests that take ten minutes.** Smoke means fast. Keep it to the most important few.
-
-!!! failure "If you see this error"
-    **`[XPASS(strict)] BUG-123: refunds on day 30 refused`**
-    A test marked `xfail` passed, and `xfail_strict` turned that into a failure. Good news: the bug is probably fixed. Check it, then remove the `xfail` marker and close the bug.
+**`[XPASS(strict)] BUG-123: refunds on day 30 refused`**
+A test marked `xfail` passed, and `xfail_strict` turned that into a failure. Good news: the bug is probably fixed. Check it, then remove the `xfail` marker and close the bug.
 
 ## Try it yourself
 

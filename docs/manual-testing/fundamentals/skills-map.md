@@ -8,33 +8,15 @@ tags:
 nav_title: "Skills map"
 order: 30
 summary: "The seven skill areas of the job, and how to turn your gaps into a plan."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# SDET Skills Map: What the Job Needs, and How to Find Your Gaps
+# SDET skills map
 
 This lesson shows the seven areas of skill an SDET uses at work, what each one looks like in a real task, and how to turn your gaps into a plan.
 
-!!! note "Before you start"
-    Read [What an SDET does](what-an-sdet-does.md) first.
-    You don't need to install anything for this lesson.
-
-## What you will learn
-
-- The seven skill areas, and what each one looks like on a normal working day
-- How to tell a skill you have from a skill you have only read about
-- How to find your three most useful gaps
-- How to turn them into goals with proof
-
-## Why this matters at work
-
-"I want to get better at automation" is too big to act on, and too vague for your lead to help with. A short list of real skills, each tied to a task on your team, turns it into small steps. It also gives you something concrete to talk about in one-to-one meetings and interviews.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before a long trip, you check your car: tyres, oil, lights, fuel. You don't fix everything. You fix what matters most for this trip first.
-    A skills map works the same way. You check each area, then work on the gaps your next task needs.
+Before a long trip, you check your car: tyres, oil, lights, fuel. You don't fix everything. You fix what matters most for this trip first.
+A skills map works the same way. You check each area, then work on the gaps your next task needs.
 
 ```mermaid
 flowchart LR
@@ -44,7 +26,13 @@ flowchart LR
     D --> E["Check again<br/>in three months"]
 ```
 
-## Step by step
+"I want to get better at automation" is too big to act on, and too vague for your lead to help with. A short list of real skills, each tied to a task on your team, turns it into small steps. It also gives you something concrete to talk about in one-to-one meetings and interviews.
+
+!!! note "Before you start"
+    Read [What an SDET does](what-an-sdet-does.md) first.
+    You don't need to install anything for this lesson.
+
+## Check your skills and plan the gaps
 
 1. **Meet the seven areas.** Each row shows what the skill looks like in a real task.
 
@@ -78,14 +66,18 @@ flowchart LR
 
 5. **Check again in three months.** Open the Skills Matrix again and tick what you can now do. Your gaps change as your work changes. That is the point.
 
-    !!! success "Check: you should now have"
-        Three gaps tied to a real task, each written as a goal with proof you can show.
-
 ## When it goes wrong
 
 - **Every skill looks like a gap.** That feeling is normal when you start. Ignore the list for a moment and look only at your next task. Which one or two skills does it really need? Start there.
 - **You picked a skill but have no time to learn it.** Ask your lead for a real task that uses it. Learning on real work counts as work, and it sticks better than a weekend course.
 - **Three months pass and nothing changed.** Your goals were probably too big. Cut each one in half, and give it a proof you can finish in two weeks.
+
+- **Ticking what you have read about, not what you have done.** Be strict. An honest map is the only useful one.
+- **Picking gaps that look impressive.** Kubernetes can wait if your task this month is an API test.
+- **Trying to close every gap at once.** Three at a time is enough. Finishing one beats starting five.
+
+**Your ticks on the Skills Matrix are gone.**
+Ticks are saved only in the browser you used, on that computer. A private window, another browser, or clearing your browser's data starts empty. Use the same browser each time, or write your three gaps into your plan, where they can't disappear.
 
 ## The template
 
@@ -102,17 +94,6 @@ The goals go into the 30-60-90 day plan from the [topic page](index.md#templates
     1. Copy the file into your notes.
     2. Put your three gaps into "Days 1 to 30" or "Days 31 to 60", each with its proof.
     3. Agree it with your lead, and look at it together at each check-in.
-
-## Common mistakes
-
-!!! warning "Common mistakes"
-    - **Ticking what you have read about, not what you have done.** Be strict. An honest map is the only useful one.
-    - **Picking gaps that look impressive.** Kubernetes can wait if your task this month is an API test.
-    - **Trying to close every gap at once.** Three at a time is enough. Finishing one beats starting five.
-
-!!! failure "If you see this error"
-    **Your ticks on the Skills Matrix are gone.**
-    Ticks are saved only in the browser you used, on that computer. A private window, another browser, or clearing your browser's data starts empty. Use the same browser each time, or write your three gaps into your plan, where they can't disappear.
 
 ## Try it yourself
 

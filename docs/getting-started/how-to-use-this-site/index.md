@@ -7,34 +7,21 @@ tags:
 nav_title: "How to use this site"
 order: 10
 summary: "Pick a path, read a page, copy the files, track your progress, ask for help."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# How to Use This Site: Paths, Pages, Downloads and Help
+# How to use this site
 
 This site teaches the work of an SDET (a tester who writes code) through real tasks: "test this API", "check the order was saved", "set up BDD for the team". Every page shows exactly what to type and what you should see. Every topic comes with files you can download and use at work. This page shows how it all fits together, so you never wonder where to go next.
+
+The site is like a driving school with a good map. A learning path is the route from your first lesson to the motorway. The topic pages are the stops on the way. At each stop, someone sits next to you and says exactly what to do, and what you should see when you've done it.
+
+At work nobody hands you a course. You get a task, a deadline and a codebase you've never seen. The topic pages here are written the same way: they start from a manager's request and walk through how an experienced tester thinks it through, step by step. Learning this way also teaches you how to learn a new area fast, which you'll do for your whole career.
 
 !!! note "Before you start"
     Nothing. Read this page first, then [set up your computer](../environment-setup/index.md).
 
-## What you will learn
-
-- Where to start: a learning path, or the task you have today
-- How a topic page and a lesson are built, so you know where to look
-- What each kind of box on a page means
-- How to download a topic's files and run them
-- How to track your progress, and where to ask for help
-
-## Why this matters at work
-
-At work nobody hands you a course. You get a task, a deadline and a codebase you've never seen. The topic pages here are written the same way: they start from a manager's request and walk through how an experienced tester thinks it through, step by step. Learning this way also teaches you how to learn a new area fast, which you'll do for your whole career.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The site is like a driving school with a good map. A learning path is the route from your first lesson to the motorway. The topic pages are the stops on the way. At each stop, someone sits next to you and says exactly what to do, and what you should see when you've done it.
-
-## Step by step
+## Find your way around
 
 ### 1. Pick where to start
 
@@ -53,33 +40,27 @@ You don't have to go in order. Every page has a **Before you start** box that sa
 
 ### 2. Read a topic page
 
-A **topic** is one area of the work, like [API testing](../../api-testing/index.md). Its first page walks through one real task, always in the same order:
+A **topic** is one area of the work, like [API testing](../../api-testing/index.md). Its first page walks through one real task:
 
-1. **In plain words** and **Your task**: the idea in one everyday sentence, and the request from your manager.
+1. **The request**: the idea in one everyday sentence, and what your manager asks for.
 2. **Before you start**: what to read or install first.
 3. **Jump to what you need**: the topic's lessons, each one skill.
-4. **Nine sections**, the way an experienced tester handles any new task: understand the ask, picture the system (a diagram), learn just enough, get something running, decide what to put in, write a one-page plan, build in small steps, check it with your team, and keep learning.
-5. **How an experienced SDET thinks about this**, **Red flags** and **Stuck? Try this**: the habits, the warning signs, and the first things to try when it doesn't work.
+4. **Nine numbered sections**, the way an experienced tester handles any new task. They follow the [9-step playbook](../../working-as-a-qa/learning-a-new-area/index.md), and each one is named for that topic's task.
+5. **Habits and warning signs**, and **If you get stuck**: how experienced testers work here, and the first things to try when it doesn't work.
 6. **Templates**: the files to use at work, ready to copy, with a link to the whole folder on GitHub.
 7. **Official resources**: where to read more.
 
 ### 3. Read a lesson
 
-A **lesson** teaches one skill, like [writing step definitions](../../automation-testing/bdd/step-definitions.md). Lessons follow the same order, so you can find what you need quickly:
+A **lesson** teaches one skill, like [writing step definitions](../../automation-testing/bdd/step-definitions.md). It opens with the idea in a few plain sentences. Then you build it, one numbered step at a time, under a heading named for what you're doing, like "Call the API, then read the row".
+
+Near the end, most lessons have the same parts, so you know where to look:
 
 | Part | What it gives you |
 | --- | --- |
-| Before you start | What to read or install first, and the example file |
-| Why testers need this | A real situation at work where you need it |
-| How it works | The idea, with a diagram |
-| The code | Real code, how to run it, and its real output |
-| Line by line | What the important lines do |
-| How it is used in a real QA project | Where you'll use it at work |
-| Your task | An exercise, with the answer folded away |
-| When it goes wrong | Real error messages, and how to fix each one |
+| When it goes wrong | Real error messages, the usual mistakes, and how to fix each one |
+| Try it yourself, or Your task | An exercise, with the answer folded away |
 | References | The official documentation |
-
-Some older lessons still use slightly different headings, such as "Step by step" and "Try it yourself". They are being moved to this layout one category at a time.
 
 When you finish a lesson, click **Mark this lesson as done** at the end.
 
@@ -88,11 +69,7 @@ When you finish a lesson, click **Mark this lesson as done** at the end.
 | Box | Means |
 | --- | --- |
 | **Before you start** | Read or install this first |
-| **In plain words** | The idea, with no technical words |
-| **Your task** | The request you're working on, as a manager would say it |
-| **Check: you should now be able to** | Stop and check you can do this before moving on |
-| **Common mistakes** | Don't do these |
-| **If you see this error** | One error, word for word, and the fix |
+| A note with an orange line | A warning: something that can break, or leak a secret |
 | **Solution** or **Answer**, folded | Click it to open. Try first, then look |
 
 Code is in two kinds of boxes. The first is what you type. The box under it, with plain text, is what you should see. Tabs (like **macOS and Linux** and **Windows**, or **behave** and **pytest-bdd**) show the same step in different ways: pick yours.
@@ -120,11 +97,8 @@ Both are saved only in your own browser, on this computer. Nothing is sent anywh
 
 - **A word you don't know?** The [Glossary](../../glossary.md) explains every testing word in plain English. Short forms like API and BDD have a dotted underline: point at one (or tap it on a phone) to see what it means.
 - **Looking for something?** Use the search box at the top of every page, or browse pages by [tag](../../tags.md).
-- **Stuck?** First the page's **When it goes wrong** section, then the topic's **Stuck? Try this** box.
+- **Stuck?** First the page's **When it goes wrong** section, then the topic's **If you get stuck** section.
 - **Something on a page is wrong or unclear?** Answer **No** under "Was this page helpful?" at the end of the page, and tell us what was unclear. Or use the "Edit this page" button at the top of the page.
-
-!!! success "Check: you should now be able to"
-    Pick where to start, find the step-by-step part and the "When it goes wrong" part of any lesson, download a topic's files, and say where your progress is saved.
 
 ## When it goes wrong
 
@@ -133,17 +107,13 @@ Both are saved only in your own browser, on this computer. Nothing is sent anywh
 - **Your ticks and "done" marks are gone.** They're saved in the browser, so a private window, another browser, or clearing the site's data starts again from empty.
 - **A command fails before the tests even start.** It's almost always the setup. Go back to [Environment setup](../environment-setup/index.md#when-it-goes-wrong).
 
-## Common mistakes
+- **Reading without running.** You learn by typing the commands and seeing the result yourself. Run every step.
+- **Opening the solution first.** Try for ten minutes. Getting stuck, then finding the way out, is the real lesson.
+- **Skipping "Before you start".** Most confusion comes from a missing earlier step.
+- **Trying to learn everything before starting.** Pick one task and finish it. Then the next.
 
-!!! warning "Common mistakes"
-    - **Reading without running.** You learn by typing the commands and seeing the result yourself. Run every step.
-    - **Opening the solution first.** Try for ten minutes. Getting stuck, then finding the way out, is the real lesson.
-    - **Skipping "Before you start".** Most confusion comes from a missing earlier step.
-    - **Trying to learn everything before starting.** Pick one task and finish it. Then the next.
-
-!!! failure "If you see this error"
-    **`ModuleNotFoundError: No module named 'pytest'`**, in the first lesson you try.
-    The virtual environment isn't on, or it was never made. Do steps 6 and 7 of [Environment setup](../environment-setup/index.md#7-run-your-first-tests), then try again.
+**`ModuleNotFoundError: No module named 'pytest'`**, in the first lesson you try.
+The virtual environment isn't on, or it was never made. Do steps 6 and 7 of [Environment setup](../environment-setup/index.md#7-run-your-first-tests), then try again.
 
 ## Try it yourself
 

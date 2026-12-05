@@ -9,33 +9,21 @@ tags:
 nav_title: "Dockerfile for a test suite"
 order: 20
 summary: "Your tests in an image: build it once, run it anywhere."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Write a Dockerfile for a pytest Test Suite
+# Write a Dockerfile for a pytest test suite
 
 The app is in a container. The database is in a container. Your tests can be too. A **test-runner image** holds your tests, the exact Python and the exact packages they need. Anyone who has the image runs the same tests the same way: on a new laptop, in the pipeline, a year from now. A **Dockerfile** is the recipe for that image.
+
+A Dockerfile is a packing list, read from top to bottom: start with this box (the base image), put in these packages, add a user, add the tests, and say what to do when the box is opened. Docker packs it once. Everyone who opens it finds the same things inside.
+
+Pipelines run tests in containers. If your team has a test image, a new tester runs the suite on day one with one command, and the pipeline runs exactly what you ran. Without it, every computer needs the right Python and packages installed by hand, and "it passes locally" stays a daily argument.
 
 !!! note "Before you start"
     Read [images and containers](images-and-containers.md). Have the [template project](index.md#templates) open in a terminal.
 
-## What you will learn
-
-- What each line of a test-runner Dockerfile does, and why it's in that order
-- How to keep secrets and junk out of the image
-- How to build the image, look inside it and run it
-- How to get the test reports back onto your computer
-
-## Why this matters at work
-
-Pipelines run tests in containers. If your team has a test image, a new tester runs the suite on day one with one command, and the pipeline runs exactly what you ran. Without it, every computer needs the right Python and packages installed by hand, and "it passes locally" stays a daily argument.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A Dockerfile is a packing list, read from top to bottom: start with this box (the base image), put in these packages, add a user, add the tests, and say what to do when the box is opened. Docker packs it once. Everyone who opens it finds the same things inside.
-
-## Step by step
+## Put the tests in an image
 
 1. **Read the Dockerfile.** The template's `Dockerfile`:
 
@@ -177,10 +165,7 @@ Pipelines run tests in containers. If your team has a test image, a new tester r
     ============================== 5 passed in 0.04s ===============================
     ```
 
-    `reports/junit.xml` is now on your computer. Look at its first line: `hostname` is the container's id, and the time is in UTC (`+00:00`). A report made in a container says nothing about your own computer, unlike the one in [JUnit XML for pipelines](../../automation-testing/reports-and-logs/junit-xml-for-pipelines.md#step-by-step).
-
-    !!! success "Check: you should now be able to"
-        Explain each line of a test-runner Dockerfile, keep `.env` out with `.dockerignore`, build the image, check what's inside, explain why `localhost` fails in a container, and run the tests with the app's address and a reports folder.
+    `reports/junit.xml` is now on your computer. Look at its first line: `hostname` is the container's id, and the time is in UTC (`+00:00`). A report made in a container says nothing about your own computer, unlike the one in [JUnit XML for pipelines](../../automation-testing/reports-and-logs/junit-xml-for-pipelines.md#write-the-file-the-pipeline-reads).
 
 ## When it goes wrong
 
@@ -189,17 +174,13 @@ Pipelines run tests in containers. If your team has a test image, a new tester r
 - **The build installs every package again after each test edit.** `COPY tests` (or `COPY . .`) comes before `pip install`. Copy `requirements.txt` alone first, as the template does.
 - **On Linux, the tests can't write to the reports folder.** The folder on your computer belongs to your user, and `tester` has another user id (10001). Run with your own id: `docker run --user "$(id -u):$(id -g)" ...`. Docker Desktop on macOS and Windows handles this for you.
 
-## Common mistakes
+- **`COPY . .` with no `.dockerignore`.** Your `.env`, `.venv` and old reports end up in the image.
+- **Passwords in the Dockerfile** (`ENV DB_PASSWORD=...`). Anyone with the image can read them with `docker image inspect`. Pass them when you run it, with `-e`.
+- **Running as root** because it's the default. Add a user and `USER` it.
+- **A different image for the pipeline and for your laptop.** Build one, and run it in both places.
 
-!!! warning "Common mistakes"
-    - **`COPY . .` with no `.dockerignore`.** Your `.env`, `.venv` and old reports end up in the image.
-    - **Passwords in the Dockerfile** (`ENV DB_PASSWORD=...`). Anyone with the image can read them with `docker image inspect`. Pass them when you run it, with `-e`.
-    - **Running as root** because it's the default. Add a user and `USER` it.
-    - **A different image for the pipeline and for your laptop.** Build one, and run it in both places.
-
-!!! failure "If you see this error"
-    **`ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref ...: "/tests": not found`**
-    `COPY tests ./tests` found no `tests` folder in what Docker was sent. You ran `docker build` from the wrong folder, or `.dockerignore` lists `tests/`. Run it from the folder that has the `Dockerfile`.
+**`ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref ...: "/tests": not found`**
+`COPY tests ./tests` found no `tests` folder in what Docker was sent. You ran `docker build` from the wrong folder, or `.dockerignore` lists `tests/`. Run it from the folder that has the `Dockerfile`.
 
 ## Try it yourself
 

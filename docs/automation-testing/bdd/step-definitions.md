@@ -8,32 +8,21 @@ tags:
 nav_title: "Step definitions"
 order: 30
 summary: "Connect each Gherkin step to Python, in both tools."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Step Definitions in behave and pytest-bdd
+# Step definitions in behave and pytest-bdd
 
 A feature file is only words until each step is connected to code. A **step definition** is a Python function with a pattern: when a step's text matches the pattern, the function runs, with the values from the text as arguments. behave and pytest-bdd do this almost the same way. The big difference is **how a step reaches the app**: behave passes a `context` object, pytest-bdd uses fixtures.
+
+The feature file is the menu. Step definitions are the kitchen: each dish on the menu has one recipe. "I add 2 copies of …" matches the recipe "I add {copies} copies of …", with 2 as the amount.
+
+BDD suites get hard to keep up in their step definitions. There are hundreds of steps. Many are nearly the same, and each has app details in it. Keep a few general steps that call one driver. Then the list stays small, and the same steps can test the API and the web page.
 
 !!! note "Before you start"
     Read [Gherkin and feature files](gherkin-and-feature-files.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- How a step pattern matches a step and pulls out values
-- The same steps in behave and in pytest-bdd
-- Why steps stay thin, and the work goes in a driver
-
-## Why this matters at work
-
-Step definitions are where BDD suites become hard to keep up: hundreds of steps, many nearly the same, with app details in each. A few general steps that call one driver stay small, and the same steps can test the API and the web page.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The feature file is the menu. Step definitions are the kitchen: each dish on the menu has one recipe. "I add 2 copies of …" matches the recipe "I add {copies} copies of …", with 2 as the amount.
-
-## Step by step
+## Connect the words to code
 
 1. **Read the steps in both tools.**
 
@@ -112,9 +101,6 @@ Step definitions are where BDD suites become hard to keep up: hundreds of steps,
 
     The same 9 scenarios. The one scenario that isn't a pass is the planted bug, handled by each tool its own way: see [tags and hooks](tags-and-hooks.md).
 
-    !!! success "Check: you should now be able to"
-        Write a step definition with a pattern in both tools, pull typed values out of the step text, and keep the step thin.
-
 ## When it goes wrong
 
 - **A step in the feature file has no definition.** A typo, "basket" instead of "cart":
@@ -146,16 +132,12 @@ Step definitions are where BDD suites become hard to keep up: hundreds of steps,
 
 - **behave says `ConfigError: No steps directory in '.../features'`.** You ran it from the wrong folder. Run `behave` from the folder that holds `features/`.
 
-## Common mistakes
+- **A step for every wording.** "I add a book", "I put a book in", "a book is added": pick one wording, and use it everywhere.
+- **App details in steps.** URLs, JSON keys and button names belong in the driver.
+- **Forgetting `:d`.** The value arrives as text, and `"2" * price` fails or does the wrong thing.
 
-!!! warning "Common mistakes"
-    - **A step for every wording.** "I add a book", "I put a book in", "a book is added": pick one wording, and use it everywhere.
-    - **App details in steps.** URLs, JSON keys and button names belong in the driver.
-    - **Forgetting `:d`.** The value arrives as text, and `"2" * price` fails or does the wrong thing.
-
-!!! failure "If you see this error"
-    **`behave.step_registry.AmbiguousStep: @then('the cart total is 0.00') has already been defined in`** (then the place of the other step)
-    Two step patterns match the same text, for example `the cart total is {amount}` and `the cart total is 0.00`. Remove the specific one, or reword it.
+**`behave.step_registry.AmbiguousStep: @then('the cart total is 0.00') has already been defined in`** (then the place of the other step)
+Two step patterns match the same text, for example `the cart total is {amount}` and `the cart total is 0.00`. Remove the specific one, or reword it.
 
 ## Try it yourself
 

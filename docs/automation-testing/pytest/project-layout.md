@@ -8,34 +8,22 @@ tags:
 nav_title: "Project layout"
 order: 10
 summary: "Where tests, code, settings and fixtures go, and how pytest finds tests."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# pytest Project Layout: Where Tests, Code, Settings and Fixtures Go
+# pytest project layout
 
 A good layout means anyone can open the project and know where things are: the tests in `tests`, shared setup in `conftest.py`, settings in `pytest.ini`, URLs in `config`. It also means pytest finds everything without long commands. This lesson walks through the layout of this topic's example project, folder by folder.
+
+A kitchen has a place for everything: knives in the drawer, plates in the cupboard, spices on the shelf. A new cook finds things without asking.
+A test project is the same. Everyone knows where to look.
+
+You'll often join a team whose tests are in one folder of 200 files, with setup copied into each. A clear layout is the first fix, and it makes every later change cheaper. When you start a new project, the [skeleton](index.md#templates) gives you this layout in one copy.
 
 !!! note "Before you start"
     Read [Modules and imports](../../programming-for-testers/modules-and-imports.md) if imports are new to you.
 
-## What you will learn
-
-- A layout that works for most test projects
-- What each file and folder is for
-- How pytest finds test files and test functions
-- When to split tests into more folders
-
-## Why this matters at work
-
-You'll often join a team whose tests are in one folder of 200 files, with setup copied into each. A clear layout is the first fix, and it makes every later change cheaper. When you start a new project, the [skeleton](index.md#templates) gives you this layout in one copy.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A kitchen has a place for everything: knives in the drawer, plates in the cupboard, spices on the shelf. A new cook finds things without asking.
-    A test project is the same. Everyone knows where to look.
-
-## Step by step
+## Where each file goes
 
 1. **Look at the layout.** This is the example project:
 
@@ -69,9 +57,6 @@ You'll often join a team whose tests are in one folder of 200 files, with setup 
 
 7. **Split when it grows.** With a few dozen files, folders by test level or area help: `tests/unit/`, `tests/api/`, `tests/ui/`. Each folder can have its own `conftest.py` for fixtures only it needs. Fixtures from the `conftest.py` above are still available.
 
-    !!! success "Check: you should now be able to"
-        Sketch a test project's layout, say what each part is for, and explain how pytest finds tests.
-
 ## When it goes wrong
 
 - **pytest says `no tests ran`.** Check the names: `test_cart.py`, not `cart_test.py` (unless configured) or `testcart.py`; and `def test_...`. Also check you're in the folder with `pytest.ini`.
@@ -79,16 +64,12 @@ You'll often join a team whose tests are in one folder of 200 files, with setup 
 - **Two test files with the same name in different folders clash.** pytest can complain about duplicate module names. Give them different names, or add an empty `__init__.py` to each test folder.
 - **The project only runs on one person's machine.** Something is missing from the repository: `requirements.txt`, a config file, or a step in the README. Ask a teammate to set it up from scratch, and write down what they needed.
 
-## Common mistakes
+- **Importing from `conftest.py`.** pytest loads it. Use fixtures by naming them as test arguments.
+- **Tests next to the code in random places.** Keep them under `tests`.
+- **No README.** Two lines that say how to install and run save every newcomer an hour.
 
-!!! warning "Common mistakes"
-    - **Importing from `conftest.py`.** pytest loads it. Use fixtures by naming them as test arguments.
-    - **Tests next to the code in random places.** Keep them under `tests`.
-    - **No README.** Two lines that say how to install and run save every newcomer an hour.
-
-!!! failure "If you see this error"
-    **`ERROR: file or directory not found: tests/test_carts.py`**
-    The path in the command doesn't exist. Check the spelling, and check that you're running from the project folder, not from inside `tests`.
+**`ERROR: file or directory not found: tests/test_carts.py`**
+The path in the command doesn't exist. Check the spelling, and check that you're running from the project folder, not from inside `tests`.
 
 ## Try it yourself
 

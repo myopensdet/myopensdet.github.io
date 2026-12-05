@@ -8,17 +8,15 @@ tags:
 nav_title: "JSON"
 order: 90
 summary: "Read nested API data, catch wrong types, and compare an expected response with the real one."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# JSON: Read API Responses, Check Their Types, and Compare Them
+# JSON
 
 **JSON** is the text format almost every API uses to send data. It looks a lot like Python dictionaries and lists, and Python's `json` module turns one into the other in one line. For a tester, reading JSON is only half the job. The other half is checking it: the right fields, the right values, and the right **types**. A number sent as text is one of the most common API bugs.
 
 !!! note "Before you start"
     You need Python 3.13 and the lessons on [lists, tuples, sets and dictionaries](lists-tuples-sets-and-dictionaries.md) and [file handling](file-handling.md). The example file is `examples/json_demo.py`.
-
-## Why testers need this
 
 The device API returns a device's status, its battery level and its latest readings. The API docs say `battery` is a number from 0 to 100. Your test must:
 
@@ -27,7 +25,7 @@ The device API returns a device's status, its battery level and its latest readi
 - send a request body with a Bengali location, and keep it readable in logs,
 - compare a whole response with the expected one, and list every difference.
 
-## How it works
+## From text to Python and back
 
 JSON text and Python data map one to one. `json.loads` goes from text to Python, and `json.dumps` goes back.
 
@@ -49,7 +47,7 @@ flowchart LR
 
 *Text comes in, becomes Python data you can check, and goes out again as text when you send or save it.*
 
-## The code
+## Read and compare JSON
 
 ```python title="examples/json_demo.py"
 --8<-- "modules/start_here/python_for_testers/examples/json_demo.py"
@@ -75,8 +73,6 @@ python json_demo.py
 }
 True
 ```
-
-## Line by line
 
 **Part 1: reading the response.**
 
@@ -129,7 +125,7 @@ $.price: expected 4.25, got "4.25"
 
 The script exits with code 1 when it finds a difference, so a CI pipeline can fail on it.
 
-## How it is used in a real QA project
+## JSON in API tests
 
 - **API tests.** Every API test reads JSON: `response.json()` in the `requests` library does the same as `json.loads(response.text)`. See [headers and JSON](../api-testing/headers-and-json.md).
 - **Schema checks.** Instead of checking each type by hand, teams describe the expected shape once and check every response against it. See [schema validation](../api-testing/schema-validation.md). The exercise below is a small version.

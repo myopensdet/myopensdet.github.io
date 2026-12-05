@@ -8,33 +8,21 @@ tags:
 nav_title: "Docker Compose for test databases"
 order: 20
 summary: "Start PostgreSQL, MySQL and MongoDB with one command, safely."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Run MySQL, PostgreSQL and MongoDB for Tests With Docker Compose
+# Run MySQL, PostgreSQL and MongoDB for tests with Docker Compose
 
 To test four databases you need four databases. Installing each one on your computer is slow, and each install is a little different. **Docker Compose** starts them all from one file, the same way on every computer and in the pipeline. SQLite needs no server: it's a file, and the tests make it.
+
+A Compose file is a shopping list for a kitchen. It names each appliance, the exact model, and where it plugs in. Hand it to any kitchen and you get the same setup.
+
+"Works on my machine" often means "my database is a different version". Pinned images in a Compose file give everyone, and the pipeline, the same databases. Get the safety rules right on day one: test databases with known passwords, open to the whole network, are a common way in for attackers.
 
 !!! note "Before you start"
     Install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) (or Docker Engine on Linux). `docker compose version` should print a version.
 
-## What you will learn
-
-- How a `docker-compose.yml` for test databases is built
-- Four safety rules for test databases
-- How to start, check and delete them
-- What to do when a port is already taken
-
-## Why this matters at work
-
-"Works on my machine" often means "my database is a different version". Pinned images in a Compose file give everyone, and the pipeline, the same databases. Get the safety rules right on day one: test databases with known passwords, open to the whole network, are a common way in for attackers.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A Compose file is a shopping list for a kitchen. It names each appliance, the exact model, and where it plugs in. Hand it to any kitchen and you get the same setup.
-
-## Step by step
+## Start the test databases
 
 1. **Read the file.** The template's `docker-compose.yml`:
 
@@ -101,9 +89,6 @@ To test four databases you need four databases. Installing each one on your comp
 
 6. **Delete them when you're done.** `docker compose down -v` stops the databases and deletes their data (`-v` removes the volumes). Next time, they start empty.
 
-    !!! success "Check: you should now be able to"
-        Read a Compose file for test databases, check the four safety rules, and start, check and delete the databases.
-
 ## When it goes wrong
 
 - **`ports are not available ... bind: address already in use`.** Something on your computer already uses that port, often a database you installed earlier:
@@ -117,16 +102,12 @@ To test four databases you need four databases. Installing each one on your comp
 - **A container stays "Waiting" and never gets "Healthy".** Look at its log: `docker compose logs mysql`. MySQL's first start takes the longest, often 20 to 30 seconds.
 - **The password in `.env` changed, but login still fails.** A database sets its password only on the first start, when its data is empty. Run `docker compose down -v` and start again.
 
-## Common mistakes
+- **`"3306:3306"` without `127.0.0.1:`.** The database is open to your whole network.
+- **`image: mysql:latest`.** A new version arrives without warning and the tests change under you.
+- **Committing `.env`.** Check `git status` before every commit.
 
-!!! warning "Common mistakes"
-    - **`"3306:3306"` without `127.0.0.1:`.** The database is open to your whole network.
-    - **`image: mysql:latest`.** A new version arrives without warning and the tests change under you.
-    - **Committing `.env`.** Check `git status` before every commit.
-
-!!! failure "If you see this error"
-    **`required variable POSTGRES_PASSWORD is missing a value`**
-    There's no `.env` file in the folder you ran the command from, or the line is missing. Run `cp config/.env.example .env` in the project folder.
+**`required variable POSTGRES_PASSWORD is missing a value`**
+There's no `.env` file in the folder you ran the command from, or the line is missing. Run `cp config/.env.example .env` in the project folder.
 
 ## Try it yourself
 

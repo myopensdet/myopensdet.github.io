@@ -7,10 +7,10 @@ tags:
 nav_title: "Template index"
 order: 30
 summary: "Every template on the site, in one place."
-updated: "2026-11-24"
+updated: "2026-12-05"
 ---
 
-# Template Index: Every Test Template and Script on the Site, in One Place
+# Template index
 
 You need a bug report template, a pytest fixture or a release checklist **now**, and you don't remember which lesson had it. This page lists every template file on the site, grouped like the menu, with one line saying what each file is.
 

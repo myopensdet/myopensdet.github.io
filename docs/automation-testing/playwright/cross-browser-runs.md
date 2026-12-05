@@ -8,33 +8,21 @@ tags:
 nav_title: "Cross-browser runs"
 order: 70
 summary: "One suite on Chromium, Firefox and WebKit, and phones too."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Cross-Browser Testing With Playwright: Chromium, Firefox and WebKit
+# Cross-browser testing with Playwright
 
 Your users don't all use Chrome. Safari is on every iPhone and Mac, and Firefox has its own engine too. A page can work in one and break in another: a date field, a CSS layout, a script that uses something new. Playwright drives all three engines, **Chromium** (Chrome and Edge), **Firefox** and **WebKit** (Safari), from the same code. The template switches with one option.
+
+A play is rehearsed on one stage most days. Before opening night, the cast tries it in each theatre it will tour. Same play, different stages: a door that sticks in one of them is found before the audience sees it.
+
+"Works in Chrome" is how many bugs reach production. But three browsers make every run three times longer. Teams need a plan: what runs on every change, and what runs before a release. The plan is cheap to make, and it decides how often a Safari user finds a bug before you do.
 
 !!! note "Before you start"
     Read [screenshots and traces](screenshots-and-traces.md). Download the other browsers once, in the virtual environment: `python -m playwright install firefox webkit` (about 300 MB each).
 
-## What you will learn
-
-- How to run the same suite on another browser
-- Which browsers to run when
-- How to emulate a phone
-- What to do when a browser won't start on one computer
-
-## Why this matters at work
-
-"Works in Chrome" is how many bugs reach production. But three browsers make every run three times longer. Teams need a plan: what runs on every change, and what runs before a release. The plan is cheap to make, and it decides how often a Safari user finds a bug before you do.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A play is rehearsed on one stage most days. Before opening night, the cast tries it in each theatre it will tour. Same play, different stages: a door that sticks in one of them is found before the audience sees it.
-
-## Step by step
+## Run on other browsers
 
 1. **Switch browser with one option.** The template's `conftest.py` adds `--browser`, and the `browser` fixture launches that engine:
 
@@ -88,9 +76,6 @@ Your users don't all use Chrome. Safari is on every iPhone and Mac, and Firefox 
 
 5. **Chrome and Edge themselves.** Playwright's Chromium is the open-source base of Chrome and Edge. To test the branded browsers installed on the computer, launch with a channel: `playwright.chromium.launch(channel="chrome")` or `channel="msedge"`.
 
-    !!! success "Check: you should now be able to"
-        Run the suite on another browser, propose which browsers run when, and emulate a phone.
-
 ## When it goes wrong
 
 - **A browser won't start on one computer.** On the Mac these pages were made on (macOS 27.2), Firefox failed to start:
@@ -114,17 +99,13 @@ Your users don't all use Chrome. Safari is on every iPhone and Mac, and Firefox 
 - **`Executable doesn't exist` for one browser.** It was never downloaded: `python -m playwright install firefox` (or `webkit`).
 - **A test fails on one browser only.** Open its screenshot and trace from that run. If the page really differs, it's a bug for the developers. If the test relies on one browser's timing, fix the wait.
 
-## Common mistakes
+- **Every browser on every change.** Three times slower feedback. Chromium on every change, all three at night.
+- **Browser checks in tests.** `if browser == "webkit": skip` hides bugs. Skip only with a reason and a ticket.
+- **Treating emulation as a real phone.** It catches layout and touch problems, not everything.
+- **Forgetting to update browsers.** The browsers come with the Playwright version. Update Playwright to test what users have now.
 
-!!! warning "Common mistakes"
-    - **Every browser on every change.** Three times slower feedback. Chromium on every change, all three at night.
-    - **Browser checks in tests.** `if browser == "webkit": skip` hides bugs. Skip only with a reason and a ticket.
-    - **Treating emulation as a real phone.** It catches layout and touch problems, not everything.
-    - **Forgetting to update browsers.** The browsers come with the Playwright version. Update Playwright to test what users have now.
-
-!!! failure "If you see this error"
-    **`BrowserType.launch: Failed to launch the browser process.`**
-    The browser program exists but won't start. Read the browser logs under the error. On Linux, run `python -m playwright install-deps` once to add the system libraries browsers need. On other systems, try the next Playwright version, or that browser on another system.
+**`BrowserType.launch: Failed to launch the browser process.`**
+The browser program exists but won't start. Read the browser logs under the error. On Linux, run `python -m playwright install-deps` once to add the system libraries browsers need. On other systems, try the next Playwright version, or that browser on another system.
 
 ## Try it yourself
 

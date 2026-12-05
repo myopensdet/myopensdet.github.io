@@ -9,33 +9,21 @@ tags:
 nav_title: "JUnit XML for pipelines"
 order: 30
 summary: "The XML file every pipeline tool reads, and what's in it."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# JUnit XML Test Reports for CI Pipelines With pytest
+# JUnit XML test reports for CI pipelines with pytest
 
 People read the HTML report. Pipeline tools read **JUnit XML**: a plain file with one entry per test, its time, and its failure message. Nearly every CI tool understands it, and turns it into a test tab, a list of failures on the merge request, or a chart of test times. pytest writes it with one option, and needs no plugin.
+
+The HTML report is a letter for a person. JUnit XML is a form for a machine: the same boxes in the same places, every time, so any office can process it.
+
+When a merge request's pipeline fails, people want to see which tests failed right there, not dig through a 5,000-line job log. That view comes from JUnit XML. Most teams' pipelines already expect it. Knowing what's in it also helps when the pipeline shows "0 tests" and nobody knows why.
 
 !!! note "Before you start"
     Read [HTML reports with pytest-html](html-reports-with-pytest-html.md). Have the [template project](index.md#templates) open.
 
-## What you will learn
-
-- How to write JUnit XML on every run
-- What's in the file: suites, test cases, failures, skips
-- How to name the suite, add logs and add your own properties
-- What the file says about your computer
-
-## Why this matters at work
-
-When a merge request's pipeline fails, people want to see which tests failed right there, not dig through a 5,000-line job log. That view comes from JUnit XML. Most teams' pipelines already expect it. Knowing what's in it also helps when the pipeline shows "0 tests" and nobody knows why.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    The HTML report is a letter for a person. JUnit XML is a form for a machine: the same boxes in the same places, every time, so any office can process it.
-
-## Step by step
+## Write the file the pipeline reads
 
 1. **Write it on every run.** From the template's `pytest.ini`:
 
@@ -106,9 +94,6 @@ When a merge request's pipeline fails, people want to see which tests failed rig
 
 7. **Hand it to the pipeline.** Each CI tool has its own setting for "here are my JUnit files": GitLab's `artifacts:reports:junit`, Jenkins' JUnit step, Azure DevOps' Publish Test Results task. [CI/CD](../../devops-for-qa/ci-cd/index.md) sets one up.
 
-    !!! success "Check: you should now be able to"
-        Write JUnit XML on every run, read its test cases and failures, name the suite, add logs, and say what the file reveals about the computer that made it.
-
 ## When it goes wrong
 
 - **The pipeline says "no test results found".** The path in the CI setting doesn't match where pytest wrote the file, or the job ran from another folder. Compare it with the `generated xml file` line in the job log.
@@ -116,16 +101,12 @@ When a merge request's pipeline fails, people want to see which tests failed rig
 - **`PytestWarning: record_property is incompatible with junit_family 'xunit2'`.** See step 5: switch to `xunit1`, or don't use properties.
 - **Two jobs overwrite each other's file.** Give each job its own path, like `--junitxml=reports/junit-api.xml`.
 
-## Common mistakes
+- **Only an HTML report in the pipeline.** The CI tool can't read it. Write both.
+- **Saving the file only when tests pass.** Most CI settings skip artifacts of failed jobs unless you say "always". Failed runs are the ones you need.
+- **Pasting the file publicly as it is.** It has the computer's name and time zone.
 
-!!! warning "Common mistakes"
-    - **Only an HTML report in the pipeline.** The CI tool can't read it. Write both.
-    - **Saving the file only when tests pass.** Most CI settings skip artifacts of failed jobs unless you say "always". Failed runs are the ones you need.
-    - **Pasting the file publicly as it is.** It has the computer's name and time zone.
-
-!!! failure "If you see this error"
-    **`python -m pytest: error: argument --junitxml/--junit-xml: expected one argument`**
-    `--junitxml` needs a path, written with `=` or after a space: `--junitxml=reports/junit.xml`.
+**`python -m pytest: error: argument --junitxml/--junit-xml: expected one argument`**
+`--junitxml` needs a path, written with `=` or after a space: `--junitxml=reports/junit.xml`.
 
 ## Try it yourself
 

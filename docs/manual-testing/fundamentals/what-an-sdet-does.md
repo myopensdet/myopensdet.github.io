@@ -8,34 +8,16 @@ tags:
 nav_title: "What an SDET does"
 order: 10
 summary: "The daily work of an SDET, with a real test run that catches a bug."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# What Does an SDET Do? The Daily Work, Explained Simply
+# What does an SDET do?
 
 This lesson explains what an SDET does in a normal week, and shows you an automated test catching a real bug.
 
-!!! note "Before you start"
-    You don't need any testing or coding experience. Every step shows its result, so you can learn without running anything.
-    If you want to run the example yourself, you need Python and pytest (`pip install pytest`).
-
-## What you will learn
-
-- What the letters SDET mean
-- The five kinds of work an SDET does in a week
-- What an automated test is, and what it looks like when it catches a bug
-- What an SDET does not do
-
-## Why this matters at work
-
-Job ads use the words SDET, QA engineer, test automation engineer and quality engineer for jobs that overlap a lot. If you know what the work really is, you can read any job ad, see what it asks for, and explain your own work in an interview.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A smoke alarm checks for fire all day and night, so nobody has to sniff the air every hour.
-    An SDET builds smoke alarms for software: small programs that check the app again and again, and shout when something breaks.
-    But someone still has to decide where to put the alarms. That part is the tester's thinking.
+A smoke alarm checks for fire all day and night, so nobody has to sniff the air every hour.
+An SDET builds smoke alarms for software: small programs that check the app again and again, and shout when something breaks.
+But someone still has to decide where to put the alarms. That part is the tester's thinking.
 
 ```mermaid
 flowchart LR
@@ -46,7 +28,13 @@ flowchart LR
     E --> A
 ```
 
-## Step by step
+Job ads use the words SDET, QA engineer, test automation engineer and quality engineer for jobs that overlap a lot. If you know what the work really is, you can read any job ad, see what it asks for, and explain your own work in an interview.
+
+!!! note "Before you start"
+    You don't need any testing or coding experience. Every step shows its result, so you can learn without running anything.
+    If you want to run the example yourself, you need Python and pytest (`pip install pytest`).
+
+## What the work looks like
 
 1. **Know what the letters mean.** SDET stands for **Software Development Engineer in Test**. It is an engineer whose main job is testing, and who writes code to do it.
 
@@ -105,25 +93,18 @@ flowchart LR
 
 6. **Know what an SDET does not do.** An SDET is not the only person who cares about quality, and not a "bug catcher" at the end. Developers still test their own code. The whole team owns quality; the SDET makes testing faster and easier for everyone.
 
-    !!! success "Check: you should now be able to"
-        Say what SDET stands for, name the five kinds of work, and explain what the failed test name means.
-
 ## When it goes wrong
 
 - **A test fails and you don't know why.** Read the bottom of the output first: the `FAILED` line names the test and the values. Then read the `E` lines just above it. They show what the code gave and what the test expected. Most failures make sense after that.
 - **A test passes, but you think there is still a bug.** Trust your doubt. Try the case by hand. If it is wrong, the test is missing that case, so add it. A test that never fails may be checking the wrong thing.
 - **Someone says "just make the test pass".** Don't change the expected value to match the code without asking why. First check the user story. If the story says $50.00 ships free, the code is wrong, not the test.
 
-## Common mistakes
+- **Thinking SDET means "only automation".** The tester's thinking decides what to automate. Without it, you automate the wrong things fast.
+- **Thinking you must be a strong developer first.** Many SDETs start as manual testers and learn code one test at a time.
+- **Measuring yourself by the number of tests.** A few tests that catch real bugs beat hundreds that never fail.
 
-!!! warning "Common mistakes"
-    - **Thinking SDET means "only automation".** The tester's thinking decides what to automate. Without it, you automate the wrong things fast.
-    - **Thinking you must be a strong developer first.** Many SDETs start as manual testers and learn code one test at a time.
-    - **Measuring yourself by the number of tests.** A few tests that catch real bugs beat hundreds that never fail.
-
-!!! failure "If you see this error"
-    **`ModuleNotFoundError: No module named 'shipping'`**
-    Python can't find `shipping.py`. Put both files in the same folder, open the terminal in that folder, and run `python -m pytest test_shipping.py -v`. The `python -m` part makes Python look in the current folder.
+**`ModuleNotFoundError: No module named 'shipping'`**
+Python can't find `shipping.py`. Put both files in the same folder, open the terminal in that folder, and run `python -m pytest test_shipping.py -v`. The `python -m` part makes Python look in the current folder.
 
 ## Try it yourself
 

@@ -9,33 +9,21 @@ tags:
 nav_title: "Integrity: keys and rules"
 order: 50
 summary: "Insert bad rows on purpose and prove the database refuses each one."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Test Database Constraints: Primary Key, Foreign Key, NOT NULL, UNIQUE
+# Test database constraints
 
 The app checks what users type. But data also arrives from imports, scripts, other services and people fixing things by hand. The last line of defence is the database itself: its **constraints**, the rules written into the tables. An integrity test inserts a bad row on purpose and expects the database to refuse it. If the database takes the row, the rule is missing.
+
+Constraints are the bouncer at the door of each table. An integrity test sends in someone without a ticket on purpose, and checks the bouncer says no.
+
+"Orders with no customer" and "two accounts with one email" are real production bugs. They come from a rule nobody wrote, or one a migration dropped. A failed constraint test names the missing rule before bad data piles up. Bad data is much harder to clean up later than to keep out.
 
 !!! note "Before you start"
     Read [Schema tests](schema-tests.md). The tests here use the template's `db` fixture and `db.savepoint()`, explained in [Transactions and clean-up](transactions-and-cleanup.md).
 
-## What you will learn
-
-- The five rules: primary key, foreign key, `NOT NULL`, `UNIQUE` and `CHECK`
-- How to test that a bad row is refused, with the exact error
-- Why every refusal test needs a matching "good row is accepted" test
-- What `ON DELETE CASCADE` does, and how to test it
-
-## Why this matters at work
-
-"Orders with no customer" and "two accounts with one email" are real production bugs. They come from a rule nobody wrote, or one a migration dropped. A failed constraint test names the missing rule before bad data piles up. Bad data is much harder to clean up later than to keep out.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Constraints are the bouncer at the door of each table. An integrity test sends in someone without a ticket on purpose, and checks the bouncer says no.
-
-## Step by step
+## Check the database refuses bad rows
 
 1. **Know the five rules.** All of them are in the template's `sql/schema.sql`:
 
@@ -99,9 +87,6 @@ The app checks what users type. But data also arrives from imports, scripts, oth
 
     Ask the team which one each link should have, and test it.
 
-    !!! success "Check: you should now be able to"
-        Name the five rules, test that each one refuses a bad row with the exact error, and test what a delete does to linked rows.
-
 ## When it goes wrong
 
 - **Every refusal test passes, even with the rule removed.** You're catching a broad error like `Exception` or `psycopg.Error`. Expect the exact class, and keep the "good row is accepted" test.
@@ -109,16 +94,12 @@ The app checks what users type. But data also arrives from imports, scripts, oth
 - **The `CHECK` test fails with `NotNullViolation`.** Your bad row is missing a required column, so a different rule fires first. Give the bad row every required value, and break only the one rule you're testing.
 - **Capital letters get past `UNIQUE`.** `ARSHAD@example.com` and `arshad@example.com` are different text. See the [JOIN and GROUP BY lesson](joins-and-group-by.md). Test it, and report it if the team agrees it's a bug.
 
-## Common mistakes
+- **Testing only the app's form checks.** Data also comes in through imports and scripts. Test the database's own rules too.
+- **One test for every rule at once.** When it fails, you don't know which rule. One rule per test, or per `parametrize` case.
+- **Forgetting the delete rules.** Ask what should happen to orders when a customer is deleted, and test that answer.
 
-!!! warning "Common mistakes"
-    - **Testing only the app's form checks.** Data also comes in through imports and scripts. Test the database's own rules too.
-    - **One test for every rule at once.** When it fails, you don't know which rule. One rule per test, or per `parametrize` case.
-    - **Forgetting the delete rules.** Ask what should happen to orders when a customer is deleted, and test that answer.
-
-!!! failure "If you see this error"
-    **`psycopg.errors.GeneratedAlways: cannot insert a non-DEFAULT value into column "id"`**
-    The id is made by the database (`GENERATED ALWAYS AS IDENTITY`), and your insert gave one. Leave `id` out of the insert, and read it back with `RETURNING id`. The template has a test that expects exactly this refusal.
+**`psycopg.errors.GeneratedAlways: cannot insert a non-DEFAULT value into column "id"`**
+The id is made by the database (`GENERATED ALWAYS AS IDENTITY`), and your insert gave one. Leave `id` out of the insert, and read it back with `RETURNING id`. The template has a test that expects exactly this refusal.
 
 ## Try it yourself
 

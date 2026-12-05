@@ -9,23 +9,21 @@ tags:
 nav_title: "API Testing"
 order: 40
 summary: "Send requests from Python and check status codes, JSON, headers and auth."
-updated: "2026-11-24"
+updated: "2026-12-05"
 code: "core_automation/api_testing"
 kind: "category"
 icon: "lucide/arrow-left-right"
 card: "HTTP, REST and JSON, then automated API tests with Python, pytest and mocks."
 ---
 
-# API Testing With Python: Requests, Status Codes, Auth and Schemas
+# API testing with Python
 
 Most of what an app does happens behind its screens, in an **API**: the web page asks the server for data, and the server answers in JSON. Testing the API directly is faster and more stable than clicking through the UI, and it finds bugs the UI hides. This topic teaches API testing with Python's `requests` library and pytest, against three public practice APIs, from your first request to a test project with a client class, login, schema checks and clean-up.
 
-!!! info "In plain words"
-    An API is a restaurant's kitchen window. You pass in an order on a slip (the request), and a plate comes back (the response). Testing the API means checking the plates come back right, without walking through the dining room every time.
+An API is a restaurant's kitchen window. You pass in an order on a slip (the request), and a plate comes back (the response). Testing the API means checking the plates come back right, without walking through the dining room every time.
 
-!!! example "Your task"
-    Your team is building tests for a hotel booking API. Your lead says: "We need automated API tests for bookings: create, read, update, delete, with login, and checks that the answers have the right shape. They'll run in the pipeline, so they must clean up after themselves."
-    This page walks through it, with [Restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html), a public booking API made for practising exactly this.
+Your team is building tests for a hotel booking API. Your lead says: "We need automated API tests for bookings: create, read, update, delete, with login, and checks that the answers have the right shape. They'll run in the pipeline, so they must clean up after themselves."
+This page walks through it, with [Restful-booker](https://restful-booker.herokuapp.com/apidoc/index.html), a public booking API made for practising exactly this.
 
 !!! note "Before you start"
     Read [pytest framework](../automation-testing/pytest/index.md) first. Install the tools in a virtual environment: `python -m pip install "pytest==9.2.0" "requests==2.34.2" "jsonschema==4.26.0"`.
@@ -45,7 +43,7 @@ Most of what an app does happens behind its screens, in an **API**: the web page
 10. [File upload](file-upload.md): send a file, and check what arrived
 11. [API client class](api-client-class.md): one place for the base URL, headers, logging and clear failures
 
-## 1. Understand the ask
+## 1. What the booking tests must cover
 
 | You ask | Your lead answers |
 | --- | --- |
@@ -54,7 +52,7 @@ Most of what an app does happens behind its screens, in an **API**: the web page
 | Which test account? | The demo account in the docs. In real projects, a test account from your team, as environment variables |
 | What must the tests not do? | Leave bookings behind, or print the token |
 
-## 2. Picture the system
+## 2. How a test talks to the API
 
 ```mermaid
 sequenceDiagram
@@ -72,11 +70,11 @@ sequenceDiagram
 
 Every test follows that shape: set up what it needs, check one thing, clean up.
 
-## 3. Learn just enough
+## 3. The HTTP you need
 
 New to how web apps talk? Start with [how the web works](how-the-web-works.md). Then read [how HTTP works](how-http-works.md) and [GET, POST, PUT, PATCH and DELETE](http-methods.md) (30 minutes together). Then skim the [booking API docs](https://restful-booker.herokuapp.com/apidoc/index.html): reading the docs before the first request is half of API testing.
 
-## 4. Get something running
+## 4. Call every method once
 
 One booking, every method, with plain `requests`:
 
@@ -96,15 +94,15 @@ GET     404 Not Found
 
 The username and password are the demo account published in Restful-booker's docs. Your booking id will be different. Look at two of the status codes: creating a booking answers 200, and deleting one answers 201 "Created". Most APIs would answer 201 and 204. Restful-booker has odd answers on purpose, so testers can practise finding them. The [status codes](status-codes.md) lesson covers what to do about them.
 
-## 5. Decide what to put in
+## 5. One normal case and one refusal per method
 
 For each method: one test for the normal case, and one for the most important refusal (no login, unknown id, missing field). Check three things in each answer: the status code, the body, and the shape of the body with a schema. Every booking a test creates is deleted by a fixture, even when the test fails.
 
-## 6. Write a one-page plan
+## 6. The plan as a table
 
 The plan is a table: method, normal case, refusal, and what to check. The [template project](#templates) is that table turned into tests, one file per method.
 
-## 7. Build in small steps
+## 7. From plain calls to a client
 
 Start with plain `requests` calls in one test. When you copy the base URL for the third time, move it into a client fixture. When you copy the login, make a token fixture. When you copy the clean-up, make a `new_booking` fixture. The finished project:
 
@@ -138,34 +136,37 @@ ERROR tests/test_auth.py::test_login_gives_a_token - Failed: Set the environment
 
 The wrong-password test still passes: it needs no login. The login test fails the run instead of disappearing.
 
-## 8. Report and get feedback
+## 8. Share the run and file the bugs
 
 Share the run with your lead, and file the bugs you found: a missing field answers 500 instead of 400, a wrong password answers 200, and DELETE answers 201. Use the [bug report](../manual-testing/bug-reports/index.md) template, with the exact request and response. Then ask the developers which odd answers are on purpose. Some APIs keep strange codes for old clients, and the tests should say so in a comment.
 
-## 9. Keep learning on your own
+## 9. After API testing
 
 Next, [database testing](../database-testing/index.md) checks what the API saved, and [API + database](../database-testing/api-and-database/index.md) puts the two together. For tests that don't need a real server, see [mocking and stubbing](mocking-and-stubbing/index.md).
 
-!!! tip "How an experienced SDET thinks about this"
-    - Read the docs, then distrust them. The docs say what should happen. Your tests find what does.
-    - Check the status code, the body and the shape. A 200 with the wrong body is still a bug.
-    - Every test creates its own data and deletes it, even when it fails. Never depend on data someone else made.
-    - A skipped test is not a passed test. In a pipeline, missing setup should fail the run, not skip quietly.
-    - Secrets come from environment variables, and never appear in logs or failure messages.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - Tests that only check `status_code == 200`.
-    - Tests that use a fixed id like `/booking/1`, which someone else can change or delete.
-    - A token or password written in a test file.
-    - No timeout on requests, so one slow server hangs the pipeline.
-    - Tests that leave data behind, so the test environment fills up with rubbish. A delete as the last line of a test is the usual cause: it never runs after a failed check.
-    - A green pipeline where half the tests were skipped.
+- Read the docs, then distrust them. The docs say what should happen. Your tests find what does.
+- Check the status code, the body and the shape. A 200 with the wrong body is still a bug.
+- Every test creates its own data and deletes it, even when it fails. Never depend on data someone else made.
+- A skipped test is not a passed test. In a pipeline, missing setup should fail the run, not skip quietly.
+- Secrets come from environment variables, and never appear in logs or failure messages.
 
-!!! question "Stuck? Try this"
-    - **You get 401 or 403.** Print the request headers (with the token hidden). The login is missing, sent in the wrong header, or expired. See [authentication](authentication.md).
-    - **The response isn't JSON.** Print `response.headers["Content-Type"]` and the first 200 characters of `response.text`. It's often an HTML error page.
-    - **It works in the browser or Postman, but not in Python.** Compare the headers. The difference is usually `Accept`, `Content-Type` or a cookie.
-    - **The test passes sometimes.** Shared data, or a slow server. Create your own data, and give every request a timeout.
+Warning signs to look for:
+
+- Tests that only check `status_code == 200`.
+- Tests that use a fixed id like `/booking/1`, which someone else can change or delete.
+- A token or password written in a test file.
+- No timeout on requests, so one slow server hangs the pipeline.
+- Tests that leave data behind, so the test environment fills up with rubbish. A delete as the last line of a test is the usual cause: it never runs after a failed check.
+- A green pipeline where half the tests were skipped.
+
+## If you get stuck
+
+- **You get 401 or 403.** Print the request headers (with the token hidden). The login is missing, sent in the wrong header, or expired. See [authentication](authentication.md).
+- **The response isn't JSON.** Print `response.headers["Content-Type"]` and the first 200 characters of `response.text`. It's often an HTML error page.
+- **It works in the browser or Postman, but not in Python.** Compare the headers. The difference is usually `Accept`, `Content-Type` or a cookie.
+- **The test passes sometimes.** Shared data, or a slow server. Create your own data, and give every request a timeout.
 
 ## Templates
 

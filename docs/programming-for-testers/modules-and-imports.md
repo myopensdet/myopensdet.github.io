@@ -8,17 +8,15 @@ tags:
 nav_title: "Modules and imports"
 order: 50
 summary: "Keep shared checks in one file, and use dates, paths and random data from Python itself."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Modules and Imports: Share Checks Between Files, and Use the Standard Library
+# Modules and imports
 
 A **module** is a Python file you can use from another file. You write a check once in `device_checks.py`, and every test file gets it with one `import` line. Python also comes with a big set of ready modules, the **standard library**. It handles dates, file paths, JSON and random test data, so you don't write those yourself.
 
 !!! note "Before you start"
     You need Python 3.13 and the lesson on [functions](functions.md). The example files are `examples/device_checks.py` and `examples/modules_demo.py`. Keep them in the same folder.
-
-## Why testers need this
 
 A test project grows fast. After a month you have twenty test files, and many of them need the same checks: "is this reading valid?", "has this device gone quiet?". If each file has its own copy, the copies drift apart. With modules:
 
@@ -27,7 +25,7 @@ A test project grows fast. After a month you have twenty test files, and many of
 - report files go to paths that work on Windows, macOS and Linux,
 - random test data can be repeated exactly when a test fails.
 
-## How it works
+## Your file, and what it borrows
 
 `modules_demo.py` gets code from two places: your own module, and Python's standard library. An `import` line runs the other file once and makes its names usable.
 
@@ -49,7 +47,7 @@ flowchart LR
 
 *Arrows show what `modules_demo.py` imports. Your own module and the standard library are imported the same way.*
 
-## The code
+## Split the code into modules
 
 The shared checks:
 
@@ -76,8 +74,6 @@ reports/devices/2026-11-22.json 2026-11-22.json .json
 [41, 19, 50]
 __main__
 ```
-
-## Line by line
 
 **The imports at the top.**
 
@@ -115,7 +111,7 @@ __main__
 - When the file is imported, its `__name__` is its own name, so the block under `if __name__ == "__main__":` in `device_checks.py` does not run. Run `python device_checks.py` and you see `device_checks.py was run directly`.
 - Use this block for code that should run only when you start the file yourself, not when a test imports it.
 
-## How it is used in a real QA project
+## Shared code in a test project
 
 - **A helpers or utils module.** Test projects keep shared checks, builders and API clients in their own files, for example `checks.py` or `clients/devices.py`. See [project layout](../automation-testing/pytest/project-layout.md).
 - **conftest.py.** pytest imports `conftest.py` by itself, so its [fixtures](../automation-testing/pytest/fixtures-and-conftest.md) work in every test without an import line.

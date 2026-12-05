@@ -9,23 +9,21 @@ tags:
 nav_title: "Database and SQL Testing"
 order: 50
 summary: "Write SQL to prove the right data was saved, and test schemas and rules."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "core_automation/database_testing"
 kind: "category"
 icon: "lucide/database"
 card: "SQL for testers, data checks, and comparing what the API says with the database."
 ---
 
-# Database Testing for Beginners: A Practical Guide With SQL and pytest
+# Database testing for beginners
 
 The screen says "Order placed". The API answers 201. But was the order saved, with the right total, linked to the right customer, with the stock taken? Only the database knows. **Database testing** checks the data itself, and the rules and code that live in the database. This topic goes from your first `SELECT` to a pytest project that tests a schema, its rules, its data and its stored code, and leaves nothing behind.
 
-!!! info "In plain words"
-    The app is the shop counter. The database is the stockroom and the ledger behind it. The counter can smile and say "done", but you go into the back room and check the ledger was written, and the shelf is one book lighter.
+The app is the shop counter. The database is the stockroom and the ledger behind it. The counter can smile and say "done", but you go into the back room and check the ledger was written, and the shelf is one book lighter.
 
-!!! example "Your task"
-    Your team's bookshop app saves everything in PostgreSQL. After a bad release, a report showed the wrong totals, and nobody could tell when the data went wrong. Your lead says: "I want database tests in the pipeline. The schema matches what the app expects, the database refuses bad data, order totals add up, and the order function and the status trigger do what they should. They must run against a test database without leaving anything behind."
-    This page walks through it, on a small bookshop database you can start in one command.
+Your team's bookshop app saves everything in PostgreSQL. After a bad release, a report showed the wrong totals, and nobody could tell when the data went wrong. Your lead says: "I want database tests in the pipeline. The schema matches what the app expects, the database refuses bad data, order totals add up, and the order function and the status trigger do what they should. They must run against a test database without leaving anything behind."
+This page walks through it, on a small bookshop database you can start in one command.
 
 !!! note "Before you start"
     Read [pytest framework](../automation-testing/pytest/index.md) first. You need Docker for the practice database ([Environment setup](../getting-started/environment-setup/index.md#5-install-docker) shows how), and these in a virtual environment: `python -m pip install "pytest==9.2.0" "psycopg[binary]==3.3.9"`.
@@ -42,7 +40,7 @@ The screen says "Order placed". The API answers 201. But was the order saved, wi
 8. [Stored procedures and triggers](procedures-and-triggers.md): code inside the database, tested from outside
 9. [Transactions and clean-up](transactions-and-cleanup.md): roll back every test
 
-## 1. Understand the ask
+## 1. What went wrong with the totals
 
 | You ask | Your lead answers |
 | --- | --- |
@@ -53,7 +51,7 @@ The screen says "Order placed". The API answers 201. But was the order saved, wi
 | Is there logic in the database? | Yes: `place_order()` and a trigger that logs status changes |
 | What must the tests not do? | Leave data behind, or print the password |
 
-## 2. Picture the system
+## 2. The bookshop tables
 
 ```mermaid
 erDiagram
@@ -65,11 +63,11 @@ erDiagram
 
 Read it as: one customer places many orders, each order contains one or more items, each item is one book, and each status change of an order writes one history row. Draw this for your own database before writing a test. Most bugs are in the links.
 
-## 3. Learn just enough
+## 3. SQL you need
 
 Read [SQL for testers](sql-for-testers.md) and [JOIN, GROUP BY and subqueries](joins-and-group-by.md) first (an hour together). They're most of the SQL a tester needs. Then [Connecting from Python](connecting-from-python.md), and you can start on tests.
 
-## 4. Get something running
+## 4. Start a throwaway database
 
 Start a throwaway PostgreSQL that only your computer can reach, then load the bookshop tables and fake data from the [template project](#templates):
 
@@ -98,7 +96,7 @@ INSERT 0 6
 
 Now `docker exec -it shop-db psql -U shop_tester -d shop` opens a SQL prompt for the lessons. The password is a fake one for a database that lives only on your computer. `docker stop shop-db` deletes the whole thing.
 
-## 5. Decide what to put in
+## 5. Five kinds of database test
 
 Five kinds of test, each answering one question:
 
@@ -112,11 +110,11 @@ Five kinds of test, each answering one question:
 
 Every test runs inside a transaction that's rolled back, so they can run in any order, as often as you like.
 
-## 6. Write a one-page plan
+## 6. Fill the table with your tables
 
 The plan is the table above with your tables filled in: which columns, which rules, which functions, and the business rules from the product owner, word for word. The [template project](#templates) is that plan turned into tests, one file per kind.
 
-## 7. Build in small steps
+## 7. Schema first, then the rest
 
 Start with the schema test, because everything else depends on the tables being right. Then one integrity test per rule. Then CRUD for the most important table. Add data rules as the business names them, and one more every time a data bug reaches production. The finished project:
 
@@ -132,32 +130,35 @@ python -m pytest
 
 33 tests in a third of a second, and the database is exactly as it was before.
 
-## 8. Check it with your team
+## 8. Agree the rules with the team
 
 Show the schema test's `EXPECTED` dict and the list of data rules to the developers and the product owner. Ask: "is anything here wrong, and what's missing?" They'll correct rules you guessed, and name ones you didn't know. Agree who updates `EXPECTED` when a migration changes a table: the same pull request, every time.
 
-## 9. Keep learning on your own
+## 9. After database testing
 
 Next, [multi-database testing](several-databases/index.md) runs the same tests on MySQL, SQLite and MongoDB, and [API + database](api-and-database/index.md) checks that an API call saved the right rows.
 
-!!! tip "How an experienced SDET thinks about this"
-    - Check the data, not the message. "Saved" on screen proves nothing until the row is there.
-    - Every rule gets two tests: bad data is refused, and good data gets in.
-    - Prove each test can fail. A check that never fails isn't checking anything.
-    - Every production data bug becomes a new rule, so it can't come back unnoticed.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - Tests that run against production, or against a database shared with people.
-    - SQL built with f-strings.
-    - The database password in a file in git.
-    - Tests that delete their data in the last line, or don't clean up at all.
-    - `SELECT *` and no `ORDER BY` in a test that compares rows.
+- Check the data, not the message. "Saved" on screen proves nothing until the row is there.
+- Every rule gets two tests: bad data is refused, and good data gets in.
+- Prove each test can fail. A check that never fails isn't checking anything.
+- Every production data bug becomes a new rule, so it can't come back unnoticed.
 
-!!! question "Stuck? Try this"
-    - **Can't connect.** Check `docker ps`, the port, and that `DATABASE_URL` is set in this terminal. See [Connecting from Python](connecting-from-python.md#when-it-goes-wrong).
-    - **A test passes alone and fails in the full run.** Leftover or shared data. See [Transactions and clean-up](transactions-and-cleanup.md).
-    - **You don't know what the right data is.** Ask the product owner for the rule in words, then write the query. Don't guess business rules.
-    - **The query is right but slow.** Ask a developer for `EXPLAIN` help, and run heavy checks on a copy.
+Warning signs to look for:
+
+- Tests that run against production, or against a database shared with people.
+- SQL built with f-strings.
+- The database password in a file in git.
+- Tests that delete their data in the last line, or don't clean up at all.
+- `SELECT *` and no `ORDER BY` in a test that compares rows.
+
+## If you get stuck
+
+- **Can't connect.** Check `docker ps`, the port, and that `DATABASE_URL` is set in this terminal. See [Connecting from Python](connecting-from-python.md#when-it-goes-wrong).
+- **A test passes alone and fails in the full run.** Leftover or shared data. See [Transactions and clean-up](transactions-and-cleanup.md).
+- **You don't know what the right data is.** Ask the product owner for the rule in words, then write the query. Don't guess business rules.
+- **The query is right but slow.** Ask a developer for `EXPLAIN` help, and run heavy checks on a copy.
 
 ## Templates
 

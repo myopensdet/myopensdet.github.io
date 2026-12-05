@@ -7,33 +7,15 @@ tags:
 nav_title: "The 9-step playbook"
 order: 20
 summary: "The nine steps every topic on this site follows, and why they come in that order."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# The 9-Step Playbook for Testing Something New
+# The 9-step playbook for testing something new
 
 When a task is new, there are two easy ways to waste a week. One is to jump straight into writing tests before you understand anything. The other is to read and read and never start. This lesson gives you nine steps that steer between the two, and explains why they come in this order.
 
-!!! note "Before you start"
-    Read [How to approach a task you have never done](how-to-approach-a-new-task.md) first. It covers the first hour.
-    A **playbook** is a list of steps a team follows every time, so nobody has to invent the plan again.
-
-## What you will learn
-
-- The nine steps, in order
-- What you should have in your hands at the end of each step
-- Why the order matters
-- Roughly how long each step takes
-
-## Why this matters at work
-
-A fixed set of steps does two things for you. It keeps you moving when you feel lost, because there is always a "next step". And it makes your work easy for your lead to follow: they can see where you are, and help at the right moment. Every topic on this site uses these nine steps, so you will see them again and again.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of cooking a recipe you have never made. You read what the dish is, check what is in the fridge, read the recipe once, and taste as you go.
-    You don't cook the whole meal and only taste it at the end. Testing works the same way: small steps, checked as you go.
+Think of cooking a recipe you have never made. You read what the dish is, check what is in the fridge, read the recipe once, and taste as you go.
+You don't cook the whole meal and only taste it at the end. Testing works the same way: small steps, checked as you go.
 
 ```mermaid
 flowchart LR
@@ -42,7 +24,13 @@ flowchart LR
     s6 --> s7["7. Build in<br/>small steps"] --> s8["8. Report and<br/>get feedback"] --> s9["9. Keep<br/>learning"]
 ```
 
-## Step by step
+A fixed set of steps does two things for you. It keeps you moving when you feel lost, because there is always a "next step". And it makes your work easy for your lead to follow: they can see where you are, and help at the right moment. Every topic on this site uses these nine steps, so you will see them again and again.
+
+!!! note "Before you start"
+    Read [How to approach a task you have never done](how-to-approach-a-new-task.md) first. It covers the first hour.
+    A **playbook** is a list of steps a team follows every time, so nobody has to invent the plan again.
+
+## The nine steps
 
 Here is a simple rule that makes the steps work: **each step ends with something you can show.** If you can't show it, the step isn't finished yet.
 
@@ -79,9 +67,6 @@ Four words come up in every topic. They are worth learning now:
 - **Negative test:** a test with bad input that should be refused. A wrong code gives `INVALID_CODE`.
 - **Edge case:** a test right at a limit. A code used at exactly 10 minutes.
 
-!!! success "Check: you should now be able to"
-    Name the nine steps in order, and say what you have at the end of each one.
-
 ## When it goes wrong
 
 Real tasks don't always follow the plan. Here is what to do when a step stalls:
@@ -91,16 +76,12 @@ Real tasks don't always follow the plan. Here is what to do when a step stalls:
 - **Step 7 stalls: the tests keep failing for strange reasons.** Go back to the smoke test. If even that fails, the problem is the environment, not your tests.
 - **The ask changes halfway.** It happens. Go back to step 1 for the changed part only, update your plan, and tell your lead what moved.
 
-## Common mistakes
+- **Skipping step 6 because the task is small.** Even a five-line plan in a chat message counts.
+- **Doing step 7 all at once.** Run each test as soon as you write it. Ten tests written blind fail in ten confusing ways.
+- **Treating step 9 as optional.** A five-minute log entry is how a new area slowly becomes your strength.
 
-!!! warning "Common mistakes"
-    - **Skipping step 6 because the task is small.** Even a five-line plan in a chat message counts.
-    - **Doing step 7 all at once.** Run each test as soon as you write it. Ten tests written blind fail in ten confusing ways.
-    - **Treating step 9 as optional.** A five-minute log entry is how a new area slowly becomes your strength.
-
-!!! failure "If you see this error"
-    **`{"error": {"code": "VALIDATION_ERROR", ... "field": "new_password", "message": "String should have at least 8 characters"}}`**
-    The shop refused a weak password. If you were testing that on purpose, this is a negative test that passed: write it down as a result. It is not a problem with your setup.
+**`{"error": {"code": "VALIDATION_ERROR", ... "field": "new_password", "message": "String should have at least 8 characters"}}`**
+The shop refused a weak password. If you were testing that on purpose, this is a negative test that passed: write it down as a result. It is not a problem with your setup.
 
 ## Try it yourself
 

@@ -8,16 +8,15 @@ tags:
 nav_title: "Cheat sheets"
 order: 10
 summary: "One-page reminders: SQL, pytest, HTTP, Git, Linux, Docker and more."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "toolbox/cheat_sheets"
 ---
 
-# Cheat Sheets for Testers: SQL, HTTP, pytest, Playwright, Gherkin, Git, Linux and Docker
+# Cheat sheets for testers
 
 You know the command exists. You've used it before. Now, in the middle of a task, you can't remember if it's `-k` or `-m`, `LEFT JOIN` or `JOIN`, `get_by_label` or `get_by_placeholder`. A web search gives you an answer for another tool, an old version, or a long article. These sheets give the answer in one line, for the tools on this site.
 
-!!! example "The problem"
-    **You, during a release check:** "I need to find orders whose customer was deleted. How did that SQL go again?"
+**You, during a release check:** "I need to find orders whose customer was deleted. How did that SQL go again?"
 
 ## Step 1: Pick the sheet for the task
 

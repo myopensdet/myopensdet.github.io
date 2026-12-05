@@ -9,16 +9,15 @@ tags:
 nav_title: "Everyday tools"
 order: 50
 summary: "Copy a request as curl, turn it into a pytest test, debug it in VS Code."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "infrastructure/everyday_tools"
 ---
 
-# Everyday Tools for Testers: From a Copied Request to a Test, Step by Step
+# Everyday tools for testers
 
 Most API tests start the same way: someone clicks through the app, finds the one request that matters, and says "can we have a test for this?". This guide takes that request from the browser (or Postman, or Bruno) to a pytest test that runs every day, without typing the request by hand, and without pasting anyone's token into the code.
 
-!!! example "The situation"
-    **Your lead:** "Adding a product works in the app. Can you turn that into an automated check before the release?"
+**Your lead:** "Adding a product works in the app. Can you turn that into an automated check before the release?"
 
 ## Step 1: Get the kit
 
@@ -97,7 +96,6 @@ import os
 import requests
 
 BASE_URL = os.environ.get("BASE_URL", 'https://dummyjson.com')
-
 
 def test_post_products_add():
     headers = {'accept': 'application/json'}

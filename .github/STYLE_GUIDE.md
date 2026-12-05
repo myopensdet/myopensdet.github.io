@@ -11,7 +11,7 @@ Contents: [Content standards](#7-content-standards) ·
 
 ### 7.1 Topic playbook: "First time? Start here"
 
-Every topic's `index.md` is a playbook for someone doing this for the first time at work. It walks through one realistic request (for example, "Your manager says: we're adding BDD, can you set it up?") from start to finish, in these steps:
+Every topic's `index.md` is a playbook for someone doing this for the first time at work. It walks through one realistic request (for example, "Your manager says: we're adding BDD, can you set it up?") from start to finish. The steps follow the [9-step playbook](../docs/working-as-a-qa/learning-a-new-area/index.md), in this order. Keep the number, but name each heading for the topic: "4. Run the shop tests", not "4. Get something running".
 
 1. **Understand the ask.** Questions to ask your lead on day one: what system, why now, what "done" means, deadline, environments, access.
 2. **Picture the system.** A simple diagram of what you are testing and where the data flows.
@@ -23,23 +23,25 @@ Every topic's `index.md` is a playbook for someone doing this for the first time
 8. **Report and get feedback.** What to show your team, and how.
 9. **Keep learning on your own.** What to read next, practice ideas, and official docs to bookmark.
 
-Each playbook also has a **"How an experienced SDET thinks about this"** box, a **"Red flags"** box (signs the plan is going wrong), a **"Jump to what you need"** link list, and an **"Official resources"** list at the end.
+Each playbook also has a **"Jump to what you need"** link list near the top. After step 9 come two short sections: **"Habits and warning signs"** (how an experienced SDET works here, and signs the work is going wrong) and **"If you get stuck"**. Then the templates and an **"Official resources"** list.
+
+The request, and the everyday comparison, are plain text at the top of the page, not boxes.
 
 ### 7.2 Lesson page template (top to bottom)
 
-Updated 2026-11-22. The Python lessons follow it; older lessons move to it as they are rewritten. The starting file is `_new_topic_template/docs/lesson.md`.
+Updated 2026-12-05. Every lesson follows it. The starting file is `_new_topic_template/docs/lesson.md`.
 
-1. Title, and two to four plain sentences: what the idea is and why a tester meets it.
-2. **"Before you start"** box: prerequisites as links, the tool version, and the example file.
-3. **"Why testers need this":** a real work situation with realistic (fake) test data, and what goes wrong without the idea.
-4. **"How it works":** a short explanation and at least one diagram, with a one-line caption. Diagrams must read on a phone: three columns at most, or top to bottom.
-5. **"The code":** pulled from `modules/`, with the command to run it and the real output. The topic test checks the output on the page.
-6. **"Line by line":** the lines a beginner would stop at, grouped by part.
-7. **"How it is used in a real QA project":** where it shows up at work, with links onwards.
-8. **"Your task":** an exercise with a test, and the solution in a collapsed block.
-9. **"When it goes wrong":** real error messages, reproduced on the stated version, each with its meaning and fix.
-10. **References:** every source used, plus the tool version and the date the links were checked.
-11. Footer: previous / next, "Edit this page on GitHub", feedback widget, author line.
+1. Title, short and in sentence case: "Markers in pytest", not "Markers in pytest: Smoke, Nightly and API". The `title:` in the front matter can be longer, for search.
+2. Two to four plain sentences: what the idea is, an everyday comparison, and why a tester meets it at work. Plain text, no box and no heading.
+3. **"Before you start"** box: prerequisites as links, the tool version, and the example file.
+4. **The main part,** under one or more headings named for what the reader does on this page, like "Call the API, then read the row". Never a fixed label like "Step by step" or "The code". It holds the diagram, the code pulled from `modules/`, the command, the real output, and what the important lines do.
+5. **Where it's used at work,** when it adds something, under a heading named for this page.
+6. **"When it goes wrong":** real error messages, reproduced on the stated version, each with its meaning and fix. The usual mistakes go here too, as plain points.
+7. **"Try it yourself"** or **"Your task":** an exercise, and the solution in a collapsed block.
+8. **References:** every source used, plus the tool version and the date the links were checked.
+9. Footer: previous / next, "Edit this page on GitHub", feedback widget, author line.
+
+Give each page the parts it needs. A short page can skip part 5; a page about a tool can have several main headings. Don't add a box or a heading only because other pages have one.
 
 No quizzes or "Quick check" sections, and no "What you will learn" list: they repeat the page. Define a term once, link it to the Glossary, and don't repeat the definition.
 
@@ -134,7 +136,7 @@ Every page should read as if a real person wrote it from their own work and rese
 
 Every explanation must make sense to a curious 10-year-old reading it with no help. Technical words are allowed, but only after they are explained.
 
-- Each concept page opens with an **"In plain words"** box: two or three sentences and an everyday comparison, before any technical detail. Example: "A database is like a giant, super-organized notebook. Each table is one page, and each row is one line on that page."
+- Each concept page opens with two or three plain sentences and an everyday comparison, before any technical detail. Plain text, not a box. Example: "A database is like a giant, super-organized notebook. Each table is one page, and each row is one line on that page."
 - Every concept gets a **picture**: a diagram, an illustration or an annotated screenshot.
 - Sentences stay short (aim for under 20 words). One idea per paragraph.
 - No unexplained abbreviations. Write "API (Application Programming Interface): a way for two programs to talk" the first time on every page.
@@ -199,7 +201,6 @@ spaces as `-`.
 
 | Box | Use it for |
 | --- | --- |
-| `!!! info "In plain words"` | The everyday explanation at the top of a concept page |
 | `!!! tip` | A shortcut or a good habit |
 | `!!! warning` | Something that can go wrong or cost time |
 | `!!! danger` | Something that can lose data or leak a secret |

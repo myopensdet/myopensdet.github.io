@@ -9,16 +9,15 @@ tags:
 nav_title: "Networking for testers"
 order: 70
 summary: "Name, port, certificate, answer: find which step breaks, with a ready script."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "infrastructure/networking_for_testers"
 ---
 
-# Networking for Testers: Find Where a Request Breaks, Step by Step
+# Networking for testers
 
 "The test site doesn't work" can mean ten different things, and only some of them are bugs in the app. A tester who can say **which step** fails saves everyone an hour: "the name doesn't resolve on the VPN", "the certificate expired yesterday", "the port is open but the app doesn't answer". This guide teaches those steps, with a script that checks them for you.
 
-!!! example "The situation"
-    **A developer, in the team chat:** "Tests failed with 'connection error' again. Is it the network or the app?"
+**A developer, in the team chat:** "Tests failed with 'connection error' again. Is it the network or the app?"
 
 ## Step 1: Get the kit
 

@@ -8,33 +8,15 @@ tags:
 nav_title: "What static testing is"
 order: 10
 summary: "What you can check without running anything, and why it saves so much time."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# What Is Static Testing? Checking Work Without Running It
+# What is static testing?
 
 Most people think testing means running the app and clicking. But a lot of testing happens before there is anything to run. Reading a story and asking "what happens if the card is expired?" is testing. So is a tool that reads your code and says "this line can never be true". This lesson explains static testing, and why it often finds bugs more cheaply than anything else.
 
-!!! note "Before you start"
-    You don't need any earlier lesson, and you don't need to install anything.
-    A **user story** is a short description of a feature from the user's side, usually with a list of **acceptance criteria**: the things it must do to count as finished.
-
-## What you will learn
-
-- The difference between static and dynamic testing
-- What you can test statically: stories, specs, test plans, code
-- What static testing finds best, and what it can't find
-- Where it fits in a normal week on a team
-
-## Why this matters at work
-
-A gap found in a story costs a message and five minutes. The same gap found after the code is written costs a bug report, a fix, a review and a retest, often days. Found by a customer, it costs all that plus their trust. Teams that review early spend less time on rework, and testers who review early are pulled into planning instead of waiting at the end.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A spell checker reads your letter before you send it. It doesn't need to post the letter to find a typo. That's static checking.
-    Sending the letter and seeing if it arrives is dynamic checking. You need both, but the spell checker is faster and cheaper, so it goes first.
+A spell checker reads your letter before you send it. It doesn't need to post the letter to find a typo. That's static checking.
+Sending the letter and seeing if it arrives is dynamic checking. You need both, but the spell checker is faster and cheaper, so it goes first.
 
 | | Static testing | Dynamic testing |
 | --- | --- | --- |
@@ -44,7 +26,13 @@ A gap found in a story costs a message and five minutes. The same gap found afte
 | Finds | Unclear rules, missing cases, contradictions, risky code | Wrong behaviour, crashes, slowness |
 | When | As early as the first draft | When something runs |
 
-## Step by step
+A gap found in a story costs a message and five minutes. The same gap found after the code is written costs a bug report, a fix, a review and a retest, often days. Found by a customer, it costs all that plus their trust. Teams that review early spend less time on rework, and testers who review early are pulled into planning instead of waiting at the end.
+
+!!! note "Before you start"
+    You don't need any earlier lesson, and you don't need to install anything.
+    A **user story** is a short description of a feature from the user's side, usually with a list of **acceptance criteria**: the things it must do to count as finished.
+
+## What it finds, and what it can't
 
 1. **Know what you can test statically.** Almost anything written down:
 
@@ -74,25 +62,18 @@ A gap found in a story costs a message and five minutes. The same gap found afte
     | Before every commit | Tools check the code: Ruff, gitleaks | Automatic |
     | In every pull request | People review code and tests | Developers and testers |
 
-    !!! success "Check: you should now be able to"
-        Explain static and dynamic testing in one sentence each, list four things you can test statically, and say one thing static testing can't find.
-
 ## When it goes wrong
 
 - **Nobody shows you stories before the sprint.** Ask to join the refinement meeting, or ask the product owner to share stories two days before planning. Offer something back: "I'll send questions, so planning goes faster."
 - **Your review comments are seen as "slowing things down".** Keep the first reviews small and useful: three good questions beat twenty small ones. When one of your questions prevents a rework later, point to it.
 - **The story is "just an idea" and too early to review.** That's the best time. Ask the big questions now (who, why, what if it fails), and the detailed ones later.
 
-## Common mistakes
+- **Waiting for the code to start testing.** By then, the cheapest bugs have become expensive ones.
+- **Reviewing only for typos.** The value is in missing cases and two meanings, not spelling.
+- **Thinking static testing replaces running the app.** It finds different bugs. You need both.
 
-!!! warning "Common mistakes"
-    - **Waiting for the code to start testing.** By then, the cheapest bugs have become expensive ones.
-    - **Reviewing only for typos.** The value is in missing cases and two meanings, not spelling.
-    - **Thinking static testing replaces running the app.** It finds different bugs. You need both.
-
-!!! failure "If you see this error"
-    **"We'll find it in testing."**
-    You will hear this. Answer with cost: "Yes, and then it is a bug, a fix and a retest. If we ask now, it is one message." Then ask the question anyway.
+**"We'll find it in testing."**
+You will hear this. Answer with cost: "Yes, and then it is a bug, a fix and a retest. If we ask now, it is one message." Then ask the question anyway.
 
 ## Try it yourself
 

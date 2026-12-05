@@ -8,33 +8,15 @@ tags:
 nav_title: "Reading official docs fast"
 order: 40
 summary: "Find the part of the docs you need in minutes, not hours."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Reading Official Docs Fast: Find the Part You Need in Minutes
+# Reading official docs fast
 
 Nobody reads documentation from start to finish. Good testers don't either. They know how to jump straight to the one page that answers their question, read it carefully, and stop. This lesson shows you how.
 
-!!! note "Before you start"
-    Read [Asking the right questions](asking-the-right-questions.md) first: your questions tell you what to look for.
-    **Official docs** are the pages written by the people who made the tool or the app. They are the most trustworthy source you have.
-
-## What you will learn
-
-- Why official docs come before blog posts and videos
-- The four kinds of pages most docs have, and which one to open first
-- How to read an API page: the fields, the rules and the answers
-- How to make sure you are reading the right version
-
-## Why this matters at work
-
-Every new area comes with new docs: a tool, a library, an API. Reading all of it would take days. Reading none of it means guessing. The skill is to find the one page that answers your question. It is a skill you will use every single week, and it gets faster with practice.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A cookbook has hundreds of recipes, but you are only cooking one tonight. You use the index, go to that page, and read it carefully.
-    Docs are the same. You don't read the whole book. You find tonight's recipe.
+A cookbook has hundreds of recipes, but you are only cooking one tonight. You use the index, go to that page, and read it carefully.
+Docs are the same. You don't read the whole book. You find tonight's recipe.
 
 Most documentation has four kinds of pages. This idea comes from a well-known guide called [Diátaxis](https://diataxis.fr/), and once you see it, you will notice it on almost every docs site:
 
@@ -54,7 +36,13 @@ flowchart LR
 
 Testers spend a lot of time in reference pages, because that is where the limits are written down. And limits are where bugs live.
 
-## Step by step
+Every new area comes with new docs: a tool, a library, an API. Reading all of it would take days. Reading none of it means guessing. The skill is to find the one page that answers your question. It is a skill you will use every single week, and it gets faster with practice.
+
+!!! note "Before you start"
+    Read [Asking the right questions](asking-the-right-questions.md) first: your questions tell you what to look for.
+    **Official docs** are the pages written by the people who made the tool or the app. They are the most trustworthy source you have.
+
+## Get what you need from the docs
 
 Say you need to know exactly what the reset endpoint expects. That is a reference question.
 
@@ -105,25 +93,18 @@ Say you need to know exactly what the reset endpoint expects. That is a referenc
 
 6. **Check the version.** Docs change between versions, and reading the wrong version is a classic way to lose an afternoon. Most API docs show the version at the top of the page (this shop's says 1.0.0). For tools, find the version picker on the docs site and match it to what you installed.
 
-    !!! success "Check: you should now have"
-        One reference page found, its rules listed, a test idea for each rule, and one rule checked for real.
-
 ## When it goes wrong
 
 - **The docs say one thing, the app does another.** Congratulations, you found something. Either the app or the docs is wrong. Write down both, with the exact request, and report it. Don't quietly assume the docs are right.
 - **There are no docs.** It happens more than you would hope. Then the existing tests and the code are your docs (see [Learning from code and examples](learning-from-code-and-examples.md)), and a developer is your best friend for 15 minutes.
 - **The docs are huge and you can't find anything.** Search for the exact error message or field name you are dealing with, in quotes. It is far more precise than searching for a topic.
 
-## Common mistakes
+- **Starting with a random blog post.** It may be old, wrong, or about another version. Start with the official docs.
+- **Reading a tutorial when you need a reference.** Tutorials skip the limits, and limits are what testers need.
+- **Trusting the docs blindly.** Docs can be wrong. When the app and the docs disagree, that is a finding: report it.
 
-!!! warning "Common mistakes"
-    - **Starting with a random blog post.** It may be old, wrong, or about another version. Start with the official docs.
-    - **Reading a tutorial when you need a reference.** Tutorials skip the limits, and limits are what testers need.
-    - **Trusting the docs blindly.** Docs can be wrong. When the app and the docs disagree, that is a finding: report it.
-
-!!! failure "If you see this error"
-    **`{"error": {"code": "NOT_FOUND", "message": "Not Found", ...}}` when you try an endpoint from a blog post**
-    The post is about another version, or another app. Go back to the official docs for your version.
+**`{"error": {"code": "NOT_FOUND", "message": "Not Found", ...}}` when you try an endpoint from a blog post**
+The post is about another version, or another app. Go back to the official docs for your version.
 
 ## Try it yourself
 

@@ -8,33 +8,21 @@ tags:
 nav_title: "Reading other people's code"
 order: 110
 summary: "Find your way around code you didn't write: predict, run, and check."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Reading Other People's Code: Find Your Way Around a Test Suite You Didn't Write
+# Reading other people's code
 
 On a new team, you'll read far more code than you write. Someone else's test suite, someone else's framework, the app's code when you're hunting a bug. Nobody reads it top to bottom like a book. This lesson gives you a method: start from what runs, read names before details, guess what happens, then run it and check your guess.
+
+Reading code is like visiting a new city. You don't walk every street. You find the station, the main road and the place you need, and look at the rest when you get there.
+
+When a test fails, you need to understand the test and the code it checks, often written by people who have left. The faster you can read, the faster you can say "this is a real bug" or "this test is wrong". The [learning from code and examples](../working-as-a-qa/learning-a-new-area/learning-from-code-and-examples.md) lesson covers the same habit for whole projects.
 
 !!! note "Before you start"
     Do the earlier lessons first, especially [Functions](functions.md) and [If and loops](conditions-and-loops.md).
 
-## What you will learn
-
-- Where to start reading in an unfamiliar project
-- How to read a function quickly: name, inputs, output, then body
-- The "predict, then run" habit
-- How to look inside running code with `print` and `breakpoint()`
-
-## Why this matters at work
-
-When a test fails, you need to understand the test and the code it checks, often written by people who have left. The faster you can read, the faster you can say "this is a real bug" or "this test is wrong". The [learning from code and examples](../working-as-a-qa/learning-a-new-area/learning-from-code-and-examples.md) lesson covers the same habit for whole projects.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Reading code is like visiting a new city. You don't walk every street. You find the station, the main road and the place you need, and look at the rest when you get there.
-
-## Step by step
+## Find your way into a codebase
 
 1. **Start from what runs.** In a test project, that's the tests. Read the test names first: `test_refund_is_refused_on_day_31` tells you what the code should do before you read a line of it. In a script, find `if __name__ == "__main__":` at the bottom and follow what it calls.
 
@@ -70,9 +58,6 @@ When a test fails, you need to understand the test and the code it checks, often
 
 6. **Write down what you learned.** A short note, like "refund checks: order matters, refunded first", saves you an hour next month. A [learning log](../working-as-a-qa/learning-a-new-area/index.md#templates) is made for this.
 
-    !!! success "Check: you should now be able to"
-        Start reading an unfamiliar project from its tests or entry point, predict what a piece of code does, then check it by running it.
-
 ## When it goes wrong
 
 - **The code is huge and you don't know where to start.** Pick one test that fails, or one feature you need to test, and follow only that path. Ignore everything else for now.
@@ -80,16 +65,12 @@ When a test fails, you need to understand the test and the code it checks, often
 - **You've read the same function five times and still don't get it.** Copy it into a new file, give it tiny inputs, and print each step. Or ask the person who wrote it, with a precise question: "Why is refunded checked before the date?"
 - **The code uses something you've never seen**, like a decorator or `yield`. Search the exact word with "python", and read the official tutorial's section on it. Then come back.
 
-## Common mistakes
+- **Reading every line from the top.** Start from what runs, and follow one path.
+- **Guessing without checking.** Predict, then run. Your guesses get better quickly.
+- **Leaving `breakpoint()` or debug prints in the code.** Remove them before you commit.
 
-!!! warning "Common mistakes"
-    - **Reading every line from the top.** Start from what runs, and follow one path.
-    - **Guessing without checking.** Predict, then run. Your guesses get better quickly.
-    - **Leaving `breakpoint()` or debug prints in the code.** Remove them before you commit.
-
-!!! failure "If you see this error"
-    **The test run stops and waits, showing `(Pdb)`.**
-    That's a `breakpoint()` someone left in the code. Type `c` and press Enter to continue, then find and remove the line. Searching the project for `breakpoint(` finds it quickly.
+**The test run stops and waits, showing `(Pdb)`.**
+That's a `breakpoint()` someone left in the code. Type `c` and press Enter to continue, then find and remove the line. Searching the project for `breakpoint(` finds it quickly.
 
 ## Try it yourself
 

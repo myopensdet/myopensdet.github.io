@@ -8,35 +8,23 @@ tags:
 nav_title: "Positive and negative cases"
 order: 20
 summary: "For every rule, test what must work and what must be refused."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Positive and Negative Test Cases: Test What Works and What Must Be Refused
+# Positive and negative test cases
 
 A **positive** test case checks that something works when it should: a refund within 30 days goes through. A **negative** test case checks that something is refused when it should be: a refund on day 31 doesn't. Beginners write mostly positive cases, because that's how stories are written. But the serious bugs, like money paid out twice or a door left open, usually live on the negative side.
+
+Testing a door lock: the positive test is "the right key opens it". The negative tests are "the wrong key doesn't", "no key doesn't", and "kicking it doesn't".
+A lock that passes only the positive test isn't a lock.
+
+A feature that works for the happy customer and fails open for everyone else is a security and money problem. "Can a customer refund an item twice?" is a negative case. If nobody writes it, the first person to find out might be someone looking for free money.
 
 !!! note "Before you start"
     Read [Anatomy of a test case](anatomy-of-a-test-case.md) first. [Boundary values](../test-design/boundary-values.md) helps for the limits.
     To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
 
-## What you will learn
-
-- What positive and negative cases are
-- How to find the negative cases for any criterion
-- Why negative cases often matter more
-- A full set of automated refund tests, both kinds
-
-## Why this matters at work
-
-A feature that works for the happy customer and fails open for everyone else is a security and money problem. "Can a customer refund an item twice?" is a negative case. If nobody writes it, the first person to find out might be someone looking for free money.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Testing a door lock: the positive test is "the right key opens it". The negative tests are "the wrong key doesn't", "no key doesn't", and "kicking it doesn't".
-    A lock that passes only the positive test isn't a lock.
-
-## Step by step
+## Find the cases that should fail
 
 1. **List the criteria.** From the reviewed refund story:
 
@@ -91,9 +79,6 @@ A feature that works for the happy customer and fails open for everyone else is 
 
 6. **Watch the balance.** In this set, 5 cases are positive and 5 negative. There's no rule for the right mix, but if you see 20 positive cases and 1 negative, the negative side has been forgotten. A quick count is a useful habit.
 
-    !!! success "Check: you should now be able to"
-        Write a positive and a negative case for a criterion, using the three questions, and explain why a negative test should check the reason.
-
 ## When it goes wrong
 
 - **The story only describes success.** Most stories do. Use the three questions anyway, and send the answers to the product owner as a check: "I'm testing that day 31 is refused. Right?"
@@ -101,16 +86,12 @@ A feature that works for the happy customer and fails open for everyone else is 
 - **A negative case finds that nothing is refused.** That's a real bug, often a serious one. Report it straight away with the exact steps. If it involves money or someone else's data, tell your lead too, not only the bug tracker.
 - **The team says negative cases are "edge cases" for later.** Show them the most expensive one: "a customer can refund the same item twice". Money leaving the company usually moves it up the list.
 
-## Common mistakes
+- **Only positive cases.** The story's text guides you there. Ask the three questions on purpose.
+- **Negative tests that don't check the reason.** Refused for the wrong reason is still a bug.
+- **Calling negative cases "error tests" and skipping them when short of time.** They are often the most important ones.
 
-!!! warning "Common mistakes"
-    - **Only positive cases.** The story's text guides you there. Ask the three questions on purpose.
-    - **Negative tests that don't check the reason.** Refused for the wrong reason is still a bug.
-    - **Calling negative cases "error tests" and skipping them when short of time.** They are often the most important ones.
-
-!!! failure "If you see this error"
-    **`ModuleNotFoundError: No module named 'refunds'`**
-    Run pytest from the `examples` folder (the one with `refunds.py` in it), and use `python -m pytest`, which adds the current folder to the places Python looks.
+**`ModuleNotFoundError: No module named 'refunds'`**
+Run pytest from the `examples` folder (the one with `refunds.py` in it), and use `python -m pytest`, which adds the current folder to the places Python looks.
 
 ## Try it yourself
 

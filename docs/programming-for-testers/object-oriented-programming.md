@@ -8,17 +8,15 @@ tags:
 nav_title: "Object-oriented programming"
 order: 60
 summary: "Keep data and the actions on it together: the idea behind page objects and API clients."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Object-Oriented Programming: Classes for Devices, Page Objects and API Clients
+# Object-oriented programming
 
 So far, data sat in dictionaries and the checks sat in separate functions. A **class** puts them together. A `Device` class holds a device's ID, status and battery, plus the checks that belong to a device. Each device you make from it is an **object**. Almost every test framework is built this way: page objects, API clients and test data are classes.
 
 !!! note "Before you start"
     You need Python 3.13 and the lessons on [functions](functions.md) and [lists, tuples, sets and dictionaries](lists-tuples-sets-and-dictionaries.md). The example file is `examples/classes_demo.py`.
-
-## Why testers need this
 
 Your test suite checks gateways and temperature sensors through a device API. With plain functions and dictionaries, every test must know the dictionary keys, and it is easy to pass the wrong dictionary to the wrong function. As the suite grows, you want:
 
@@ -28,7 +26,7 @@ Your test suite checks gateways and temperature sensors through a device API. Wi
 
 Classes give you all three.
 
-## How it works
+## A plan and the things made from it
 
 A class is a plan. Objects are the things made from the plan. Each object has its own data (**attributes**) and shares the class's functions (**methods**).
 
@@ -57,7 +55,7 @@ classDiagram
 
 *A `TemperatureSensor` is a `Device` with more: the hollow arrow means it gets everything a `Device` has. The dotted arrow shows that the API client makes `Device` objects from the server's data.*
 
-## The code
+## Write a class
 
 ```python title="examples/classes_demo.py"
 --8<-- "modules/start_here/python_for_testers/examples/classes_demo.py"
@@ -77,8 +75,6 @@ True False
 Device('SNS-0041', status='offline', battery=64) None
 2 https://devices.example.test/api
 ```
-
-## Line by line
 
 **The `Device` class.**
 
@@ -107,7 +103,7 @@ Device('SNS-0041', status='offline', battery=64) None
 - After two calls, `client.requests_sent` is `2`. The object **remembers** things between calls. Functions can't do that on their own.
 - `example.test` is a domain kept for tests, so the address can never reach a real server.
 
-## How it is used in a real QA project
+## Classes in test code
 
 - **Page objects.** In UI tests, each page is a class: `LoginPage` has the page's locators and methods like `login(user, password)`. Tests call methods instead of repeating locators. See the [page object model](../automation-testing/playwright/page-object-model.md).
 - **API clients.** A class like `DeviceApiClient` holds the base URL, the session and the token, and has one method per endpoint. See [an API client class](../api-testing/api-client-class.md).

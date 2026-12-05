@@ -9,33 +9,15 @@ tags:
 nav_title: "The test pyramid"
 order: 20
 summary: "Why most tests should be small and fast, and how to check your own mix."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# The Test Pyramid: How Many Tests to Write at Each Level
+# The test pyramid
 
 Once you know the test levels, the next question is "how many of each?" The test pyramid is the most famous answer. It is simple, it is mostly right, and it is worth understanding properly, including where it stops being helpful.
 
-!!! note "Before you start"
-    Read [The test levels](the-test-levels.md) first.
-    A **pytest marker** is a label on a test, like `unit` or `ui`, that lets you run only the tests with that label.
-
-## What you will learn
-
-- What the test pyramid says, and why
-- The "ice cream cone": the upside-down shape that makes suites slow and flaky
-- How to mark your tests by level, and count them
-- How to move a test down a level safely
-
-## Why this matters at work
-
-The shape of a test suite decides how a team works. With a healthy shape, tests run in minutes, people run them all the time, and a failure points to the problem. With the wrong shape, tests take hours, people stop running them, and failures get ignored. Spotting the shape is one of the most useful things an SDET can do on a new team.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a building. The bottom floor is the widest, and holds everything up. Each floor above is a bit smaller, and the top is the smallest.
-    A test suite is built the same way. Lots of small, fast unit tests at the bottom. Fewer integration and API tests in the middle. Only a few slow UI and end-to-end tests at the top.
+Think of a building. The bottom floor is the widest, and holds everything up. Each floor above is a bit smaller, and the top is the smallest.
+A test suite is built the same way. Lots of small, fast unit tests at the bottom. Fewer integration and API tests in the middle. Only a few slow UI and end-to-end tests at the top.
 
 ```mermaid
 flowchart TB
@@ -50,7 +32,13 @@ flowchart TB
 
 The idea was made popular by Mike Cohn in his book *Succeeding with Agile*, and later by Martin Fowler's writing. The exact layers vary from team to team. The message doesn't: **write lots of small, fast tests, and few big, slow ones.**
 
-## Step by step
+The shape of a test suite decides how a team works. With a healthy shape, tests run in minutes, people run them all the time, and a failure points to the problem. With the wrong shape, tests take hours, people stop running them, and failures get ignored. Spotting the shape is one of the most useful things an SDET can do on a new team.
+
+!!! note "Before you start"
+    Read [The test levels](the-test-levels.md) first.
+    A **pytest marker** is a label on a test, like `unit` or `ui`, that lets you run only the tests with that label.
+
+## Count your tests by level
 
 1. **Understand why the bottom is wide.** Lower tests are faster, cheaper to write, and when they fail they point at one place. In our example shop, 7 unit tests ran in 0.03 seconds. A browser test can take seconds on its own, and can fail because of a slow page, a moved button, or a network blip.
 
@@ -88,7 +76,7 @@ The idea was made popular by Mike Cohn in his book *Succeeding with Agile*, and 
     Total: 13 tests
     ```
 
-    Widest at the bottom. That is the shape you want. An upside-down suite gets a warning at the end of the report, like the one on the [topic page](index.md#4-get-something-running).
+    Widest at the bottom. That is the shape you want. An upside-down suite gets a warning at the end of the report, like the one on the [topic page](index.md#4-see-the-shape-of-the-suite).
 
 5. **Move a test down a level, safely.** When you find a UI test that really checks a rule, move the check down in this order:
 
@@ -107,25 +95,18 @@ The idea was made popular by Mike Cohn in his book *Succeeding with Agile*, and 
     | Every pull request | `pytest -m "not ui and not e2e"` |
     | Before a release, or every night | Everything |
 
-    !!! success "Check: you should now be able to"
-        Draw the pyramid, describe the ice cream cone, mark tests by level, and count them with the pyramid report.
-
 ## When it goes wrong
 
 - **Your report shows an ice cream cone, and the team is busy.** Don't try to fix everything. Pick the slowest or flakiest area, move a few tests down, and show the time saved. Small wins buy you time for the rest.
 - **The code is hard to unit test.** That is common in older code. Use API tests as your wide base for now, and ask developers to write unit tests for all new code. Over time, the bottom fills in.
 - **Someone says "the pyramid is outdated".** They might be thinking of the [testing trophy](the-testing-trophy.md), which is a fair point for some kinds of apps. The shared idea is the same: fast, focused tests first, a few slow ones on top.
 
-## Common mistakes
+- **Chasing exact percentages.** No rule says "70% unit". Look at the shape, the speed and how much people trust the suite.
+- **Deleting UI tests without moving the check down first.** You lose protection without noticing.
+- **Counting tests but not looking at what they check.** 500 unit tests of getters and setters don't make a healthy suite.
 
-!!! warning "Common mistakes"
-    - **Chasing exact percentages.** No rule says "70% unit". Look at the shape, the speed and how much people trust the suite.
-    - **Deleting UI tests without moving the check down first.** You lose protection without noticing.
-    - **Counting tests but not looking at what they check.** 500 unit tests of getters and setters don't make a healthy suite.
-
-!!! failure "If you see this error"
-    **`ERROR: Unknown marker(s) in '-m' expression: unti. Use 'pytest --markers' to see available markers.`**
-    You misspelled a level name after `-m`. Because `pytest.ini` lists the levels and turns on `--strict-markers`, pytest stops instead of silently running nothing. Fix the spelling, or run `pytest --markers` to see the names.
+**`ERROR: Unknown marker(s) in '-m' expression: unti. Use 'pytest --markers' to see available markers.`**
+You misspelled a level name after `-m`. Because `pytest.ini` lists the levels and turns on `--strict-markers`, pytest stops instead of silently running nothing. Fix the spelling, or run `pytest --markers` to see the names.
 
 ## Try it yourself
 

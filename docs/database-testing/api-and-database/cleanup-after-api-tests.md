@@ -9,33 +9,21 @@ tags:
 nav_title: "Cleanup after API tests"
 order: 40
 summary: "Rollback can't undo what the app saved. Track it and delete it."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Clean Up After API Tests: Rows the App Saved
+# Clean up after API tests
 
 In [Database testing](../transactions-and-cleanup.md), every test ran inside a transaction that was rolled back at the end. That trick stops working the moment an API is involved: **the app saves through its own connection, and your rollback can't reach it.** This lesson shows the proof, and the cleanup that works instead.
+
+You borrow a friend's kitchen. You can't "undo" the cooking, but you can wash every dish you used, in the right order: pans before you put the stove cover back. The tracker is your list of dishes.
+
+A shared test environment fills up with "test1@example.com" rows from every test run. Then a test fails because the email is "already taken", someone deletes data by hand, and a colleague's test data disappears with it. Tests that clean up after themselves stop all of this.
 
 !!! note "Before you start"
     Read [seed then call](seed-then-call.md) and [transactions and cleanup](../transactions-and-cleanup.md).
 
-## What you will learn
-
-- Why rollback doesn't undo an API's writes
-- A cleanup tracker that deletes every row a test made, newest first
-- Unique test data that never clashes
-- Why cleanup must wait until the app has finished
-
-## Why this matters at work
-
-A shared test environment fills up with "test1@example.com" rows from every test run. Then a test fails because the email is "already taken", someone deletes data by hand, and a colleague's test data disappears with it. Tests that clean up after themselves stop all of this.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    You borrow a friend's kitchen. You can't "undo" the cooking, but you can wash every dish you used, in the right order: pans before you put the stove cover back. The tracker is your list of dishes.
-
-## Step by step
+## Leave the database as you found it
 
 1. **See that rollback doesn't work.** Open a transaction on the test's connection, make a customer through the API, then roll back:
 
@@ -88,25 +76,18 @@ A shared test environment fills up with "test1@example.com" rows from every test
              0 |          0 |      0
     ```
 
-    !!! success "Check: you should now be able to"
-        Explain why rollback doesn't clean up API writes, and track and delete every row a test makes, after the app has finished with it.
-
 ## When it goes wrong
 
 - **`AssertionError: Clean-up failed, rows left behind:`.** A row couldn't be deleted. Most often another table points at it, and the test made that row without `cleanup.add`. Add it.
 - **The app's log shows errors, and every test passed.** Cleanup is racing the app's background work. Wait for it to finish first, as `place_order` does.
 - **Rows left behind after a run was killed.** The pipeline stopped it, or the computer went to sleep, so teardown never ran. Use the unique tag to find and delete them: `WHERE email LIKE 'test.%@example.com'`.
 
-## Common mistakes
+- **Cleaning up at the start of the next run.** Rows stay for hours, and you may delete a colleague's data.
+- **`DELETE FROM customers` with no `WHERE`.** On a shared database, that deletes everyone's data. Delete by the ids you tracked.
+- **Cleanup inside the test body.** A failed assert skips it. Fixtures run their teardown even when the test fails.
 
-!!! warning "Common mistakes"
-    - **Cleaning up at the start of the next run.** Rows stay for hours, and you may delete a colleague's data.
-    - **`DELETE FROM customers` with no `WHERE`.** On a shared database, that deletes everyone's data. Delete by the ids you tracked.
-    - **Cleanup inside the test body.** A failed assert skips it. Fixtures run their teardown even when the test fails.
-
-!!! failure "If you see this error"
-    **`psycopg.errors.ForeignKeyViolation: update or delete on table "customers" violates foreign key constraint "orders_customer_id_fkey" on table "orders"`**
-    You're deleting a row while another row still points at it. Delete newest first, and make sure every row the test made is tracked.
+**`psycopg.errors.ForeignKeyViolation: update or delete on table "customers" violates foreign key constraint "orders_customer_id_fkey" on table "orders"`**
+You're deleting a row while another row still points at it. Delete newest first, and make sure every row the test made is tracked.
 
 ## Try it yourself
 

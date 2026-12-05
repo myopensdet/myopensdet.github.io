@@ -9,33 +9,21 @@ tags:
 nav_title: "Verify an API write"
 order: 20
 summary: "Call the API, then read the row and check each value."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Verify an API Write in the Database With pytest
+# Verify an API write in the database with pytest
 
 This is the core pattern of the topic: **call the API, read the row, check the values.** It needs two helpers, one for the API and one for the database, and a few fixtures that hand them to each test.
+
+Two windows open side by side: the app on the left, the database on the right. Click "Order" on the left, then look on the right. The test does exactly that, in code.
+
+The pattern is the same for every write your API does: create, update, delete, cancel. Get one test right, and the rest are copies with different values.
 
 !!! note "Before you start"
     Read [why check the database](why-check-the-database.md). Have the practice API running and the [template project](index.md#templates) open.
 
-## What you will learn
-
-- A small API helper and a small database helper
-- How the test reads the database the app writes to
-- How to check one write completely: values, side effects, and a refused request
-- How to mark a known bug so the run stays green, and turns red when it's fixed
-
-## Why this matters at work
-
-The pattern is the same for every write your API does: create, update, delete, cancel. Get one test right, and the rest are copies with different values.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Two windows open side by side: the app on the left, the database on the right. Click "Order" on the left, then look on the right. The test does exactly that, in code.
-
-## Step by step
+## Call the API, then read the row
 
 1. **Read the helpers.** `helpers/clients.py`:
 
@@ -100,25 +88,18 @@ The pattern is the same for every write your API does: create, update, delete, c
 
     The failure says what was saved and what should have been. That line goes straight into the bug report.
 
-    !!! success "Check: you should now be able to"
-        Write a test that calls the API, reads the saved row, and checks its values, its side effects, and what a refused request leaves behind.
-
 ## When it goes wrong
 
 - **The row is there in `psql`, but the test gets `None`.** The test is reading another database. Print `DATABASE_URL` and compare it with the app's.
 - **Your test inserts a row, and the app answers 404 for it.** The insert wasn't committed. `Db` uses autocommit for this reason.
 - **An xfail test shows XFAIL, but for the wrong reason.** While writing this page, a test called a helper with names that no longer existed. It raised `NameError: name 'api' is not defined`, and pytest still showed XFAIL, because a plain xfail accepts any error. `raises=AssertionError` fixes that: only a failed check counts as the expected failure.
 
-## Common mistakes
+- **`assert saved["total"] == 49.98`.** That compares a `Decimal` with a float. Use `Decimal("49.98")`.
+- **An xfail without `strict=True`.** When the developers fix the bug, the test passes quietly and nobody removes the mark. Strict turns that into a failure you see.
+- **An xfail without `raises=`.** A typo in the test hides behind the known bug.
 
-!!! warning "Common mistakes"
-    - **`assert saved["total"] == 49.98`.** That compares a `Decimal` with a float. Use `Decimal("49.98")`.
-    - **An xfail without `strict=True`.** When the developers fix the bug, the test passes quietly and nobody removes the mark. Strict turns that into a failure you see.
-    - **An xfail without `raises=`.** A typo in the test hides behind the known bug.
-
-!!! failure "If you see this error"
-    **`[XPASS(strict)] Practice API bug: a price sent by the client is saved`**
-    The bug is fixed. Remove the `xfail` mark: the test is now a normal test that keeps the bug from coming back.
+**`[XPASS(strict)] Practice API bug: a price sent by the client is saved`**
+The bug is fixed. Remove the `xfail` mark: the test is now a normal test that keeps the bug from coming back.
 
 ## Try it yourself
 

@@ -9,33 +9,15 @@ tags:
 nav_title: "Choosing the right level"
 order: 50
 summary: "Five questions that tell you where each new test belongs."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Choosing the Right Test Level: A Decision Chart for Every Test Idea
+# Choosing the right test level
 
 You know the levels and the shapes. Now comes the part you will do every week at work: a new feature arrives, you have a list of test ideas, and you have to decide where each one goes. This lesson gives you five questions to ask, and walks through a real feature with them.
 
-!!! note "Before you start"
-    Read [The test levels](the-test-levels.md) and [The test pyramid](the-test-pyramid.md) first.
-    You don't need to install anything for this lesson.
-
-## What you will learn
-
-- The one question behind every level choice
-- A five-question decision chart you can use for any test idea
-- A worked example: sorting the test ideas for a new coupon feature
-- What to do when an idea fits no level, or several
-
-## Why this matters at work
-
-Choosing the level is a small decision you make many times a day. Get it right, and the suite stays fast and trusted. Get it wrong a hundred times, and you end up with the ice cream cone from the [topic page](index.md#4-get-something-running). It is also a question that comes up in interviews: "How would you test this feature?" A good answer always says *at which level*, and why.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a doctor. For a sore throat, they look in your mouth. They don't order a full body scan.
-    Testing works the same way. Use the smallest, quickest check that can really find the problem. Save the big, slow checks for problems only they can find.
+Think of a doctor. For a sore throat, they look in your mouth. They don't order a full body scan.
+Testing works the same way. Use the smallest, quickest check that can really find the problem. Save the big, slow checks for problems only they can find.
 
 The one question behind it all is: **"What is the lowest level that can really catch this bug?"**
 
@@ -53,7 +35,13 @@ flowchart TB
     Q5 -- No --> M["Manual or exploratory check"]
 ```
 
-## Step by step
+Choosing the level is a small decision you make many times a day. Get it right, and the suite stays fast and trusted. Get it wrong a hundred times, and you end up with the ice cream cone from the [topic page](index.md#4-see-the-shape-of-the-suite). It is also a question that comes up in interviews: "How would you test this feature?" A good answer always says *at which level*, and why.
+
+!!! note "Before you start"
+    Read [The test levels](the-test-levels.md) and [The test pyramid](the-test-pyramid.md) first.
+    You don't need to install anything for this lesson.
+
+## Put each test idea at a level
 
 1. **Get the decision chart.** It is one page. Copy it from the [topic page](index.md#templates), or read it here:
 
@@ -99,9 +87,6 @@ flowchart TB
     - Each UI or end-to-end test checks something no lower test can? Yes.
     - Nothing tested at three levels? Yes. The 10% rule is tested once, low down.
 
-    !!! success "Check: you should now be able to"
-        Take a list of test ideas, run each one through the five questions, and explain the level you chose in one sentence.
-
 ## When it goes wrong
 
 - **An idea fits two levels.** Pick the lower one. If you are still unsure, write the lower test first and ask: "If this passes, would I still worry?" If yes, add one test a level higher.
@@ -109,16 +94,12 @@ flowchart TB
 - **The team wants every idea as a UI test, "because that is what users see".** Show them step 3 of [the test levels](the-test-levels.md) lesson: the bug that seven unit tests missed and one integration test caught, in a fraction of a second. Then offer to keep one UI test per journey, so users' view is still covered.
 - **An idea fits no level at all.** Things like "is this easy to use?" or "does this look right?" need a person. That's not a failure of automation. Put them on the manual or exploratory list, and do them on purpose.
 
-## Common mistakes
+- **Choosing the level before listing the ideas.** You end up with "UI tests for the coupon feature" and miss the rules underneath.
+- **Repeating every detail at every level.** Test the details low. Higher up, check once that the rule reaches the user.
+- **Forgetting the manual list.** Some ideas need a human. Write them down too, or nobody will check them.
 
-!!! warning "Common mistakes"
-    - **Choosing the level before listing the ideas.** You end up with "UI tests for the coupon feature" and miss the rules underneath.
-    - **Repeating every detail at every level.** Test the details low. Higher up, check once that the rule reaches the user.
-    - **Forgetting the manual list.** Some ideas need a human. Write them down too, or nobody will check them.
-
-!!! failure "If you see this error"
-    **A test you placed at the unit level needs a database to run.**
-    Then it's not a unit test, whatever its folder says. Move it to `tests/integration`, or replace the database with a simple fake. The [mocking](../../api-testing/mocking-and-stubbing/index.md) topic shows how.
+**A test you placed at the unit level needs a database to run.**
+Then it's not a unit test, whatever its folder says. Move it to `tests/integration`, or replace the database with a simple fake. The [mocking](../../api-testing/mocking-and-stubbing/index.md) topic shows how.
 
 ## Try it yourself
 

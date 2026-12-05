@@ -8,35 +8,23 @@ tags:
 nav_title: "Risk-based testing"
 order: 30
 summary: "Score what could go wrong, and test the worst first."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Risk-Based Testing: Score What Could Go Wrong, and Test the Worst First
+# Risk-based testing
 
 **Risk-based testing** means you spend most of your testing time where a bug would hurt most and is most likely. You list what could go wrong, give each risk two numbers, and test in that order. When time runs out, and it always does, the things you skipped are the ones that mattered least, and you can say so.
+
+Before a storm, you don't check every window the same. You check the big ones facing the wind first, because they're most likely to break and would do the most damage.
+Risk is two questions: how likely is it, and how bad would it be?
+
+"Did you test everything?" has no honest yes. "I tested the riskiest things deeply, the rest lightly, and here is what I skipped" is an answer a lead can trust. It also makes your choices visible, so others can say "you scored that too low" before the release, not after.
 
 !!! note "Before you start"
     Read [Test plan](test-plan.md) first, or keep it open.
     The script needs only Python. Run the commands from the `examples` folder.
 
-## What you will learn
-
-- How to find risks for a feature
-- How to score likelihood and impact from 1 to 3
-- How to turn scores into test depth with `risk_score.py`
-- What to do with the list when time runs out
-
-## Why this matters at work
-
-"Did you test everything?" has no honest yes. "I tested the riskiest things deeply, the rest lightly, and here is what I skipped" is an answer a lead can trust. It also makes your choices visible, so others can say "you scored that too low" before the release, not after.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before a storm, you don't check every window the same. You check the big ones facing the wind first, because they're most likely to break and would do the most damage.
-    Risk is two questions: how likely is it, and how bad would it be?
-
-## Step by step
+## Score the risks and sort them
 
 1. **Find the risks.** Go through the story, rule by rule, and ask "what could go wrong, and for whom?". Then ask three people:
 
@@ -103,9 +91,6 @@ updated: "2026-11-22"
 
 7. **Use the list when time runs out.** Go down from the top. If you have to stop, stop at a line, and tell the team which risks below it got no testing. That message is part of the job.
 
-    !!! success "Check: you should now be able to"
-        Write and score a risk list, run the scorer, and explain what "deep", "normal" and "light" mean for your tests.
-
 ## When it goes wrong
 
 - **Everything is a 3.** Ask "if we could only test one of these, which one?" and keep asking. Then move the others down. If everything is high risk, nothing is.
@@ -113,16 +98,12 @@ updated: "2026-11-22"
 - **The scorer says "Likelihood must be 1, 2 or 3".** Someone wrote "high" or left it empty. The message names the row. Fix that row and run it again.
 - **A light risk turns out to be a real bug.** Fix the score for next time, and add a note: "scored 1, was a real bug, because..." Your scores get better each release.
 
-## Common mistakes
+- **Risks about code instead of users.** "The database" isn't a risk. "Refunds are saved twice" is.
+- **Scoring alone.** Ask the developer and support. They see risks you don't.
+- **Writing the list and then testing in story order anyway.** The list is the order.
 
-!!! warning "Common mistakes"
-    - **Risks about code instead of users.** "The database" isn't a risk. "Refunds are saved twice" is.
-    - **Scoring alone.** Ask the developer and support. They see risks you don't.
-    - **Writing the list and then testing in story order anyway.** The list is the order.
-
-!!! failure "If you see this error"
-    **`KeyError: 'Area'` or `KeyError: 'Risk'`**
-    The CSV is missing a column, or its name is different. The first line after the comment must be exactly `Area,Risk,Likelihood,Impact,Notes`. Spreadsheet programs sometimes rename or reorder columns when saving.
+**`KeyError: 'Area'` or `KeyError: 'Risk'`**
+The CSV is missing a column, or its name is different. The first line after the comment must be exactly `Area,Risk,Likelihood,Impact,Notes`. Spreadsheet programs sometimes rename or reorder columns when saving.
 
 ## Try it yourself
 

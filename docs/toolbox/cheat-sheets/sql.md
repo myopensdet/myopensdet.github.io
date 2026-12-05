@@ -8,10 +8,10 @@ tags:
 nav_title: "SQL"
 order: 10
 summary: "SELECT, JOIN, GROUP BY and the data checks testers run every week."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# SQL Cheat Sheet for Testers: Queries and Data Checks
+# SQL cheat sheet for testers
 
 --8<-- "modules/toolbox/cheat_sheets/templates/sql_cheat_sheet.md:3"
 

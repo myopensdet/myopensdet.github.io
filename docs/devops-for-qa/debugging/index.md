@@ -9,16 +9,15 @@ tags:
 nav_title: "Debugging toolkit"
 order: 60
 summary: "Read the failure, run it alone, logs, the debugger, curl -v and DevTools."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "infrastructure/debugging_toolkit"
 ---
 
-# Debugging Toolkit for Testers: Find the Real Cause of a Failure, Step by Step
+# Debugging toolkit for testers
 
 A red test is a question, not an answer. "Test failed" helps nobody; "the cart keeps items from the previous test, because every cart shares one list" gets fixed the same day. This guide is the routine experienced testers follow, on a small practice project with three bugs hidden in it.
 
-!!! example "The situation"
-    **Your lead:** "Three cart tests went red last night. Can you find out why before stand-up?"
+**Your lead:** "Three cart tests went red last night. Can you find out why before stand-up?"
 
 ## Step 1: Get the practice project
 

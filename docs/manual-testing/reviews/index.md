@@ -9,21 +9,19 @@ tags:
 nav_title: "Static testing and reviews"
 order: 30
 summary: "Find bugs before any code runs, by reviewing requirements and stories."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "think_like_a_tester/static_testing_and_reviews"
 ---
 
-# Static Testing and Reviews: Find Bugs Before Any Code Runs
+# Static testing and reviews
 
 The cheapest bug is the one that never gets written. If a story says "refunds should be processed fast", one developer builds "within an hour" and another builds "within a week", and both are right by the story. Static testing is checking work *without running it*: reading stories, specs, test plans and code to find problems while they are still just words. It is the earliest testing you can do, and often the most valuable.
 
-!!! info "In plain words"
-    Think of building a house. Fixing a wrong wall on the drawing takes an eraser. Fixing it after the house is built takes a hammer, a week and a lot of money.
-    A story or a spec is the drawing. Static testing is checking the drawing before anyone starts building.
+Think of building a house. Fixing a wrong wall on the drawing takes an eraser. Fixing it after the house is built takes a hammer, a week and a lot of money.
+A story or a spec is the drawing. Static testing is checking the drawing before anyone starts building.
 
-!!! example "Your task"
-    A new story arrives for the next sprint: customers can request refunds. Planning is tomorrow. Your lead asks: "Can you review the story before planning, so we don't find the gaps halfway through the sprint?"
-    This page walks through that review, from the first read to a story the team can build and test.
+A new story arrives for the next sprint: customers can request refunds. Planning is tomorrow. Your lead asks: "Can you review the story before planning, so we don't find the gaps halfway through the sprint?"
+This page walks through that review, from the first read to a story the team can build and test.
 
 ## Jump to what you need
 
@@ -33,7 +31,7 @@ The cheapest bug is the one that never gets written. If a story says "refunds sh
 - [Review types](review-types.md): from a quick look to a formal inspection, and how to give comments people act on
 - [Static analysis tools](static-analysis-tools.md): tools that read code and find bugs in seconds
 
-## 1. Understand the ask
+## 1. How deep a review they want
 
 "Review the story" can mean a quick read or a full meeting. Ask first:
 
@@ -44,7 +42,7 @@ The cheapest bug is the one that never gets written. If a story says "refunds sh
 | What do you want back? | A list of questions, and the story updated with the answers |
 | Is it already decided, or can it change? | It can change. That's the point of reviewing now |
 
-## 2. Picture the system
+## 2. Where the refund story reaches
 
 Before you look for gaps, see where the story fits. A refund touches more than one page:
 
@@ -59,14 +57,14 @@ flowchart LR
 
 Every arrow is a place where the story might be silent. What if the payment provider refuses? What does the refused email say? The picture makes the gaps easy to see.
 
-## 3. Learn just enough
+## 3. Reading for gaps
 
 You don't need a course for this. Read:
 
 1. This topic's [reviewing user stories](reviewing-user-stories.md) lesson (15 minutes): the worksheet you will use.
 2. [INVEST](https://www.agilealliance.org/glossary/invest/) on the Agile Alliance site (5 minutes): six things a good story has, a name your team may already use.
 
-## 4. Get something running
+## 4. Scan for vague words
 
 Static testing needs no running app, but it does need a tool or two. Run the [vague-word scanner](#templates) on the story:
 
@@ -88,11 +86,11 @@ line 13: "properly"  What does 'properly' look like? What is the expected result
 
 Seven questions in one second, before you have even read the story properly. The [finding ambiguity](finding-ambiguity-and-missing-cases.md) lesson shows what to do with them.
 
-## 5. Decide what to check
+## 5. Look for what is missing
 
 The scanner only finds vague words. It can't find what is *missing*. For that, go through the [user story review worksheet](#templates) section by section: who and why, acceptance criteria, missing cases, fit with the rest. The missing cases section is where most of the value is. For the refund story it finds three questions the story never asked: partial refunds, refunding twice, and orders not delivered yet.
 
-## 6. Write a one-page plan
+## 6. The questions for the product owner
 
 Here the "plan" is the list of questions, sent to the product owner before planning:
 
@@ -105,7 +103,7 @@ Here the "plan" is the list of questions, sent to the product owner before plann
 
 The full list has nine questions. You can see it in the [example review](#templates).
 
-## 7. Build in small steps
+## 7. Update the story one answer at a time
 
 Update the story one answer at a time, and keep the old wording visible until the product owner agrees. The reviewed story has seven clear criteria instead of six vague ones. Run the scanner again:
 
@@ -117,32 +115,35 @@ line 4: "support"  Support how? Which cases exactly?
 
 One flag is left, and it is fine: the story says "without calling support", meaning the support team. A tool shows you where to stop and think. You still decide.
 
-## 8. Report and get feedback
+## 8. Bring the answers to planning
 
 Bring the questions and answers to planning, not just the new story. The team sees *why* the story changed, and the developer who builds it sees the cases you will test. That usually prevents the most frustrating kind of bug report: "but the story didn't say that".
 
-## 9. Keep learning on your own
+## 9. Review one story per sprint
 
 Review one story per sprint with the worksheet, even when nobody asks. Next, read [Test cases](../test-cases/index.md) to turn the reviewed criteria into test cases, and [Test strategy and planning](../test-planning/index.md) to see where reviews fit in a test plan.
 
-!!! tip "How an experienced SDET thinks about this"
-    - Every vague word is two different features waiting to happen. Ask now, while it costs a message.
-    - The best question in a review is "what happens when it goes wrong?" Most stories only describe success.
-    - Review the work, not the person. "This criterion can't be tested" lands better than "you forgot".
-    - Tools find vague words and code mistakes. People find missing rules. You need both.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - Stories reach the sprint with words like "fast", "easy" or "etc" in the criteria.
-    - Testers see a story for the first time when the code is ready.
-    - Bug reports often end with "the story didn't say".
-    - Reviews are a meeting where one person reads aloud and nobody prepared.
-    - Static checks (Ruff, gitleaks) exist, but nobody runs them before a commit.
+- Every vague word is two different features waiting to happen. Ask now, while it costs a message.
+- The best question in a review is "what happens when it goes wrong?" Most stories only describe success.
+- Review the work, not the person. "This criterion can't be tested" lands better than "you forgot".
+- Tools find vague words and code mistakes. People find missing rules. You need both.
 
-!!! question "Stuck? Try this"
-    - **The product owner is too busy to answer.** Send the questions as a short numbered list, each with your best guess: "Recent: I'll assume 30 days unless you say otherwise." People answer "yes" or "no" to a guess much faster than to an open question.
-    - **The team says reviewing slows them down.** Count the time later. One sprint where a story changes halfway costs more than many one-hour reviews. Offer a 30-minute version: scanner plus the missing cases section only.
-    - **You don't know the business well enough to spot gaps.** You don't have to. Ask the worksheet's questions anyway: "What if it goes wrong? Who must not do this?" They work on any feature.
-    - **Your comments get ignored.** Label them. "must:" for things that block testing, "question:" for things you don't understand. The [review types](review-types.md) lesson shows how.
+Warning signs to look for:
+
+- Stories reach the sprint with words like "fast", "easy" or "etc" in the criteria.
+- Testers see a story for the first time when the code is ready.
+- Bug reports often end with "the story didn't say".
+- Reviews are a meeting where one person reads aloud and nobody prepared.
+- Static checks (Ruff, gitleaks) exist, but nobody runs them before a commit.
+
+## If you get stuck
+
+- **The product owner is too busy to answer.** Send the questions as a short numbered list, each with your best guess: "Recent: I'll assume 30 days unless you say otherwise." People answer "yes" or "no" to a guess much faster than to an open question.
+- **The team says reviewing slows them down.** Count the time later. One sprint where a story changes halfway costs more than many one-hour reviews. Offer a 30-minute version: scanner plus the missing cases section only.
+- **You don't know the business well enough to spot gaps.** You don't have to. Ask the worksheet's questions anyway: "What if it goes wrong? Who must not do this?" They work on any feature.
+- **Your comments get ignored.** Label them. "must:" for things that block testing, "question:" for things you don't understand. The [review types](review-types.md) lesson shows how.
 
 ## Templates
 

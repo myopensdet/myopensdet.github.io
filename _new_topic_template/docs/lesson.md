@@ -10,22 +10,21 @@ summary: "One plain sentence: what this lesson teaches."
 ---
 
 <!-- Lesson page (Style guide 7.2). One new idea per page.
-     No "What you will learn" list and no quiz: the sections below do that job. -->
+     No "What you will learn" list and no quiz.
+     Name the headings for what the reader does on THIS page. Never fixed labels
+     like "Step by step", "How it works" or "The code". -->
 
 # LESSON TITLE
 
-<!-- Two to four sentences: what the idea is, in plain words, and why a tester meets it. -->
+<!-- Plain text, no box and no heading: two to four sentences on what the idea
+     is, an everyday comparison, and why a tester meets it at work.
+     Real situations with fake data only. Never an invented personal story. -->
 
 !!! note "Before you start"
     <!-- Prerequisites as links, and where the example file is. -->
     You need Python 3.13 and [the previous lesson](index.md). The example file is `examples/EXAMPLE.py`.
 
-## Why testers need this
-
-<!-- A real work situation with real test data (made-up IDs, fake users).
-     Say what goes wrong without this idea. Never an invented personal story. -->
-
-## How it works
+## HEADING NAMED FOR WHAT THE READER DOES
 
 <!-- A short explanation, then one Mermaid diagram (3 columns at most, or top to
      bottom, so it reads on a phone), then a one-line caption in italics. -->
@@ -37,11 +36,9 @@ flowchart TD
 
 *Caption: what the diagram shows.*
 
-## The code
-
 <!-- Code is pulled from modules/ (never copy-pasted), so the site always shows
      the tested version. The output below must be from a real run; the topic
-     test checks that it matches. -->
+     test checks that it matches. Then explain the lines a beginner would stop at. -->
 
 ```python title="examples/EXAMPLE.py"
 --8<-- "_new_topic_template/modules/templates/example_template.py"
@@ -55,25 +52,20 @@ python EXAMPLE.py
 real output
 ```
 
-## Line by line
+<!-- Optional: a heading named for where this is used at work, with links onwards. -->
 
-<!-- Explain the lines a beginner would stop at. Group them by part of the script. -->
+## When it goes wrong
 
-## How it is used in a real QA project
+<!-- Real error messages, reproduced on the stated version. For each one:
+     the message in a text block, what it means, and the fix.
+     Then the usual mistakes, as plain points (no box). -->
 
-<!-- Where this shows up at work, with links to the lessons that go further. -->
-
-## Your task
+## Try it yourself
 
 <!-- A small exercise with a test, on realistic data. Say how to check it. -->
 
 ??? success "Solution"
     <!-- Folded by default. Explain the one or two tricky lines. -->
-
-## When it goes wrong
-
-<!-- Real error messages, reproduced on the stated version. For each one:
-     the message in a text block, what it means, and the fix. -->
 
 ## References
 

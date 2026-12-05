@@ -9,10 +9,10 @@ tags:
 nav_title: "Chaining requests"
 order: 80
 summary: "Pass a token and an id from one call to the next, with fixtures that clean up."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# Chaining Requests: Log In, Create, Use the Id, Clean Up
+# Chaining requests
 
 Real API tests are chains. Log in, and keep the token. Create a booking, and keep its id. Use both in the next request. Then delete what you made. Done badly, chains turn into one long test, where step 3 fails because step 1 did. Done with **pytest fixtures**, each test gets fresh data, and the clean-up runs even when the test fails.
 
@@ -23,8 +23,6 @@ Real API tests are chains. Log in, and keep the token. Create a booking, and kee
     export BOOKER_USERNAME=admin BOOKER_PASSWORD=password123
     ```
 
-## Why testers need this
-
 Shared test environments fill up with junk data. Tests fail because "booking 1" was changed by someone else's run, or because yesterday's failed run left 300 bookings behind. Tests that make their own data, and delete it afterwards:
 
 - are faster to debug, because nothing else touched their data,
@@ -32,7 +30,7 @@ Shared test environments fill up with junk data. Tests fail because "booking 1" 
 - can run in parallel,
 - leave the environment as clean as they found it.
 
-## How it works
+## One id, passed along
 
 ```mermaid
 flowchart TD
@@ -45,7 +43,7 @@ flowchart TD
 
 *Each fixture asks for the one above it. The login happens once per run; every test gets its own booking, and it is deleted after the test either way.*
 
-## The code
+## Run the chain
 
 The fixtures live in `tests/conftest.py`, so every test file can use them:
 
@@ -84,8 +82,6 @@ XFAIL tests/test_post_booking.py::test_missing_field_is_a_client_error - Restful
 ======================== 11 passed, 1 xfailed in 7.11s =========================
 ```
 
-## Line by line
-
 **The chain.**
 
 - `def token(client):` names `client` as an argument, so pytest makes `client` first and passes it in. You never call fixtures yourself; pytest works out the order.
@@ -109,7 +105,7 @@ XFAIL tests/test_post_booking.py::test_missing_field_is_a_client_error - Restful
 
 **The test.** `test_patch_changes_only_what_was_sent` is four lines: PATCH, check the status, check the schema, check the data. The login, the create and the clean-up are all in fixtures.
 
-## How it is used in a real QA project
+## Keeping chained tests apart
 
 - **Chain requests inside a test, never between tests.** "Test 1 creates, test 2 updates, test 3 deletes" breaks when test 1 fails, when you run test 2 alone, and when tests run in parallel. Each test must work alone.
 - **One fixture per kind of data.** A team builds a small set of fixtures: `new_user`, `new_order`, `paid_order`. Each one builds on the one before, and each cleans up only what it made.
@@ -132,14 +128,12 @@ Write a fixture `booking_without_breakfast` that builds on `new_booking`. It PAT
     import pytest
     from api.client import check_status
 
-
     @pytest.fixture
     def booking_without_breakfast(client, auth, new_booking):
         booking_id, data = new_booking
         response = client.patch(f"/booking/{booking_id}", json={"additionalneeds": ""}, headers=auth)
         check_status(response, 200)
         yield booking_id
-
 
     def test_task(client, booking_without_breakfast):
         assert client.get(f"/booking/{booking_without_breakfast}").json()["additionalneeds"] == ""

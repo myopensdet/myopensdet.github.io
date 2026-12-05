@@ -8,32 +8,14 @@ tags:
 nav_title: "Equivalence partitioning"
 order: 10
 summary: "Sort the inputs into groups that behave the same, and test one from each."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Equivalence Partitioning: Test One Value From Each Group
+# Equivalence partitioning
 
 A sign-up form asks for your age. You could test age 1, 2, 3, all the way to 200. Or you could notice that 25, 30 and 45 will all be treated exactly the same, and test just one of them. That is equivalence partitioning: a big name for a very natural idea.
 
-!!! note "Before you start"
-    You should know what a test is. Knowing a little Python helps for the examples, but every output is on the page.
-    To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
-
-## What you will learn
-
-- What a "group" (equivalence partition) is
-- How to find the groups in any input, including the invalid ones
-- How to pick one good value from each group
-- How to turn the groups into pytest tests
-
-## Why this matters at work
-
-Most bugs in forms and APIs are about input: a value the code didn't expect. Equivalence partitioning makes sure you try every *kind* of input at least once, without wasting time on many values of the same kind. It is also the base for [boundary values](boundary-values.md), the technique you will use most.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a cinema with ticket prices: children under 12 pay less, adults pay full price, people over 65 pay less again. To test the ticket machine, you don't need to try every age. One child, one adult and one older person cover all three prices. Each price is a group.
+Think of a cinema with ticket prices: children under 12 pay less, adults pay full price, people over 65 pay less again. To test the ticket machine, you don't need to try every age. One child, one adult and one older person cover all three prices. Each price is a group.
 
 ```mermaid
 flowchart LR
@@ -42,7 +24,13 @@ flowchart LR
 
 The idea behind it: **if the app treats every value in a group the same way, testing one value tells you about the whole group.**
 
-## Step by step
+Most bugs in forms and APIs are about input: a value the code didn't expect. Equivalence partitioning makes sure you try every *kind* of input at least once, without wasting time on many values of the same kind. It is also the base for [boundary values](boundary-values.md), the technique you will use most.
+
+!!! note "Before you start"
+    You should know what a test is. Knowing a little Python helps for the examples, but every output is on the page.
+    To run the examples: `pip install pytest`, then run the commands from the `examples` folder.
+
+## Group the inputs, pick one from each
 
 Say your shop has a new sign-up form with two fields. The rules, from the story: "Age must be 18 to 120. Username must be 3 to 20 characters, letters and numbers only." Here is the code:
 
@@ -90,25 +78,18 @@ Say your shop has a new sign-up form with two fields. The rules, from the story:
 
     Eight tests cover every kind of input for both fields.
 
-    !!! success "Check: you should now be able to"
-        Look at any input, list its groups (valid, invalid, and wrong kind), and pick one value from each.
-
 ## When it goes wrong
 
 - **You are not sure if two values are in the same group.** Ask: "Would the code take a different path for these?" If a 15-year-old and a 5-year-old get the same error, they are one group. If 5-year-olds get "ask a parent" instead, that is a new group, and a new test.
 - **The rule is vague, like "a sensible age".** Don't guess. Write your groups as a table, with your best guess for each, and send it to the product owner. "Is 120 allowed?" gets an answer in minutes.
 - **A test in the "allowed" group fails.** Before you report it, check your value really is in the middle of the group. Then check the rule again. Sometimes the story changed and nobody told you. Either way, it is worth a conversation.
 
-## Common mistakes
+- **Only testing allowed values.** Invalid groups find many bugs. Every rule has at least one invalid group on each side.
+- **Testing five values from the same group.** Ages 25, 30, 35, 40 and 45 are one test, repeated. Spend that time on another group.
+- **Forgetting "wrong kind" inputs:** empty, spaces only, letters in a number field, very long text, emoji.
 
-!!! warning "Common mistakes"
-    - **Only testing allowed values.** Invalid groups find many bugs. Every rule has at least one invalid group on each side.
-    - **Testing five values from the same group.** Ages 25, 30, 35, 40 and 45 are one test, repeated. Spend that time on another group.
-    - **Forgetting "wrong kind" inputs:** empty, spaces only, letters in a number field, very long text, emoji.
-
-!!! failure "If you see this error"
-    **`ModuleNotFoundError: No module named 'shop'`**
-    You ran pytest from the wrong folder, or used `pytest` instead of `python -m pytest`. Go to the `examples` folder (the one with `shop/` and `tests/` in it), and run `python -m pytest`.
+**`ModuleNotFoundError: No module named 'shop'`**
+You ran pytest from the wrong folder, or used `pytest` instead of `python -m pytest`. Go to the `examples` folder (the one with `shop/` and `tests/` in it), and run `python -m pytest`.
 
 ## Try it yourself
 

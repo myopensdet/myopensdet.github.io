@@ -9,39 +9,27 @@ tags:
 nav_title: "Checklist-based testing"
 order: 80
 summary: "Short, living checklists for web forms and APIs, so the basics are always checked."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Checklist-Based Testing: Never Forget the Basics Again
+# Checklist-based testing
 
 Pilots use checklists before every flight, even after twenty years of flying. Not because they forget how to fly, but because a tired or busy expert skips small steps. Testing is the same. A short checklist makes sure the basics, like "the error appears next to the field" or "one user can't see another user's data", get checked every time, by everyone.
 
-!!! note "Before you start"
-    Read [Error guessing](error-guessing.md) first. A checklist is error guessing that your team has agreed on.
-    You don't need to install anything for this lesson.
-
-## What you will learn
-
-- What checklist-based testing is, and when it helps
-- Two ready-to-use checklists: web forms and API endpoints
-- How to adapt a checklist to one feature
-- How to keep a checklist short and up to date
-
-## Why this matters at work
-
-Most bugs that reach users aren't clever. They are basics someone forgot under time pressure: a missing error message, a page that breaks on a phone, an endpoint that works without a login. A checklist costs five minutes per feature and catches exactly those. It also helps new people on the team: they get the team's experience on day one.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Before you leave for a trip, you might check: keys, phone, wallet, passport. You know all four, but in a hurry it is easy to forget one. The list takes ten seconds and saves the trip.
-    A test checklist is the same: a short list of things that must be true for every feature of one kind.
+Before you leave for a trip, you might check: keys, phone, wallet, passport. You know all four, but in a hurry it is easy to forget one. The list takes ten seconds and saves the trip.
+A test checklist is the same: a short list of things that must be true for every feature of one kind.
 
 Checklists are different from test cases. A test case says exactly what to type and what to expect. A checklist item says *what to check*, and leaves the how to you: "every required field refuses empty". That's why one checklist works for many features.
 
 The surgeon Atul Gawande wrote a whole book on why checklists work, *The Checklist Manifesto*. His main point applies to testing: a good checklist is short, covers the steps that are easy to skip, and is used by experts, not only beginners.
 
-## Step by step
+Most bugs that reach users aren't clever. They are basics someone forgot under time pressure: a missing error message, a page that breaks on a phone, an endpoint that works without a login. A checklist costs five minutes per feature and catches exactly those. It also helps new people on the team: they get the team's experience on day one.
+
+!!! note "Before you start"
+    Read [Error guessing](error-guessing.md) first. A checklist is error guessing that your team has agreed on.
+    You don't need to install anything for this lesson.
+
+## Use a checklist on a feature
 
 1. **Pick the checklist for the kind of feature.** This topic has two you can copy from the [templates](index.md#templates):
 
@@ -76,9 +64,6 @@ The surgeon Atul Gawande wrote a whole book on why checklists work, *The Checkli
     - **After a bug reaches users**, ask: "Would a checklist line have caught this?" If yes, add one.
     - **Every few months**, remove lines that never find anything and are covered by automated tests. Keep the list short enough that people actually use it. One page is a good limit.
 
-    !!! success "Check: you should now be able to"
-        Pick a checklist, adapt it to one feature with reasons, and explain how to keep it short and current.
-
 ## When it goes wrong
 
 - **People tick everything without checking.** That happens when the list is long and feels like paperwork. Make it shorter. Ask for proof on the important lines: a link to the test, or a screenshot.
@@ -86,16 +71,12 @@ The surgeon Atul Gawande wrote a whole book on why checklists work, *The Checkli
 - **The team says checklists are for beginners.** Point to pilots and surgeons. Checklists exist for experts in a hurry. And an expert's checklist is the fastest way to share what they know with everyone else.
 - **A checklist item is vague**, like "the page is fast". Rewrite it until two people would agree on the result: "the page shows its main content in under 2 seconds on the test environment".
 
-## Common mistakes
+- **Using a checklist as the only testing.** It covers the basics. You still need the other techniques for the feature's own rules.
+- **Never updating it.** The best lines come from your own team's bugs.
+- **Ticking items that don't apply, with no note.** Write "n/a" and a reason, so nobody thinks they were checked.
 
-!!! warning "Common mistakes"
-    - **Using a checklist as the only testing.** It covers the basics. You still need the other techniques for the feature's own rules.
-    - **Never updating it.** The best lines come from your own team's bugs.
-    - **Ticking items that don't apply, with no note.** Write "n/a" and a reason, so nobody thinks they were checked.
-
-!!! failure "If you see this error"
-    **"The checklist says it was tested, but the bug still shipped."**
-    Look at the line. Was it vague ("errors work")? Then rewrite it. Was it ticked without proof? Then ask for a link to the test next time. A checklist is only as good as its lines.
+**"The checklist says it was tested, but the bug still shipped."**
+Look at the line. Was it vague ("errors work")? Then rewrite it. Was it ticked without proof? Then ask for a link to the test next time. A checklist is only as good as its lines.
 
 ## Try it yourself
 

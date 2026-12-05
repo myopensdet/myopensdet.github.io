@@ -8,24 +8,22 @@ tags:
 nav_title: "Variables and data types"
 order: 10
 summary: "Store an API check in variables, and pick the right type for each value."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Variables and Data Types: Store Test Data the Right Way
+# Variables and data types
 
 Every test works with values: an ID, a status code, a time, a yes or no. A **variable** is a name you give to one of those values, so you can use it again and print it in a clear message. Each value also has a **data type**. The type decides what you can do with the value, and it causes some of the most common test bugs.
 
 !!! note "Before you start"
     You need Python 3.13. The example file is `examples/types_demo.py` in this topic's folder. See [Environment setup](../getting-started/environment-setup/index.md) if Python is not installed yet.
 
-## Why testers need this
-
 Say you check a device API. You send a request for device `SNS-0042`. You expect status `200`, and the answer must come within 1 second. To check this, you need to keep five things: the device ID, the expected status, the real status, the time it took, and the result. Each one has a different type, and picking the wrong type gives you a wrong result:
 
 - A status code read from a CSV file is the text `"200"`, not the number `200`. Compare them and the test fails, even though the API is fine.
 - A price total like `0.10 + 0.20` is not exactly `0.30` inside the computer. Compare it with `==` and a correct cart looks broken.
 
-## How it works
+## A name, a value, a type
 
 A variable is a label. The value sits behind the label, and the value has a type. Python works out the type from how you write the value.
 
@@ -52,7 +50,7 @@ The five types you will use most:
 | `bool` | `True` or `False` | `True` | The result of a check |
 | `None` | "No value" | `None` | A field the API did not send |
 
-## The code
+## Store and check test data
 
 This script keeps one API check in variables, then shows the three type traps.
 
@@ -75,8 +73,6 @@ False True
 True True
 True
 ```
-
-## Line by line
 
 **Part 1: one API check.**
 
@@ -102,7 +98,7 @@ True
 
 - `firmware is None` is `True`. Always check for `None` with `is None`, not `== None`. `is` asks "is this the very same thing?", and there is only one `None`.
 
-## How it is used in a real QA project
+## Types in real tests
 
 - **Test data at the top of a test.** Testers put the expected values in named variables (`expected_status`, `max_response_time`) instead of typing `200` and `1.0` deep inside the code. When the rule changes, you change one line.
 - **Clear failure messages.** An f-string message like `FAIL: SNS-0042 expected 200, got 503` tells the team what broke without opening the code.

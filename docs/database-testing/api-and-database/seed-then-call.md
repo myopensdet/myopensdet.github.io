@@ -9,32 +9,21 @@ tags:
 nav_title: "Seed then call"
 order: 30
 summary: "Put the data in the database, then check what the API does with it."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Seed the Database, Then Call the API
+# Seed the database, then call the API
 
 The last lesson went API first, database second. This one goes the other way: **put the data in the database, then call the API.** It's how you test reading, showing and deleting, and how you set up states the API has no button for.
+
+To test a library's "return a book" desk, you don't borrow a book first through the front desk. You put a borrowed book on someone's record, then walk to the return desk.
+
+Tests that build everything through the API are slow, and they break when an unrelated endpoint breaks. Some states can't be reached at all: a shipped order, a customer from five years ago, a book with no stock. Seeding puts the world in place in one line.
 
 !!! note "Before you start"
     Read [verify an API write](verify-an-api-write.md). The fixtures from there are used here.
 
-## What you will learn
-
-- When to seed through the database, and when through the API
-- How to seed a state the API can't make on its own
-- How to check a `GET` and a `DELETE` against the rows
-
-## Why this matters at work
-
-Tests that build everything through the API are slow, and they break when an unrelated endpoint breaks. Some states can't be reached at all: a shipped order, a customer from five years ago, a book with no stock. Seeding puts the world in place in one line.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    To test a library's "return a book" desk, you don't borrow a book first through the front desk. You put a borrowed book on someone's record, then walk to the return desk.
-
-## Step by step
+## Put the data in, then call the API
 
 1. **Choose how to seed each thing.**
 
@@ -68,25 +57,18 @@ Tests that build everything through the API are slow, and they break when an unr
 
 4. **Keep seeded data real.** Seeding skips the API's checks, so nothing stops you inserting an order with a negative total, or a total that doesn't match price times quantity. The app was never built to show that, and a failure would tell you nothing. Seed only what the app could really have made.
 
-    !!! success "Check: you should now be able to"
-        Seed a row straight into the database, call the API, and check it reads or changes that row correctly.
-
 ## When it goes wrong
 
 - **The insert fails with a foreign key error.** Seed in order: customer and book first, then the order that points at them.
 - **`GET` shows a different value from your seed.** Good: that's a finding. Check whether the API rounds, formats or caches it before you report it.
 - **The insert fails on a column you didn't know about.** The database has changed. Read the table with `\d orders` in `psql`, and update the fixture.
 
-## Common mistakes
+- **Seeding through the database what a user would make.** You skip the very rules you need to test.
+- **Fixed ids like `id = 1`.** Another test, or another person, uses the same id. Let the database pick the id, and use `RETURNING id`.
+- **Seeding data that can't exist.** A failure on impossible data isn't a bug in the app.
 
-!!! warning "Common mistakes"
-    - **Seeding through the database what a user would make.** You skip the very rules you need to test.
-    - **Fixed ids like `id = 1`.** Another test, or another person, uses the same id. Let the database pick the id, and use `RETURNING id`.
-    - **Seeding data that can't exist.** A failure on impossible data isn't a bug in the app.
-
-!!! failure "If you see this error"
-    **`psycopg.errors.ForeignKeyViolation: insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"`**
-    `DETAIL:  Key (customer_id)=(999999999) is not present in table "customers".` The customer or book id in your insert doesn't exist. Make it with its fixture first, and pass the real id.
+**`psycopg.errors.ForeignKeyViolation: insert or update on table "orders" violates foreign key constraint "orders_customer_id_fkey"`**
+`DETAIL:  Key (customer_id)=(999999999) is not present in table "customers".` The customer or book id in your insert doesn't exist. Make it with its fixture first, and pass the real id.
 
 ## Try it yourself
 

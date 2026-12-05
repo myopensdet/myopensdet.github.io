@@ -8,33 +8,15 @@ tags:
 nav_title: "How to approach a new task"
 order: 10
 summary: "Your first hour with a task you have never done, step by step."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# How to Approach a Testing Task You Have Never Done
+# How to approach a testing task you have never done
 
 You have just been given a task, and you have no idea how to do it. Your stomach drops a little. This lesson is about the next hour: how to get from "I don't know where to start" to "I have tried something, and I know what to do next".
 
-!!! note "Before you start"
-    You don't need any testing experience for this page.
-    A **testing task** is any job like "test this feature" or "set up tests for this service".
-
-## What you will learn
-
-- Why a new task feels hard, and why that feeling is normal
-- How to split a task into what you know and what you don't
-- How to turn "I don't know" into small questions with an owner
-- How to try one small thing in the first hour
-
-## Why this matters at work
-
-Testers change areas all the time: a new feature, a new tool, a new team. Your lead will often hand you something nobody on the team has tested before. The people who do well are not the ones who already know everything. They are the ones who know how to start, and who start quickly.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of a big jigsaw puzzle. You don't try to see the whole picture at once. You find the corners and the edges first, then fill in the middle.
-    A new task is the same. Find the parts you already know first. The empty spaces become your questions.
+Think of a big jigsaw puzzle. You don't try to see the whole picture at once. You find the corners and the edges first, then fill in the middle.
+A new task is the same. Find the parts you already know first. The empty spaces become your questions.
 
 ```mermaid
 flowchart LR
@@ -46,7 +28,13 @@ flowchart LR
     E --> F["Learn, then repeat"]
 ```
 
-## Step by step
+Testers change areas all the time: a new feature, a new tool, a new team. Your lead will often hand you something nobody on the team has tested before. The people who do well are not the ones who already know everything. They are the ones who know how to start, and who start quickly.
+
+!!! note "Before you start"
+    You don't need any testing experience for this page.
+    A **testing task** is any job like "test this feature" or "set up tests for this service".
+
+## From the ask to a plan
 
 We use the task from the [topic page](index.md): "Test password reset in the shop." Say you have never tested a login feature before.
 
@@ -96,9 +84,6 @@ We use the task from the [topic page](index.md): "Test password reset in the sho
 
 5. **Write down what you learned.** One unknown is now known: the code goes out by email, and the answer doesn't say whether the email has an account. Move that line to the "I know" list. Then pick the next small thing.
 
-    !!! success "Check: you should now have"
-        One sentence that says what the task is, two lists, a few questions with owners, and one thing you have already tried.
-
 ## When it goes wrong
 
 The first try often fails. That is fine, and it still teaches you something. Here is how to think about it:
@@ -107,16 +92,12 @@ The first try often fails. That is fine, and it still teaches you something. Her
 - **You get an error you don't understand.** Copy the exact error text into your notes. Search for it in the official docs first, then in your team's chat history. Someone has probably seen it.
 - **It works, but you don't know if the answer is right.** That is a great question for your lead: "Is this what should happen?" Not knowing what "right" looks like is a real gap, and it is worth asking about early.
 
-## Common mistakes
+- **Reading for days before trying anything.** Try one small thing in the first hour. It shows you what to read.
+- **Pretending to understand.** Writing "I don't know" on a list is not a weakness. It is the start of your plan.
+- **Asking "how do I test this?"** It is too big for anyone to answer. Ask small questions instead, like "where do I see the email?"
 
-!!! warning "Common mistakes"
-    - **Reading for days before trying anything.** Try one small thing in the first hour. It shows you what to read.
-    - **Pretending to understand.** Writing "I don't know" on a list is not a weakness. It is the start of your plan.
-    - **Asking "how do I test this?"** It is too big for anyone to answer. Ask small questions instead, like "where do I see the email?"
-
-!!! failure "If you see this error"
-    **`curl: (7) Failed to connect to 127.0.0.1 port 8080`**
-    Nothing is listening at that address. The app isn't running, or it runs somewhere else. Ask your team for the right test environment address, or start your local copy, then try again.
+**`curl: (7) Failed to connect to 127.0.0.1 port 8080`**
+Nothing is listening at that address. The app isn't running, or it runs somewhere else. Ask your team for the right test environment address, or start your local copy, then try again.
 
 ## Try it yourself
 

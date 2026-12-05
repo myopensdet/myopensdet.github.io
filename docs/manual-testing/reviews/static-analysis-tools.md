@@ -9,33 +9,15 @@ tags:
 nav_title: "Static analysis tools"
 order: 50
 summary: "Tools that read your code and find bugs in seconds, before any test runs."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Static Analysis Tools: Let a Tool Read Your Test Code First
+# Static analysis tools
 
 Some bugs are easy for a tool and hard for a person. An unused import, a variable name with a typo, an `assert` that can never fail. A person reading 500 lines will miss a few. A tool reads them all in less than a second, every time. Static analysis tools do this: they read code without running it, and point at the lines that look wrong. This lesson shows what they catch in real test code, and how to make them run automatically.
 
-!!! note "Before you start"
-    Read [What static testing is](what-is-static-testing.md) first. Knowing a little Python and pytest helps.
-    To run the examples: `pip install pytest ruff`, then run the commands from the `examples/static_analysis` folder.
-
-## What you will learn
-
-- What a static analysis tool is, and the main kinds
-- A real test file where pytest says "3 passed" but five things are wrong
-- How to read Ruff's output, and fix what it finds
-- How to run the checks before every commit with pre-commit
-
-## Why this matters at work
-
-Test code has bugs too, and bugs in tests are sneaky: a broken test often *passes*, so nobody looks at it. A static analysis tool finds many of these for free. It also ends whole categories of review comments ("unused import", "use `is None`"), so people can spend review time on things only people can judge.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A spell checker underlines a word before you send your email. It doesn't know what you meant to say, but it knows "recieve" is wrong.
-    A static analysis tool is a spell checker for code. It doesn't know what your test should check, but it knows `assert (x == 2, "message")` can never fail.
+A spell checker underlines a word before you send your email. It doesn't know what you meant to say, but it knows "recieve" is wrong.
+A static analysis tool is a spell checker for code. It doesn't know what your test should check, but it knows `assert (x == 2, "message")` can never fail.
 
 The main kinds you will meet:
 
@@ -46,7 +28,13 @@ The main kinds you will meet:
 | Type checker | Wrong types: passing text where a number is expected | mypy, Pyright |
 | Secret scanner | Passwords, keys and tokens in code | [gitleaks](https://github.com/gitleaks/gitleaks) |
 
-## Step by step
+Test code has bugs too, and bugs in tests are sneaky: a broken test often *passes*, so nobody looks at it. A static analysis tool finds many of these for free. It also ends whole categories of review comments ("unused import", "use `is None`"), so people can spend review time on things only people can judge.
+
+!!! note "Before you start"
+    Read [What static testing is](what-is-static-testing.md) first. Knowing a little Python and pytest helps.
+    To run the examples: `pip install pytest ruff`, then run the commands from the `examples/static_analysis` folder.
+
+## Let a tool find the mistakes
 
 1. **Look at a test file with real mistakes.** Each one is common in real projects. Try to spot them before reading on:
 
@@ -140,9 +128,6 @@ The main kinds you will meet:
 
     From now on, every commit is checked by gitleaks (no passwords or keys), Ruff (bugs and format) and a few small checks. This site uses the same setup, which is how every one of its commits is checked.
 
-    !!! success "Check: you should now be able to"
-        Explain why "3 passed" was misleading, read a Ruff line, fix what it finds, and set up pre-commit.
-
 ## When it goes wrong
 
 - **Ruff reports hundreds of problems on an old project.** Don't fix them all in one go. Run `ruff check --fix` for the safe ones, then turn on rules a few at a time. Or check only the files you change, so the code gets better a little with every pull request.
@@ -150,16 +135,12 @@ The main kinds you will meet:
 - **pre-commit stops your commit and you're in a hurry.** Read the message first: it is usually a 10-second fix. `git commit --no-verify` skips the checks, but use it only in an emergency. gitleaks is there to stop a password from reaching the repository, and that can't be undone by deleting it later.
 - **The team argues about style.** Let the formatter decide. Run `ruff format`, agree to accept its output, and never discuss spaces in a review again.
 
-## Common mistakes
+- **Trusting "passed" without reading the test.** A test that can't fail always passes.
+- **Running tools only on your computer.** Put them in pre-commit and in the pipeline, so everyone runs the same checks.
+- **Turning off a rule instead of understanding it.** Read the rule's page first. Most rules exist because of real bugs.
 
-!!! warning "Common mistakes"
-    - **Trusting "passed" without reading the test.** A test that can't fail always passes.
-    - **Running tools only on your computer.** Put them in pre-commit and in the pipeline, so everyone runs the same checks.
-    - **Turning off a rule instead of understanding it.** Read the rule's page first. Most rules exist because of real bugs.
-
-!!! failure "If you see this error"
-    **`pre-commit: command not found`**
-    pre-commit isn't installed, or not in this virtual environment. Install it with `python -m pip install pre-commit`, then run `python -m pre_commit install`.
+**`pre-commit: command not found`**
+pre-commit isn't installed, or not in this virtual environment. Install it with `python -m pip install pre-commit`, then run `python -m pre_commit install`.
 
 ## Try it yourself
 

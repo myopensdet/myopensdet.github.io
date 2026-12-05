@@ -9,16 +9,15 @@ tags:
 nav_title: "Test an API from its Swagger file"
 order: 20
 summary: "From a Swagger link to a plan, contract checks and a report."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/api_from_openapi"
 ---
 
-# How to Plan and Test an API From Its Swagger (OpenAPI) File
+# How to plan and test an API from its Swagger (OpenAPI) file
 
 Some APIs come with a **Swagger** page: a list of every endpoint, its inputs and its answers. Behind that page is a file, the **OpenAPI spec**. It's the closest thing to a written contract you'll get. This playbook turns that file into a full list of what to test, a set of questions for the team, and automated checks that tell you when the API stops matching its own contract.
 
-!!! example "The situation"
-    **Your lead:** "Here's the Swagger link for the pet service: 19 endpoints. Can you plan the testing and get some automated checks into the pipeline this sprint?"
+**Your lead:** "Here's the Swagger link for the pet service: 19 endpoints. Can you plan the testing and get some automated checks into the pipeline this sprint?"
 
 ## What you'll have at the end
 
@@ -256,19 +255,21 @@ Say clearly what the smoke test didn't touch: **POST, PUT and DELETE**. Those ch
 - **Lots of "skipped".** Give values with `--param`, or ask the developers to add `example` values to the spec. Examples help every client, not just you.
 - **Schema errors on fields that look fine.** Check the spec's version. In OpenAPI 3.0, `nullable: true` means a field may be `null`; this script checks with JSON Schema rules and reports those `null`s. Confirm with the team before reporting a bug.
 
-!!! tip "How an experienced SDET thinks about this"
-    - The spec is a contract. Test the API against it, and test the spec itself.
-    - Gaps in the spec are cheap to fix today and expensive as bugs next month.
-    - Know what "ok" means: matches the spec. A bad spec makes bad answers "ok".
-    - Start broad (every endpoint, shallow), then go deep where the risk is.
-    - Keep the spec in Git with your tests, and read its diff on every change.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - "The Swagger page is our documentation" with no error answers in it.
-    - Endpoints that need a login, with no 401 or 403 anywhere in the spec.
-    - Passwords, tokens or card numbers in answer schemas.
-    - Checks written by hand for each endpoint, out of date by next sprint.
-    - Running POST and DELETE requests from a smoke test on a shared environment.
+- The spec is a contract. Test the API against it, and test the spec itself.
+- Gaps in the spec are cheap to fix today and expensive as bugs next month.
+- Know what "ok" means: matches the spec. A bad spec makes bad answers "ok".
+- Start broad (every endpoint, shallow), then go deep where the risk is.
+- Keep the spec in Git with your tests, and read its diff on every change.
+
+Warning signs to look for:
+
+- "The Swagger page is our documentation" with no error answers in it.
+- Endpoints that need a login, with no 401 or 403 anywhere in the spec.
+- Passwords, tokens or card numbers in answer schemas.
+- Checks written by hand for each endpoint, out of date by next sprint.
+- Running POST and DELETE requests from a smoke test on a shared environment.
 
 ## Templates
 

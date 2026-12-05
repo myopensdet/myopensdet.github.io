@@ -9,16 +9,15 @@ tags:
 nav_title: "SDET in Agile"
 order: 30
 summary: "Check stories before the sprint, Three Amigos, shift-left, Definition of Done."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "professional_sdet/sdet_in_agile"
 ---
 
-# SDET in Agile: Test Inside the Sprint, Not After It, Step by Step
+# SDET in Agile
 
 In many teams, testing is where sprints go to die: developers finish on day 8, testers get everything on day 9, and half the stories move to the next sprint. The fix isn't testing faster. It's testing **earlier**: questions before the code exists, tests written alongside it. This guide shows where a tester works in each part of the sprint, with a script that checks user stories before anyone writes code.
 
-!!! example "The problem"
-    **Your Scrum Master, at the retrospective:** "Testing finished late again. Four stories carried over. What can we change?"
+**Your Scrum Master, at the retrospective:** "Testing finished late again. Four stories carried over. What can we change?"
 
 ## Step 1: See where testing goes in a sprint
 

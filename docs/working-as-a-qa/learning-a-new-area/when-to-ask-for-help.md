@@ -9,33 +9,15 @@ tags:
 nav_title: "When to ask for help"
 order: 60
 summary: "The 30-minute rule, a help message that gets fast answers, and a learning log."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# When to Ask for Help: the 30-Minute Rule and How to Ask Well
+# When to ask for help
 
 Everyone gets stuck. The difference between people is how long they stay stuck. This lesson gives you a simple rule for when to ask, a message format that gets fast answers, and a small daily habit that turns being stuck into learning.
 
-!!! note "Before you start"
-    Read [Learning from code and examples](learning-from-code-and-examples.md) first.
-    Being stuck is a normal part of learning. This page is about being stuck for less time.
-
-## What you will learn
-
-- The 30-minute rule: try first, then ask
-- What to put in a help message, so people can answer it quickly
-- Where to ask: a person, the team chat, or the tool's own community
-- How a learning log helps you, and quietly shows your progress
-
-## Why this matters at work
-
-New people often wait far too long to ask, because they don't want to look slow. Others ask too early, before they have tried anything at all. Both cost time: yours, or your teammates'. A clear rule and a good message make asking easy for you, and quick for the person who helps.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    When you are lost in a shopping centre, you first look at the map. If you are still lost after a few minutes, you ask someone, and you tell them where you are and where you want to go.
-    You don't wander for two hours. And you don't ask before you have even looked at the map.
+When you are lost in a shopping centre, you first look at the map. If you are still lost after a few minutes, you ask someone, and you tell them where you are and where you want to go.
+You don't wander for two hours. And you don't ask before you have even looked at the map.
 
 ```mermaid
 flowchart TD
@@ -46,7 +28,13 @@ flowchart TD
     A --> L
 ```
 
-## Step by step
+New people often wait far too long to ask, because they don't want to look slow. Others ask too early, before they have tried anything at all. Both cost time: yours, or your teammates'. A clear rule and a good message make asking easy for you, and quick for the person who helps.
+
+!!! note "Before you start"
+    Read [Learning from code and examples](learning-from-code-and-examples.md) first.
+    Being stuck is a normal part of learning. This page is about being stuck for less time.
+
+## Try, write it down, then ask
 
 A common example: you are setting up your computer to run the team's tests. The team starts its local test environment with Docker (a tool that runs apps in boxes called containers), using the command `docker compose up -d`. It fails.
 
@@ -94,14 +82,19 @@ A common example: you are setting up your computer to run the team's tests. The 
     - **Next step:** ask for a reset code and read it in the test inbox
     ```
 
-    !!! success "Check: you should now be able to"
-        Say when you would ask for help, write a four-part help message, and keep one learning log entry.
-
 ## When it goes wrong
 
 - **Nobody answers your message.** Wait a reasonable time (an hour in a busy team), then ask one person directly, and link to your original message. Don't post the same question in five channels.
 - **The answer doesn't make sense to you.** Say so, kindly: "Thanks! I'm not sure what you mean by X. Could you show me where?" A follow-up question is much better than nodding and staying stuck.
 - **You feel like you are asking too often.** Look at your learning log. If the questions are all different, you are learning, and that is fine. If you keep asking the same one, write the answer somewhere you will find it.
+
+- **"It doesn't work."** Always paste the exact error text. "It doesn't work" can't be answered.
+- **A screenshot of text.** Paste errors as text, so people can copy and search them.
+- **Sharing secrets in a help message.** Never paste passwords, tokens or customer data. Replace them with `***`.
+- **Never closing the loop.** Say what fixed it, so the next person can find the answer.
+
+**`Bind for 127.0.0.1:8080 failed: port is already allocated`**
+Another program already uses port 8080, often a second copy of the same app. Stop it (`docker compose down` in the folder where it runs, or `Ctrl+C` in its terminal), then start again. To see what uses the port, run `lsof -i :8080` on macOS or Linux, or `netstat -ano | findstr :8080` on Windows.
 
 ## The template
 
@@ -116,18 +109,6 @@ A common example: you are setting up your computer to run the team's tests. The 
     1. Copy the file once for each new area you learn.
     2. Add one entry at the end of each day, newest at the bottom.
     3. Bring it to your one-to-one meetings with your lead. It shows your progress without any extra work.
-
-## Common mistakes
-
-!!! warning "Common mistakes"
-    - **"It doesn't work."** Always paste the exact error text. "It doesn't work" can't be answered.
-    - **A screenshot of text.** Paste errors as text, so people can copy and search them.
-    - **Sharing secrets in a help message.** Never paste passwords, tokens or customer data. Replace them with `***`.
-    - **Never closing the loop.** Say what fixed it, so the next person can find the answer.
-
-!!! failure "If you see this error"
-    **`Bind for 127.0.0.1:8080 failed: port is already allocated`**
-    Another program already uses port 8080, often a second copy of the same app. Stop it (`docker compose down` in the folder where it runs, or `Ctrl+C` in its terminal), then start again. To see what uses the port, run `lsof -i :8080` on macOS or Linux, or `netstat -ano | findstr :8080` on Windows.
 
 ## Try it yourself
 

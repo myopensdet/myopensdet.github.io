@@ -9,33 +9,15 @@ tags:
 nav_title: "Exploratory testing"
 order: 70
 summary: "Focused, time-boxed sessions where you learn the feature and test it as you go."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Exploratory Testing: Learn, Design and Test at the Same Time
+# Exploratory testing
 
 Scripted tests check what you already thought of. Exploratory testing is how you find what you didn't think of. You learn the feature, think of the next test, and run it, all at the same time, each result shaping the next idea. It isn't "clicking around". Done well, it has a goal, a time limit and notes, and it finds bugs that no script would.
 
-!!! note "Before you start"
-    Read [Error guessing](error-guessing.md) first: its checklist is one of your best tools while exploring.
-    You don't need to install anything. The example session uses the order status code from [State transitions](state-transitions.md).
-
-## What you will learn
-
-- What exploratory testing is, and what it isn't
-- How to write a charter: the goal of one session
-- How to take notes that someone else can use
-- How to report a session in a few lines
-
-## Why this matters at work
-
-Automated tests are great at "did anything I know about break?" They can't ask "what else could go wrong?" New features, unclear stories, and areas with many bugs before all need a human who explores. Teams that only run scripts find their surprises in production.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Think of visiting a new city with a goal: "find a good place for lunch near the station, in one hour". You don't follow a fixed route. You look, notice a busy street, try it, and change direction when something looks interesting. But you still have a goal and a time limit, so you don't wander all day.
-    An exploratory testing session works the same way.
+Think of visiting a new city with a goal: "find a good place for lunch near the station, in one hour". You don't follow a fixed route. You look, notice a busy street, try it, and change direction when something looks interesting. But you still have a goal and a time limit, so you don't wander all day.
+An exploratory testing session works the same way.
 
 ```mermaid
 flowchart LR
@@ -44,7 +26,13 @@ flowchart LR
     R --> L
 ```
 
-## Step by step
+Automated tests are great at "did anything I know about break?" They can't ask "what else could go wrong?" New features, unclear stories, and areas with many bugs before all need a human who explores. Teams that only run scripts find their surprises in production.
+
+!!! note "Before you start"
+    Read [Error guessing](error-guessing.md) first: its checklist is one of your best tools while exploring.
+    You don't need to install anything. The example session uses the order status code from [State transitions](state-transitions.md).
+
+## Run a session
 
 1. **Write a charter.** A charter is one sentence that says what the session is about. A simple form that many testers use: **Explore** *something*, **with** *some tool or idea*, **to find out** *something*.
 
@@ -80,9 +68,6 @@ flowchart LR
 
 5. **Wrap up in three lines.** What you covered, what you didn't, and how it felt. "How it felt" sounds soft, but it is useful: "solid", "shaky" or "blocked" tells your lead where to look next. The full notes are in the [example session](index.md#templates), and the empty sheet is the [exploratory charter template](index.md#templates).
 
-    !!! success "Check: you should now be able to"
-        Write a charter, run a time-boxed session, take notes someone else can follow, and sort your findings into bugs, questions and ideas.
-
 ## When it goes wrong
 
 - **You spent the whole session on one bug.** That happens. Note the bug, stop, and write the report. Then start a new session with the same charter. Investigating a bug is valuable, but it is a different job from exploring.
@@ -90,16 +75,12 @@ flowchart LR
 - **Your lead asks "what did you actually test?"** That's exactly why you keep notes. Send the charter, the notes table and the three-line wrap-up. Exploration with notes is as easy to review as a script.
 - **The same bugs keep showing up in exploring.** Turn them into automated tests. Exploration should find new things, and automation should keep watching the old ones.
 
-## Common mistakes
+- **No charter.** Without a goal, you click around, and it is hard to say what was covered.
+- **No notes.** If you can't say what you tried, nobody can trust what you didn't find.
+- **Exploring only the happy path.** Wrong order, repeated actions, bad input, two tabs: that's where exploration pays off.
 
-!!! warning "Common mistakes"
-    - **No charter.** Without a goal, you click around, and it is hard to say what was covered.
-    - **No notes.** If you can't say what you tried, nobody can trust what you didn't find.
-    - **Exploring only the happy path.** Wrong order, repeated actions, bad input, two tabs: that's where exploration pays off.
-
-!!! failure "If you see this error"
-    **"We can't plan exploratory testing, it's random."**
-    This one is a sentence, not an error, but you will hear it. Answer with a charter list: "This sprint, four sessions of 45 minutes: cancelling, refunds, coupons on mobile, and checkout with a slow network." That is a plan, with a cost and a scope.
+**"We can't plan exploratory testing, it's random."**
+This one is a sentence, not an error, but you will hear it. Answer with a charter list: "This sprint, four sessions of 45 minutes: cancelling, refunds, coupons on mobile, and checkout with a slow network." That is a plan, with a cost and a scope.
 
 ## Try it yourself
 

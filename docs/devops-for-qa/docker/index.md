@@ -9,19 +9,17 @@ tags:
 nav_title: "Docker for testers"
 order: 30
 summary: "Run the same tests the same way on any computer."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "infrastructure/docker_for_testers"
 ---
 
-# Docker for Testers: Images, Test-Runner Dockerfiles and Compose Environments
+# Docker for testers
 
 Tests depend on what's around them: the database version, the Python version, the packages, the settings. When those differ, a test passes on one computer and fails on another. Docker puts each of them in a **container** made from a pinned **image**, so every run gets the same things. This topic takes you from your first container to a whole **test environment in one file**: a database, the app under test and your tests, started with one command and deleted with another.
 
-!!! info "In plain words"
-    Docker is a shipping container for software. Whatever is packed inside, every port, ship and truck handles it the same way. Your tests travel in one, the app in another, the database in a third. They arrive the same everywhere.
+Docker is a shipping container for software. Whatever is packed inside, every port, ship and truck handles it the same way. Your tests travel in one, the app in another, the database in a third. They arrive the same everywhere.
 
-!!! example "Your task"
-    Your lead says: "New people take two days to get the tests running, and the pipeline fails on things that pass on laptops. I want one command that starts the app and its database, runs the tests and gives us the report, the same way everywhere."
+Your lead says: "New people take two days to get the tests running, and the pipeline fails on things that pass on laptops. I want one command that starts the app and its database, runs the tests and gives us the report, the same way everywhere."
 
 !!! note "Before you start"
     Install [Docker](../../getting-started/environment-setup/index.md#5-install-docker) and start it. Read [pytest framework](../../automation-testing/pytest/index.md) and [API testing](../../api-testing/index.md). From the [template project](#templates): `cp .env.example .env`, set a password, then `docker compose run --rm --build tests`. Nothing else to install: Python and the packages are in the images.
@@ -32,7 +30,7 @@ Tests depend on what's around them: the database version, the Python version, th
 2. [Dockerfile for a test suite](dockerfile-for-a-test-suite.md): your tests in their own image
 3. [Compose test environments](compose-test-environments.md): database, app and tests in one file
 
-## 1. Understand the ask
+## 1. Why the setup takes two days
 
 | You ask | Your lead answers |
 | --- | --- |
@@ -42,7 +40,7 @@ Tests depend on what's around them: the database version, the Python version, th
 | What should it leave behind? | The test report. Nothing else: no old data, no running containers |
 | Anything that must not be in it? | Real passwords. And the database must not be reachable from the office network |
 
-## 2. Picture the system
+## 2. Three containers on one network
 
 ```mermaid
 flowchart LR
@@ -57,11 +55,11 @@ flowchart LR
 
 Three containers on one private network, each found by its name. Only two ports are open to your own computer, and none to the network. The report is the only thing that comes out.
 
-## 3. Learn just enough
+## 3. Images and containers
 
 Read [images and containers](images-and-containers.md) first: the difference between an image and a container, and why a container starts clean every time, explain everything after it.
 
-## 4. Get something running
+## 4. Start everything with one command
 
 From the template project folder, after `cp .env.example .env`:
 
@@ -83,7 +81,7 @@ tests/test_books_api.py .....                                            [100%]
 
 The first run builds two images and takes under a minute. Then clean up with `docker compose down -v`.
 
-## 5. Decide what to put in
+## 5. What the environment needs
 
 | Put in | Keep out |
 | --- | --- |
@@ -94,42 +92,45 @@ The first run builds two images and takes under a minute. Then clean up with `do
 | Health checks, and `depends_on` that waits for them | `sleep 10` and hope |
 | A normal user in every image you build | Running as root |
 
-## 6. Write a one-page plan
+## 6. Services, versions and secrets
 
 Which services the tests need and their versions; which image each comes from, pinned; the settings and secrets each needs and where they come from; which ports you open and why; how the tests find each service; where reports go; how to start, run and clean up, in three commands. The [template project](#templates) is that plan as code.
 
-## 7. Build in small steps
+## 7. One container, then Compose
 
 Start the database alone with `docker run`, and connect to it. Then put it in a Compose file with a health check. Add the app, waiting for the database. Run your tests from your computer against it. Last, put the tests in their own image and add them as a service. After each step, run `down -v` and start again from nothing.
 
-## 8. Check it with your team
+## 8. Ask a teammate to try a fresh clone
 
 Ask a teammate to run it on their computer, from a fresh clone, with only Docker installed. Every question they ask is a missing line in the README. Ask the platform team which base images are allowed, and where the pipeline keeps secrets.
 
-## 9. Keep learning on your own
+## 9. After Docker
 
 [CI/CD](../ci-cd/index.md) runs this environment on every change. [Docker Compose for test databases](../../database-testing/several-databases/docker-compose-for-databases.md) adds MySQL and MongoDB. Playwright publishes an image with its browsers, for running page tests in a container.
 
-!!! tip "How an experienced SDET thinks about this"
-    - Every run should start from nothing and leave nothing behind but the report.
-    - Pin everything: image versions with digests, package versions in `requirements.txt`.
-    - Wait for "healthy", never for a number of seconds.
-    - Use service names between containers. `localhost` in a container is the container.
-    - An image can be taken apart. Nothing secret goes into one.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - `image: postgres:latest` in a test environment.
-    - `sleep 30` in a script, "so the database is ready".
-    - Ports written as `5432:5432`, open to everyone on the network.
-    - A test environment only one person can start.
-    - Containers from last week still running, with last week's data.
+- Every run should start from nothing and leave nothing behind but the report.
+- Pin everything: image versions with digests, package versions in `requirements.txt`.
+- Wait for "healthy", never for a number of seconds.
+- Use service names between containers. `localhost` in a container is the container.
+- An image can be taken apart. Nothing secret goes into one.
 
-!!! question "Stuck? Try this"
-    - **`required variable POSTGRES_PASSWORD is missing a value`.** Make `.env`: `cp .env.example .env`.
-    - **`port is already allocated`.** Change `API_PORT` or `DB_PORT` in `.env`.
-    - **`Connection refused` to `localhost` from the tests.** Use the service name: `http://api:8000`.
-    - **The tests run old code.** Add `--build` to `docker compose run`.
-    - **Docker doesn't answer at all.** Start Docker Desktop, and wait until it says it's running.
+Warning signs to look for:
+
+- `image: postgres:latest` in a test environment.
+- `sleep 30` in a script, "so the database is ready".
+- Ports written as `5432:5432`, open to everyone on the network.
+- A test environment only one person can start.
+- Containers from last week still running, with last week's data.
+
+## If you get stuck
+
+- **`required variable POSTGRES_PASSWORD is missing a value`.** Make `.env`: `cp .env.example .env`.
+- **`port is already allocated`.** Change `API_PORT` or `DB_PORT` in `.env`.
+- **`Connection refused` to `localhost` from the tests.** Use the service name: `http://api:8000`.
+- **The tests run old code.** Add `--build` to `docker compose run`.
+- **Docker doesn't answer at all.** Start Docker Desktop, and wait until it says it's running.
 
 ## Templates
 

@@ -8,17 +8,15 @@ tags:
 nav_title: "File upload"
 order: 90
 summary: "Send a file and form fields, check it arrived the same, and what to test."
-updated: "2026-11-23"
+updated: "2026-12-05"
 ---
 
-# File Upload: Send a File With multipart/form-data
+# File upload
 
 Uploads use a different body from JSON: **multipart/form-data**. The body is split into parts, one for each form field and one for each file. In `requests`, `files=` sends the file and `data=` sends the other fields. `requests` builds the parts and the header for you.
 
 !!! note "Before you start"
     Read [Headers and JSON](headers-and-json.md) first. The example files are `examples/upload_demo.py` and `examples/results.csv`, a small fake test report. The example needs the internet.
-
-## Why testers need this
 
 Profile photos, CSV imports and attachments all go through upload endpoints. Uploads are where APIs meet files they didn't expect:
 
@@ -29,7 +27,7 @@ Profile photos, CSV imports and attachments all go through upload endpoints. Upl
 
 Some of these are security bugs. A file name used as a path can let someone write files outside the upload folder.
 
-## How it works
+## What a multipart body looks like
 
 ```mermaid
 flowchart TD
@@ -42,7 +40,7 @@ flowchart TD
 
 *The header names a **boundary**: a random line that separates the parts. Each part has its own small header, saying which field it is, and for a file, its name and type.*
 
-## The code
+## Send a file
 
 ```python title="examples/upload_demo.py"
 --8<-- "modules/core_automation/api_testing/examples/upload_demo.py"
@@ -63,8 +61,6 @@ File received: 4 lines, the same as sent: True
 
 httpbin's `/post` answers with what it received, so you can check both sides.
 
-## Line by line
-
 - `report = Path(__file__).parent / "results.csv"` finds the file next to the script, whatever folder you start from.
 - `report.open("rb")` opens it in **binary** mode. Uploads send bytes, not text. `with` closes the file after the request.
 - `files={"file": ("results.csv", file, "text/csv")}` has four parts:
@@ -76,7 +72,7 @@ httpbin's `/post` answers with what it received, so you can check both sides.
 - `body["headers"]["Content-Type"].split(";")[0]` shows the type without the boundary: `multipart/form-data`.
 - `received == report.read_text(encoding="utf-8")` compares what the server got with the file on disk: `True`.
 
-## How it is used in a real QA project
+## What to test in an upload
 
 **Check the file arrived the same.** Real APIs usually answer with an id or a URL, not the file. Download the file back and compare the bytes, or compare a checksum (like SHA-256) if the API gives one.
 

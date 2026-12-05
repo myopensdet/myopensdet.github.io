@@ -9,16 +9,15 @@ tags:
 nav_title: "GraphQL testing"
 order: 920
 summary: "Test GraphQL queries, mutations, errors and the schema, with a small Python kit."
-updated: "2026-11-24"
+updated: "2026-12-05"
 code: "advanced_testing/graphql"
 ---
 
-# GraphQL Testing: Queries, Mutations, Variables, Errors and Schema Checks
+# GraphQL testing
 
 GraphQL is another way to build an API. Instead of many addresses, there is **one**. The client sends a query that names exactly the fields it wants, and gets back exactly those fields. It looks simple. But a GraphQL API can answer `200 OK` while the request failed, and a REST-style test that only checks the status will pass. This guide builds a small Python kit that tests GraphQL the right way, against a free public practice API.
 
-!!! example "The problem"
-    **Your lead:** "The new mobile app talks to our GraphQL API. Our REST tests don't cover it. Last week a backend change renamed one field, and the app's home screen went blank. The API's health check stayed green. Can you set up GraphQL tests that would have caught it?"
+**Your lead:** "The new mobile app talks to our GraphQL API. Our REST tests don't cover it. Last week a backend change renamed one field, and the app's home screen went blank. The API's health check stayed green. Can you set up GraphQL tests that would have caught it?"
 
 ## Step 1: See how GraphQL differs from REST
 

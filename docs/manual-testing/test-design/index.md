@@ -9,21 +9,19 @@ tags:
 nav_title: "Test design techniques"
 order: 40
 summary: "Boundary values, decision tables and more: find the tests that catch the most bugs."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "think_like_a_tester/test_design_techniques"
 ---
 
-# Test Design Techniques: Find the Tests That Catch the Most Bugs
+# Test design techniques
 
 No one can test every possible input. A form with one number field already has millions of possible values. Test design techniques are simple, well-tried ways to pick a small set of tests that still finds most of the bugs. Every experienced tester uses them, often without naming them. This topic names them, and shows you how to use each one on a real feature.
 
-!!! info "In plain words"
-    Think of a cook tasting soup. They don't drink the whole pot to know if it needs salt. One spoon from the middle tells them about the whole pot. But they also check the bottom, where things burn, and the edges, where it cools first.
-    Test design works the same way. One test stands in for a whole group of similar inputs. Then you add extra tests at the places where bugs like to hide.
+Think of a cook tasting soup. They don't drink the whole pot to know if it needs salt. One spoon from the middle tells them about the whole pot. But they also check the bottom, where things burn, and the edges, where it cools first.
+Test design works the same way. One test stands in for a whole group of similar inputs. Then you add extra tests at the places where bugs like to hide.
 
-!!! example "Your task"
-    Your shop launches member accounts on Friday. Three things change at once: a new sign-up form, new delivery fees for members, and members can now cancel orders. Your lead says: "We have two days. We can't test everything. Which tests give us the most confidence?"
-    This page walks through that task.
+Your shop launches member accounts on Friday. Three things change at once: a new sign-up form, new delivery fees for members, and members can now cancel orders. Your lead says: "We have two days. We can't test everything. Which tests give us the most confidence?"
+This page walks through that task.
 
 ## Jump to what you need
 
@@ -37,7 +35,7 @@ No one can test every possible input. A form with one number field already has m
 - [Checklist-based testing](checklist-based-testing.md): short checklists for web forms and APIs, so the basics are never skipped
 - [Statement and branch coverage](statement-and-branch-coverage.md): see which lines and branches your tests really run
 
-## 1. Understand the ask
+## 1. What the three stories leave out
 
 Read the three stories, then ask the questions they don't answer:
 
@@ -51,7 +49,7 @@ Read the three stories, then ask the questions they don't answer:
 
 Look at the third question. The story never said express might be free. You only think to ask because you are already thinking in combinations. This is the first thing test design gives you: better questions.
 
-## 2. Picture the system
+## 2. Three features, three techniques
 
 Three features, three shapes of problem. Each shape has a technique that fits it:
 
@@ -64,18 +62,18 @@ flowchart LR
 
 Choosing the technique starts with asking "what kind of rule is this?" A range of numbers, a mix of yes/no conditions, or a status that moves.
 
-## 3. Learn just enough
+## 3. The techniques in 30 minutes
 
 You don't need a textbook. Spend 30 minutes on:
 
 1. This topic's [equivalence partitioning](equivalence-partitioning.md) and [boundary values](boundary-values.md) lessons: they belong together, and cover most form fields.
 2. The [ISTQB Foundation syllabus](https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/), chapter 4, "Test Analysis and Design": the shared names for these techniques, so your plan uses words the whole team knows.
 
-## 4. Get something running
+## 4. Try each feature once
 
 Before you design anything, run the developers' existing tests and try each feature once by hand. Sign-up works with a normal name and age. Delivery shows a fee. An order can be paid. The basics are alive, so the detailed design is worth doing now. (If the basics were broken, the right move would be to report that first, and wait.)
 
-## 5. Decide what to test
+## 5. Fill a worksheet per feature
 
 Now the techniques do the real work. For each feature, fill one worksheet from the [templates](#templates):
 
@@ -85,7 +83,7 @@ Now the techniques do the real work. For each feature, fill one worksheet from t
 
 Then sort them by risk. Money first (delivery fee), then what stops a sale (sign-up), then cancelling.
 
-## 6. Write a one-page plan
+## 6. Scope and techniques, shared
 
 The plan, shared with the team before any test code is written:
 
@@ -94,7 +92,7 @@ The plan, shared with the team before any test code is written:
 - **How:** unit tests in pytest, one row of each worksheet per test.
 - **Done when:** all worksheet rows are tests, every test passes, and the product owner has agreed the decision table.
 
-## 7. Build in small steps
+## 7. One technique at a time
 
 Write the tests one technique at a time, and run them after each one. The whole set runs in a blink:
 
@@ -115,32 +113,35 @@ FAILED tests/test_signup_edges.py::test_age_at_the_edges[18-expected1] - Asse...
 
 That one line shows why you need both techniques. The [boundary values](boundary-values.md) lesson walks through it.
 
-## 8. Report and get feedback
+## 8. Show the decision table
 
 Show your lead the filled decision table, because it is easy for anyone to read and check. Point out the row the story didn't cover (express for big orders), and the answer the product owner gave. Also list what you didn't test, and why. The lead can now say "yes, that is enough for Friday", or "add this".
 
-## 9. Keep learning on your own
+## 9. Use it on your next story
 
 Use the worksheets on your next real story, even a small one. After a few times, you will start to see groups and edges as you read. Next, read [Test cases](../test-cases/index.md) to turn these test ideas into test cases other people can run, and [Static testing and reviews](../reviews/index.md) to find missing rules before any code exists.
 
-!!! tip "How an experienced SDET thinks about this"
-    - "What kind of rule is this?" picks the technique. A range: groups and edges. A mix of conditions: a decision table. A status: a state table.
-    - A worksheet is a thinking tool first, and a test list second. The questions it raises are often worth more than the tests.
-    - Bugs love edges. When in doubt, add the value right at the limit.
-    - A test you have never seen fail might not be testing anything. Break the rule once, on purpose, and watch it fail.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - Test ideas are only "happy path" values like age 30.
-    - Nobody asked what happens exactly at the limit.
-    - The result depends on three conditions, and there are two tests.
-    - Expected results were copied from what the app does today, not from the rules.
-    - The team can't say which combinations were left out on purpose.
+- "What kind of rule is this?" picks the technique. A range: groups and edges. A mix of conditions: a decision table. A status: a state table.
+- A worksheet is a thinking tool first, and a test list second. The questions it raises are often worth more than the tests.
+- Bugs love edges. When in doubt, add the value right at the limit.
+- A test you have never seen fail might not be testing anything. Break the rule once, on purpose, and watch it fail.
 
-!!! question "Stuck? Try this"
-    - **The story has no clear rule to work from.** Write down your best guess as a table, and ask the product owner "is this right?" People correct a wrong table much faster than they answer an open question.
-    - **There are too many combinations.** Split the rule into smaller rules first. If it is still too big, [pairwise testing](pairwise-testing.md) picks a smart small set.
-    - **You don't know which technique fits.** Ask: does one value matter at a time (groups and edges), several conditions together (decision table), or what happened before (state transitions)?
-    - **The developers say "we already tested that".** Show them your table and ask which rows their tests cover. Gaps usually appear in a minute, and nobody has to argue.
+Warning signs to look for:
+
+- Test ideas are only "happy path" values like age 30.
+- Nobody asked what happens exactly at the limit.
+- The result depends on three conditions, and there are two tests.
+- Expected results were copied from what the app does today, not from the rules.
+- The team can't say which combinations were left out on purpose.
+
+## If you get stuck
+
+- **The story has no clear rule to work from.** Write down your best guess as a table, and ask the product owner "is this right?" People correct a wrong table much faster than they answer an open question.
+- **There are too many combinations.** Split the rule into smaller rules first. If it is still too big, [pairwise testing](pairwise-testing.md) picks a smart small set.
+- **You don't know which technique fits.** Ask: does one value matter at a time (groups and edges), several conditions together (decision table), or what happened before (state transitions)?
+- **The developers say "we already tested that".** Show them your table and ask which rows their tests cover. Gaps usually appear in a minute, and nobody has to argue.
 
 ## Templates
 

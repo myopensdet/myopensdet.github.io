@@ -1,7 +1,7 @@
 ---
 title: "Working as a QA Engineer: Teamwork, Releases and Career"
 description: "How SDETs work in real teams: Agile, Git, releases, incidents, metrics, clean code, interviews and leading quality."
-updated: "2026-11-22"
+updated: "2026-12-05"
 nav_title: "Working as a QA Engineer"
 order: 120
 kind: "extra"
@@ -9,7 +9,7 @@ icon: "lucide/users"
 card: "Your first weeks, working with developers, Agile, and sharing your results."
 ---
 
-# Working as a QA Engineer
+# Working as a QA engineer
 
 Knowing tools is half the job. This category covers how QA engineers work with people: learning a new area, your first weeks, Agile teams, developers, incidents and sharing your results.
 

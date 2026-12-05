@@ -8,35 +8,23 @@ tags:
 nav_title: "What makes a great bug report"
 order: 10
 summary: "Each part of a report developers can act on, and a vague one rewritten."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# What Makes a Great Bug Report: Each Part, With a Real Rewrite
+# What makes a great bug report
 
 A great bug report answers every question a developer would ask before they ask it. What's wrong? How do I see it? What should happen instead? Where did you see it? How bad is it? This lesson goes through each part, using a real bug: the sign-up rule that refuses Bengali names.
+
+A good bug report is like a good recipe in reverse. A recipe says "do these steps, and you get this cake". A bug report says "do these steps, and you get this broken cake, instead of the right one".
+If someone else follows your steps and gets the same broken cake, your report did its job.
+
+Developers judge testers by their bug reports more than by anything else. A clear report gets fixed fast and builds trust. A vague one wastes everyone's time and teaches people to ignore your reports. The good news: it is a skill you can learn in a week, with a template.
 
 !!! note "Before you start"
     It helps to have read [Error guessing](../test-design/error-guessing.md), where this bug was found.
     The checker script needs only Python. Run the commands from the `examples` folder.
 
-## What you will learn
-
-- The parts of a bug report, and the question each one answers
-- How to write a title that explains the bug on its own
-- How to write steps someone else can follow
-- How to check a report with a script before you send it
-
-## Why this matters at work
-
-Developers judge testers by their bug reports more than by anything else. A clear report gets fixed fast and builds trust. A vague one wastes everyone's time and teaches people to ignore your reports. The good news: it is a skill you can learn in a week, with a template.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    A good bug report is like a good recipe in reverse. A recipe says "do these steps, and you get this cake". A bug report says "do these steps, and you get this broken cake, instead of the right one".
-    If someone else follows your steps and gets the same broken cake, your report did its job.
-
-## Step by step
+## Rewrite a vague report
 
 1. **Start from the vague report.**
 
@@ -102,9 +90,6 @@ Developers judge testers by their bug reports more than by anything else. A clea
 
     The checker only looks for the usual gaps: vague title, missing sections, unnumbered steps, vague results. It can't tell if the steps are *right*. That's why its last line asks you to read it once more.
 
-    !!! success "Check: you should now be able to"
-        Name the parts of a bug report, rewrite a vague one, and explain why the comparison with "José" is so useful.
-
 ## When it goes wrong
 
 - **The bug only happens sometimes.** Say so, with a number: "3 times out of 10". Add the times it happened and anything that was different. Flaky bugs need more evidence, not less.
@@ -112,16 +97,12 @@ Developers judge testers by their bug reports more than by anything else. A clea
 - **You found several bugs at once.** One report each, linked to each other. A report with three bugs gets one fixed and two forgotten.
 - **You're not allowed to share the data that causes it.** Make test data with the same shape (same length, same characters, same kind of account), and check it still shows the bug. Then report with that.
 
-## Common mistakes
+- **Describing instead of copying.** "Some error" instead of the exact message.
+- **Skipping the expected result.** The developer then has to guess what "right" looks like.
+- **Blaming.** "Someone broke sign-up again" helps nobody. Facts only.
 
-!!! warning "Common mistakes"
-    - **Describing instead of copying.** "Some error" instead of the exact message.
-    - **Skipping the expected result.** The developer then has to guess what "right" looks like.
-    - **Blaming.** "Someone broke sign-up again" helps nobody. Facts only.
-
-!!! failure "If you see this error"
-    **The bug is closed as "can't reproduce".**
-    Don't argue. Run your own steps again from a clean start, on the version in the report. If it happens, add what was missing (data, settings, a step) and reopen with "reproduced again, added step 2". If it doesn't, the bug may be fixed or depend on something you didn't notice. Say that too.
+**The bug is closed as "can't reproduce".**
+Don't argue. Run your own steps again from a clean start, on the version in the report. If it happens, add what was missing (data, settings, a step) and reopen with "reproduced again, added step 2". If it doesn't, the bug may be fixed or depend on something you didn't notice. Say that too.
 
 ## Try it yourself
 

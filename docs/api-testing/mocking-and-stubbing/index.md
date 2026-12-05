@@ -9,16 +9,15 @@ tags:
 nav_title: "Mocking and stubbing"
 order: 900
 summary: "Replace slow or unreliable parts with fakes you control."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "advanced_testing/mocking_and_stubbing"
 ---
 
-# Mocking and Stubbing for Testers: unittest.mock, Stub Servers, WireMock and page.route
+# Mocking and stubbing for testers
 
 Your app depends on services you don't control: a payment provider, an email service, another team's API. In tests, they are slow, sometimes down, and they can't be told "decline this card" or "take 30 seconds" when you need it. So the error paths, where the worst bugs live, go untested. This guide replaces those services with fakes you control, at three levels, and shows when each level is the right one.
 
-!!! example "The problem"
-    **Your lead:** "Checkout tests fail twice a week because the payment sandbox is down. And we've never tested what the customer sees when a card is declined or the provider times out. Can you fix both?"
+**Your lead:** "Checkout tests fail twice a week because the payment sandbox is down. And we've never tested what the customer sees when a card is declined or the provider times out. Can you fix both?"
 
 ## Step 1: Choose where to replace the service
 

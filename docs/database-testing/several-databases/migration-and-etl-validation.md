@@ -9,33 +9,21 @@ tags:
 nav_title: "Migration and ETL validation"
 order: 70
 summary: "Run the copy job, then compare source and target until nothing differs."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# How to Test a Database Migration or ETL Job
+# How to test a database migration or ETL job
 
 A **migration** moves data from one database to another, often once. An **ETL** job (Extract, Transform, Load) copies it again and again, changing it on the way, for example every night into a reporting database. Either way, the job is code, and it has bugs. You test it like any code: known input, run it, check the output.
+
+Moving house. Before the move, you list every box. After the move, you check every box arrived, nothing inside broke, and the fragile ones got special care. Then you test the house works: does the kitchen still cook?
+
+Migrations happen once, under time pressure, and nobody wants to do them twice. The data that goes wrong is usually the unusual data: accents, long names, cancelled orders, times near midnight. A tester who plans for that data saves the company from finding out in production.
 
 !!! note "Before you start"
     Read [Cross-database comparison](cross-database-comparison.md). The checks here are the same tests, pointed at the job's output.
 
-## What you will learn
-
-- The test loop for a migration: known data in, job, compare
-- What test data finds the most migration bugs
-- How to run the template's comparison against a real job
-- Three real bugs from a copy job, and which check caught each
-
-## Why this matters at work
-
-Migrations happen once, under time pressure, and nobody wants to do them twice. The data that goes wrong is usually the unusual data: accents, long names, cancelled orders, times near midnight. A tester who plans for that data saves the company from finding out in production.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Moving house. Before the move, you list every box. After the move, you check every box arrived, nothing inside broke, and the fragile ones got special care. Then you test the house works: does the kitchen still cook?
-
-## Step by step
+## Check a data move
 
 1. **Ask what the job should do.** For each table: copy everything, or filter? Change any values (currencies, time zones, formats)? Which side is the source of truth? Write the answers down. A "bug" you find may be a rule nobody told you.
 
@@ -107,9 +95,6 @@ Migrations happen once, under time pressure, and nobody wants to do them twice. 
 
 6. **Run it again after the fix, and keep it.** When the developer fixes the job, the same commands must pass with nothing changed in the tests. For an ETL job that runs every night, run the comparison every night too, on real data (read-only), and alert when it fails.
 
-    !!! success "Check: you should now be able to"
-        Plan test data for a migration, run a job between a loaded source and a compare, and trace each failure to its bug.
-
 ## When it goes wrong
 
 - **The target is reloaded before the compare.** Then you're testing your test data, not the job. Load only the source: `LOAD_TEST_DATA=postgres`.
@@ -118,16 +103,12 @@ Migrations happen once, under time pressure, and nobody wants to do them twice. 
 - **Ids are new in the target.** The job let the target make its own ids. Compare on a natural key (email, order number) instead of `id`.
 - **The real job takes hours.** Test it on a small, hand-picked copy of the data first. Run the full comparison once, at the end, with per-day counts and sums.
 
-## Common mistakes
+- **Testing with only "normal" data.** Migrations break on accents, long text, odd statuses and midnight times.
+- **Checking only that the job finished without errors.** Most migration bugs don't raise errors.
+- **Testing the migration only once.** Run it again after every fix, and on a copy of production data before the real day.
 
-!!! warning "Common mistakes"
-    - **Testing with only "normal" data.** Migrations break on accents, long text, odd statuses and midnight times.
-    - **Checking only that the job finished without errors.** Most migration bugs don't raise errors.
-    - **Testing the migration only once.** Run it again after every fix, and on a copy of production data before the real day.
-
-!!! failure "If you see this error"
-    **`AssertionError: assert 7 == 8`** in `test_row_counts_match`.
-    Rows went missing (or, with the numbers the other way round, were doubled). Run the value comparison to see which ids, then look for a filter or an error in the job that skips rows.
+**`AssertionError: assert 7 == 8`** in `test_row_counts_match`.
+Rows went missing (or, with the numbers the other way round, were doubled). Run the value comparison to see which ids, then look for a filter or an error in the job that skips rows.
 
 ## Try it yourself
 

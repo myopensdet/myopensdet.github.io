@@ -9,16 +9,15 @@ tags:
 nav_title: "Automate UI tests, step by step"
 order: 40
 summary: "Install, pick the flows, plan, copy ready tests, run, read screenshots and traces."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "work_playbooks/automate_ui_tests"
 ---
 
-# How to Automate UI Tests With Playwright and pytest, Step by Step
+# How to automate UI tests with Playwright and pytest, step by step
 
 You've been asked to automate tests for a web app's pages, and you don't know where to start. This guide takes you from nothing to working UI tests: what to install, what to look at, which tests to write, and ready templates to copy. Follow the steps in order.
 
-!!! example "The situation"
-    **Your lead:** "We test the shop by hand before every release, and it takes half a day. Can you automate the main flows: log in, the product list, the cart and checkout?"
+**Your lead:** "We test the shop by hand before every release, and it takes half a day. Can you automate the main flows: log in, the product list, the cart and checkout?"
 
 You'll practise on **Sauce Demo** (`https://www.saucedemo.com`), a free practice shop that Sauce Labs runs for exactly this. Its demo users and password are printed on its own login page. Some of those users have bugs built in, so your tests will find real bugs. When you finish, you point the same tests at your own app.
 
@@ -248,7 +247,6 @@ tests/test_products.py::test_sort_by_name_z_to_a[chromium] PASSED        [100%]
 ```
 
 ### Useful ways to run
-
 
 | Command | What it does |
 | --- | --- |

@@ -9,20 +9,18 @@ tags:
 nav_title: "Data-driven testing"
 order: 40
 summary: "Feed tests from CSV, JSON, YAML or Excel, with fake data from Faker."
-updated: "2026-11-22"
+updated: "2026-12-05"
 code: "core_automation/data_driven_testing"
 ---
 
-# Data-Driven Testing in Python: CSV, JSON, YAML, Excel, Faker and Robot Framework
+# Data-driven testing in Python
 
 Most rules come with a list of cases: this email, this password, this age, and what should happen. Data-driven testing writes **the check once** and keeps **the cases as data**: in a CSV, JSON, YAML or Excel file, made by a factory, or written as readable steps in Robot Framework. Adding a case means adding a row.
 
-!!! info "In plain words"
-    One answer key, many answer sheets. The key is your test. Each sheet is a row of data. A new student is one more sheet, not a new key.
+One answer key, many answer sheets. The key is your test. Each sheet is a row of data. A new student is one more sheet, not a new key.
 
-!!! example "Your task"
-    The product owner sends the signup rules as a CSV of edge cases. The business team keeps the discount rules in an Excel sheet. Logistics has a shipping price list. Your lead says: "Turn all of these into tests, straight from their files, so when they change a rule, they change a row. And give the business team tests they can read."
-    This page walks through it, with a small shop's rules as the code under test.
+The product owner sends the signup rules as a CSV of edge cases. The business team keeps the discount rules in an Excel sheet. Logistics has a shipping price list. Your lead says: "Turn all of these into tests, straight from their files, so when they change a rule, they change a row. And give the business team tests they can read."
+This page walks through it, with a small shop's rules as the code under test.
 
 !!! note "Before you start"
     Read [Parametrize](../pytest/parametrize.md) and [Fixtures](../pytest/fixtures-and-conftest.md). In a virtual environment, from the [template project](#templates): `python -m pip install -r requirements.txt` (pytest, PyYAML, openpyxl, Faker and Robot Framework, all pinned). No database or network needed.
@@ -36,7 +34,7 @@ Most rules come with a list of cases: this email, this password, this age, and w
 5. [Test data factories](test-data-factories.md): valid by default, one change per test
 6. [Keyword-driven: Robot Framework](keyword-driven-robot-framework.md): tests as readable steps
 
-## 1. Understand the ask
+## 1. Where the rules live
 
 | You ask | Your lead answers |
 | --- | --- |
@@ -46,7 +44,7 @@ Most rules come with a list of cases: this email, this password, this age, and w
 | Who reads the test results? | Everyone. The business team wants readable tests |
 | What happens with a known bug? | Keep the row, mark the bug id, and the run stays green until it's fixed |
 
-## 2. Picture the system
+## 2. Files in, test cases out
 
 ```mermaid
 flowchart LR
@@ -62,11 +60,11 @@ flowchart LR
 
 Every file goes through one loader, which gives pytest one named case per row. Factories make data that only has to be valid. Robot Framework reaches the same code through Python keywords.
 
-## 3. Learn just enough
+## 3. Rows, files and fakes
 
 Read [one test, many rows](one-test-many-rows.md) (10 minutes) and [CSV, JSON and YAML data](csv-json-yaml-data.md). The second one has the format traps that cause most wrong data-driven tests.
 
-## 4. Get something running
+## 4. Run the rules from their files
 
 From the template project folder:
 
@@ -99,7 +97,7 @@ Robot                                                                 | PASS |
 
 The xfail and the skip are the same bug, planted in `app/shop_rules.py`: 18-year-olds are turned away. The row "exactly 18" found it.
 
-## 5. Decide what to put in
+## 5. Which rules go in which file
 
 | Data | Where it lives | Example in the template |
 | --- | --- | --- |
@@ -110,41 +108,44 @@ The xfail and the skip are the same bug, planted in `app/shop_rules.py`: 18-year
 | Rules that hold for every input | a loop over generated data | `test_members_never_pay_more` |
 | Tests the business reads | Robot Framework | `checkout.robot` |
 
-## 6. Write a one-page plan
+## 6. Owners, files and edges
 
 For each rule: who owns its cases, which file they live in, the edges (just under, exactly on, just over), and the expected values, worked out by hand. Add the bug ids of known failures, and who updates the files. The [template project](#templates) is that plan as code for one shop.
 
-## 7. Build in small steps
+## 7. One rule, five rows
 
 Start with one rule, five rows and one test. Run it, break a row on purpose, and read the failure. Then add the loader for the next format, then factories, then Robot Framework. Run `python -m pytest` after each step.
 
-## 8. Check it with your team
+## 8. Send the rows to their owners
 
 Send the data files to their owners and ask: "Is every row right? What's missing?" They'll find cases nobody wrote down. Show the business team `checkout.robot` and the `log.html` report. Agree who changes which file, and that changes go through review like code.
 
-## 9. Keep learning on your own
+## 9. Beyond data files
 
 Next, [BDD testing](../bdd/index.md) takes readable tests further, with Gherkin scenarios. For data at scale, see [data and ETL testing](../../database-testing/data-and-etl/index.md).
 
-!!! tip "How an experienced SDET thinks about this"
-    - Edges go in fixed rows. Random data is for "any valid value".
-    - Every row has a name, so a failure says what broke.
-    - Read the owner's file, never a copy of it.
-    - Every random run prints its seed.
-    - Text from a file is text: convert it on purpose.
+## Habits and warning signs
 
-!!! warning "Red flags"
-    - Failures named `test_rule[row7]`.
-    - An `if` in the test for some kinds of rows.
-    - Expected values worked out with the same code being tested, or with an Excel formula.
-    - Real customer data in the test files.
-    - A random test that "sometimes fails", with no seed in the output.
+- Edges go in fixed rows. Random data is for "any valid value".
+- Every row has a name, so a failure says what broke.
+- Read the owner's file, never a copy of it.
+- Every random run prints its seed.
+- Text from a file is text: convert it on purpose.
 
-!!! question "Stuck? Try this"
-    - **A row fails with a strange type error.** Print the row. A value is text, `None`, or a YAML guess. Convert or quote it.
-    - **A random test failed once.** Find the seed at the top of the run and use `TEST_SEED=<seed>`.
-    - **Robot says `No keyword with name ... found`.** Look higher up for an `Importing library ... failed` error, and run from the template folder with `--pythonpath .`.
-    - **An Excel value is `None`.** An empty cell, or a formula with no saved value.
+Warning signs to look for:
+
+- Failures named `test_rule[row7]`.
+- An `if` in the test for some kinds of rows.
+- Expected values worked out with the same code being tested, or with an Excel formula.
+- Real customer data in the test files.
+- A random test that "sometimes fails", with no seed in the output.
+
+## If you get stuck
+
+- **A row fails with a strange type error.** Print the row. A value is text, `None`, or a YAML guess. Convert or quote it.
+- **A random test failed once.** Find the seed at the top of the run and use `TEST_SEED=<seed>`.
+- **Robot says `No keyword with name ... found`.** Look higher up for an `Importing library ... failed` error, and run from the template folder with `--pythonpath .`.
+- **An Excel value is `None`.** An empty cell, or a formula with no saved value.
 
 ## Templates
 

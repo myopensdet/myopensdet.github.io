@@ -9,33 +9,21 @@ tags:
 nav_title: "Cross-database comparison"
 order: 60
 summary: "Counts, then checksums, then the exact values that differ."
-updated: "2026-11-22"
+updated: "2026-12-05"
 ---
 
-# Compare Data Across Databases: Row Counts, Checksums and Values
+# Compare data across databases
 
 "Do these two databases hold the same data?" sounds like one question. It's three, from cheap to detailed: **the same number of rows? the same fingerprint? and if not, which values differ?** Asked in that order, a comparison is fast when the data matches, and precise when it doesn't.
+
+Checking two copies of a long book. First, count the pages. Then weigh them: same weight, almost certainly the same book. Only if the weight differs do you read page by page to find what changed.
+
+After a migration, a copy job or a sync, somebody asks "is it all there?". Counting rows by hand in two tools isn't an answer. A comparison test that names every missing row and changed value is, and it can run every night.
 
 !!! note "Before you start"
     Read [One client, many drivers](one-client-many-drivers.md), especially the types each database returns.
 
-## What you will learn
-
-- Why values must be normalized before comparing
-- How to compare row counts, checksums and values
-- How to read a comparison failure
-- How to pick the key that matches rows up
-
-## Why this matters at work
-
-After a migration, a copy job or a sync, somebody asks "is it all there?". Counting rows by hand in two tools isn't an answer. A comparison test that names every missing row and changed value is, and it can run every night.
-
-## The idea in plain words
-
-!!! info "In plain words"
-    Checking two copies of a long book. First, count the pages. Then weigh them: same weight, almost certainly the same book. Only if the weight differs do you read page by page to find what changed.
-
-## Step by step
+## Compare two databases row by row
 
 1. **Normalize first.** The same price comes back as `Decimal('49.50')` from PostgreSQL, `49.5` from SQLite and `Decimal128('49.50')` from MongoDB. One time has a time zone, another doesn't. Compared raw, they all "differ". `normalize()` in `db_clients/base_client.py` writes each value one way:
 
@@ -98,9 +86,6 @@ After a migration, a copy job or a sync, somebody asks "is it all there?". Count
 
     Read it top down. 7 orders where there should be 8. Order 4 is the missing one. A name was cut at 30 letters. Every time is 6 hours late. That's three separate bugs, each with the row that proves it.
 
-    !!! success "Check: you should now be able to"
-        Normalize values, compare counts, checksums and values, and read a comparison failure.
-
 ## When it goes wrong
 
 - **Thousands of differences, all in one column.** A type or format difference, not a data one: `'49.5'` against `'49.50'`, or one side in local time. Fix the normalizer, or the copy. Check five rows by hand first, to know which one it is.
@@ -108,17 +93,13 @@ After a migration, a copy job or a sync, somebody asks "is it all there?". Count
 - **The checksum differs, but the value list is empty.** The difference is in a column that isn't in the source rows, such as an extra column in the target. Compare `columns()` too.
 - **It's slow on big tables.** Comparing every row in Python works for test data and medium tables. For millions of rows, compare per-day counts and sums inside each database first, then compare only the days that differ.
 
-## Common mistakes
+- **Comparing raw values.** Normalize first, or every row "differs".
+- **Rounding in the normalizer.** It hides real money bugs.
+- **Only checking counts.** Counts can't see changed values.
+- **Showing every difference.** The template shows the first ten and the total. Nobody reads ten thousand lines.
 
-!!! warning "Common mistakes"
-    - **Comparing raw values.** Normalize first, or every row "differs".
-    - **Rounding in the normalizer.** It hides real money bugs.
-    - **Only checking counts.** Counts can't see changed values.
-    - **Showing every difference.** The template shows the first ten and the total. Nobody reads ten thousand lines.
-
-!!! failure "If you see this error"
-    **`decimal.InvalidOperation`** while sorting rows.
-    The key column has a value that isn't a number, like an email or a code. `rows()` sorts keys as numbers. For text keys, change the sort in `rows()` to plain text.
+**`decimal.InvalidOperation`** while sorting rows.
+The key column has a value that isn't a number, like an email or a code. `rows()` sorts keys as numbers. For text keys, change the sort in `rows()` to plain text.
 
 ## Try it yourself
 
